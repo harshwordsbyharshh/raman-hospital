@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, Phone } from "@lucide/astro";
+import { ArrowLeft, ArrowRight, Phone } from "@lucide/astro";
 import Button from "../components/ui/Button.astro";
 import Container from "../components/ui/Container.astro";
 import { hospitalConfig } from "../config/hospital";
@@ -15,47 +15,95 @@ const telHref = getTelHref();
   canonicalPath="/404.html"
   noindex={true}
 >
-  <section class="flex flex-1 items-center bg-mint py-16 lg:py-24">
+  <section class="flex flex-1 items-center bg-background-alt py-16 lg:py-24">
     <Container>
-      <div class="mx-auto flex max-w-xl flex-col items-start gap-4 rounded-lg border border-sage bg-surface p-6 sm:p-10">
-        <span class="text-base font-semibold text-forest">404</span>
-        <h1 class="text-heading">Page Not Found</h1>
-        <p class="m-0 text-base leading-relaxed text-text sm:text-lg">
-          The page you are looking for may have moved or is no longer available.
-          You can return to the hospital homepage or contact our reception desk
-          for assistance.
-        </p>
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="flex flex-col items-start gap-5 lg:col-span-7">
+          <div class="flex items-center gap-2.5">
+            <span
+              class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+              aria-hidden="true"
+            ></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-secondary">
+              Error 404
+            </span>
+          </div>
 
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <Button variant="primary" href="/">
-            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
-            <span>Return to Home</span>
-          </Button>
-          <Button variant="secondary" href="/contact/">
-            <span>Contact Reception</span>
-          </Button>
+          <h1 class="text-heading">Page not found.</h1>
+
+          <p class="m-0 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
+            The page you are looking for may have moved or is no longer
+            available. Return to the hospital homepage or contact our reception
+            desk for assistance.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <Button variant="primary" href="/">
+              <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+              <span>Return to Home</span>
+            </Button>
+            <Button variant="secondary" href="/contact/">
+              <span>Contact Reception</span>
+            </Button>
+          </div>
         </div>
 
-        <div class="mt-2 flex flex-wrap items-center gap-4 border-t border-ice-blue pt-4 text-sm">
-          <a
-            href="/about/"
-            class="inline-flex min-h-[44px] items-center font-medium text-forest underline underline-offset-4 hover:text-navy"
-          >
-            About Us
-          </a>
-          <a
-            href="/specialities/"
-            class="inline-flex min-h-[44px] items-center font-medium text-forest underline underline-offset-4 hover:text-navy"
-          >
-            Specialities
-          </a>
-          <a
-            href={telHref}
-            class="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-forest underline underline-offset-4 hover:text-navy"
-          >
-            <Phone class="h-4 w-4" aria-hidden="true" />
-            <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
-          </a>
+        <div class="lg:col-span-5">
+          <div class="flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8">
+            <h2 class="text-lg font-semibold text-heading">
+              Need help finding something?
+            </h2>
+            <nav aria-label="Helpful links">
+              <ul class="m-0 flex list-none flex-col divide-y divide-border p-0">
+                <li>
+                  <a
+                    href="/about/"
+                    class="flex min-h-[44px] items-center justify-between text-sm font-medium text-text transition-colors hover:text-primary"
+                  >
+                    <span>About {hospitalConfig.name.english}</span>
+                    <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/specialities/"
+                    class="flex min-h-[44px] items-center justify-between text-sm font-medium text-text transition-colors hover:text-primary"
+                  >
+                    <span>Medical Specialities</span>
+                    <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/#specialists"
+                    class="flex min-h-[44px] items-center justify-between text-sm font-medium text-text transition-colors hover:text-primary"
+                  >
+                    <span>Meet Our Specialists</span>
+                    <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/privacy/"
+                    class="flex min-h-[44px] items-center justify-between text-sm font-medium text-text transition-colors hover:text-primary"
+                  >
+                    <span>Privacy Policy</span>
+                    <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="border-t border-border pt-4">
+              <a
+                href={telHref}
+                class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
+              >
+                <Phone class="h-4 w-4" aria-hidden="true" />
+                <span>Call {hospitalConfig.contact.receptionPhoneDisplay}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </Container>

@@ -5,33 +5,46 @@ export interface Props {
   title: string;
   description?: string;
   breadcrumbLabel: string;
+  eyebrow?: string;
 }
 
-const { title, description, breadcrumbLabel } = Astro.props;
+const { title, description, breadcrumbLabel, eyebrow } = Astro.props;
 ---
 
-<section class="border-b border-sage bg-mint py-10 lg:py-12">
-  <Container class="flex flex-col gap-3 sm:gap-4">
+<section class="border-b border-border bg-background-alt py-10 lg:py-16">
+  <Container class="flex flex-col gap-4">
     <nav
       aria-label="Breadcrumb"
-      class="flex items-center gap-2 text-sm font-medium text-heading"
+      class="flex items-center gap-2 text-sm font-medium text-text-muted"
     >
       <a
         href="/"
-        class="inline-flex min-h-[44px] items-center underline underline-offset-4 transition-colors hover:text-forest"
+        class="inline-flex min-h-[36px] items-center underline underline-offset-4 transition-colors hover:text-primary"
       >
         Home
       </a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page" class="font-semibold text-forest">
+      <span aria-current="page" class="font-semibold text-primary">
         {breadcrumbLabel}
       </span>
     </nav>
 
+    {eyebrow && (
+      <div class="flex items-center gap-2.5 pt-1">
+        <span
+          class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+          aria-hidden="true"
+        />
+        <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+          {eyebrow}
+        </p>
+      </div>
+    )}
+
     <h1 class="max-w-3xl text-balance text-heading">{title}</h1>
 
     {description && (
-      <p class="m-0 max-w-2xl text-pretty text-base leading-relaxed text-heading sm:text-lg">
+      <p class="m-0 max-w-2xl text-pretty text-base leading-relaxed text-text-muted sm:text-lg">
         {description}
       </p>
     )}

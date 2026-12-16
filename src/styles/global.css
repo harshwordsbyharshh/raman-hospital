@@ -86,14 +86,6 @@
   --color-action: var(--color-clinical-blue);
   --color-action-text: var(--color-white);
   --color-brand-accent: var(--color-raman-red);
-
-  /* Temporary compatibility aliases during Phase 6.3-6.5 component migration */
-  --color-mint: var(--color-soft-medical-blue);
-  --color-sage: var(--color-soft-sage);
-  --color-ice-blue: var(--color-cool-grey);
-  --color-powder-blue: var(--color-soft-medical-blue);
-  --color-forest: var(--color-clinical-blue);
-  --color-navy: var(--color-institutional-navy);
 }
 
 :root {

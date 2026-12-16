@@ -1,8 +1,10 @@
 ---
 import {
   Activity,
+  ArrowRight,
   Bone,
   HeartPulse,
+  MessageCircle,
   ScanLine,
   Stethoscope,
   Users,
@@ -15,9 +17,12 @@ import { siteConfig } from "../config/site";
 import { doctors } from "../data/doctors";
 import { specialities } from "../data/specialities";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getTelHref, getWhatsAppConsultationUrl } from "../utils/contact";
 import { filterPublishable } from "../utils/content";
 
 const visibleSpecialities = filterPublishable(specialities);
+const whatsappUrl = getWhatsAppConsultationUrl();
+const telHref = getTelHref();
 
 const iconMap = {
   stethoscope: Stethoscope,
@@ -44,89 +49,177 @@ const specialistsBySpecialityId: Record<string, string> = {
   canonicalPath="/specialities/"
 >
   <PageHero
-    title="Medical Specialities & Departments"
+    eyebrow="Medical Specialities"
+    title="Specialist care for your healthcare needs."
     breadcrumbLabel="Specialities"
-    description="Specialist clinical departments for outpatient consultations and coordinated care. Contact hospital reception for current OPD schedules."
+    description="Six clinical departments led by specialist doctors. Select a department below to jump directly to consultation details."
   />
 
-  <section class="bg-surface py-12 lg:py-16">
-    <Container class="flex flex-col gap-5">
-      {siteConfig.allowPlaceholders && visibleSpecialities.length > 0 && (
-        <p class="m-0 rounded-lg border border-ice-blue bg-ice-blue/40 px-4 py-3 text-sm text-heading">
-          <strong class="font-semibold">Preview notice:</strong> Detailed
-          department procedures and diagnostic services will be published once
-          confirmed by {hospitalConfig.name.english}.
+  <!-- Department Quick Index -->
+  {visibleSpecialities.length > 0 && (
+    <nav
+      id="department-index"
+      aria-label="Speciality departments"
+      class="border-b border-border bg-surface py-4"
+    >
+      <Container class="flex flex-wrap items-center gap-2">
+        {visibleSpecialities.map((speciality) => (
+          <a
+            href={`#${speciality.id}`}
+            class="inline-flex min-h-[40px] items-center rounded-sm border border-border bg-background-alt px-3.5 py-1.5 text-xs font-medium text-text transition-colors hover:border-primary hover:bg-surface-tint hover:text-primary sm:text-sm"
+          >
+            {speciality.name}
+          </a>
+        ))}
+      </Container>
+    </nav>
+  )}
+
+  {siteConfig.allowPlaceholders && visibleSpecialities.length > 0 && (
+    <div class="border-b border-border bg-surface-tint/60 py-3">
+      <Container>
+        <p class="m-0 text-xs font-medium text-primary sm:text-sm">
+          Preview notice: Detailed clinical procedures and diagnostic lists will
+          be published once confirmed by {hospitalConfig.name.english}.
         </p>
-      )}
+      </Container>
+    </div>
+  )}
 
-      {visibleSpecialities.length > 0 ? (
-        visibleSpecialities.map((speciality, index) => {
-          const IconComponent =
-            iconMap[speciality.iconName as keyof typeof iconMap] ?? Stethoscope;
-          const isMintCard = index % 2 === 0;
-          const matchedDoctor =
-            specialistsBySpecialityId[speciality.id] ??
-            doctors.find((d) => d.speciality === speciality.name)?.name;
+  <!-- Alternating Editorial Department Sections -->
+  {visibleSpecialities.length > 0 ? (
+    visibleSpecialities.map((speciality, index) => {
+      const IconComponent =
+        iconMap[speciality.iconName as keyof typeof iconMap] ?? Stethoscope;
+      const isAltSurface = index % 2 === 1;
+      const isImageRight = index % 2 === 1;
+      const matchedDoctor =
+        specialistsBySpecialityId[speciality.id] ??
+        doctors.find((d) => d.speciality === speciality.name)?.name;
 
-          return (
-            <article
-              id={speciality.id}
-              class:list={[
-                "grid grid-cols-1 items-center gap-5 rounded-xl border p-6 sm:p-8 lg:grid-cols-12 lg:gap-8",
-                isMintCard
-                  ? "border-sage/80 bg-mint"
-                  : "border-ice-blue bg-surface shadow-[var(--shadow-card)]",
-              ]}
-            >
-              <div class="flex items-start gap-4 lg:col-span-5">
-                <div
-                  class:list={[
-                    "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border",
-                    isMintCard
-                      ? "border-sage/80 bg-surface"
-                      : "border-sage/70 bg-mint",
-                  ]}
-                >
-                  <IconComponent
-                    class="h-5 w-5 text-forest"
+      return (
+        <section
+          id={speciality.id}
+          class:list={[
+            "scroll-mt-36 border-b border-border py-14 lg:py-20",
+            isAltSurface ? "bg-background-alt" : "bg-surface",
+          ]}
+        >
+          <Container>
+            <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
+              <div
+                class:list={[
+                  "lg:col-span-5",
+                  isImageRight ? "lg:order-2" : "lg:order-1",
+                ]}
+              >
+                <figure class="m-0">
+                  <div class="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-lg border border-border bg-surface-tint p-8 text-center">
+                    <IconComponent
+                      class="h-11 w-11 text-primary/75"
+                      aria-hidden="true"
+                    />
+                    <p class="mt-3 m-0 text-sm font-medium text-text-muted">
+                      {speciality.name} (Preview Placeholder)
+                    </p>
+                  </div>
+                </figure>
+              </div>
+
+              <div
+                class:list={[
+                  "flex flex-col gap-4 lg:col-span-7",
+                  isImageRight ? "lg:order-1" : "lg:order-2",
+                ]}
+              >
+                <div class="flex items-center gap-2.5">
+                  <span
+                    class="inline-block h-0.5 w-8 shrink-0 bg-accent"
                     aria-hidden="true"
                   />
+                  <span class="text-xs font-semibold uppercase tracking-wider text-secondary">
+                    Department 0{index + 1}
+                  </span>
                 </div>
-                <div class="flex flex-col gap-1">
-                  <h2 class="text-xl font-semibold text-heading sm:text-[22px]">
-                    {speciality.name}
-                  </h2>
-                  {matchedDoctor && (
-                    <p class="m-0 text-sm font-medium text-forest">
-                      {matchedDoctor}
-                    </p>
-                  )}
-                </div>
-              </div>
 
-              <div class="flex flex-col gap-1.5 lg:col-span-7">
-                <p class="m-0 max-w-prose text-base leading-relaxed text-heading">
+                <h2 class="text-balance text-heading">{speciality.name}</h2>
+
+                {matchedDoctor && (
+                  <p class="m-0 text-sm font-semibold text-primary sm:text-base">
+                    Consultant: {matchedDoctor}
+                  </p>
+                )}
+
+                <p class="m-0 max-w-[60ch] text-base leading-relaxed text-text-muted sm:text-[17px]">
                   {speciality.shortDescription}
                 </p>
+
+                <div class="flex flex-wrap items-center gap-5 pt-2">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-action-text transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    <MessageCircle class="h-4 w-4" aria-hidden="true" />
+                    <span>Enquire with Reception</span>
+                  </a>
+                  <a
+                    href="/#specialists"
+                    class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
+                  >
+                    <span>View Specialist Profile</span>
+                    <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-            </article>
-          );
-        })
-      ) : (
-        <div class="rounded-xl border border-ice-blue bg-mint/50 p-6">
-          <p class="m-0 text-base text-heading">
+            </div>
+          </Container>
+        </section>
+      );
+    })
+  ) : (
+    <section class="bg-surface py-14">
+      <Container>
+        <div class="rounded-lg border border-border bg-background-alt p-6">
+          <p class="m-0 text-base text-text">
             Confirmed medical speciality details are being updated. Please
             contact hospital reception on{" "}
-            {hospitalConfig.contact.receptionPhoneDisplay} for current OPD
-            department availability.
+            <a
+              href={telHref}
+              class="font-semibold text-primary underline underline-offset-4"
+            >
+              {hospitalConfig.contact.receptionPhoneDisplay}
+            </a>{" "}
+            for current OPD department availability.
           </p>
         </div>
-      )}
+      </Container>
+    </section>
+  )}
+
+  <!-- Guidance Band -->
+  <section class="border-b border-secondary/20 bg-secondary-tint py-12 lg:py-16">
+    <Container class="flex flex-col gap-3">
+      <h2 class="text-2xl font-bold text-heading">
+        Not sure which specialist to contact?
+      </h2>
+      <p class="m-0 max-w-2xl text-base leading-relaxed text-text-muted">
+        Our reception staff can guide you to the right department and share
+        available consultation timings when you call{" "}
+        <a
+          href={telHref}
+          class="font-semibold text-primary underline underline-offset-4"
+        >
+          {hospitalConfig.contact.receptionPhoneDisplay}
+        </a>{" "}
+        or message on WhatsApp.
+      </p>
     </Container>
   </section>
 
   <ContactStripSection
-    heading="Enquire About Specialist Consultation Timings"
+    heading="Speak directly with our reception desk."
     description="All OPD enquiries and consultation timings are coordinated directly by hospital reception via WhatsApp or telephone."
   />
 </BaseLayout>

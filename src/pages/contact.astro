@@ -4,6 +4,7 @@ import Button from "../components/ui/Button.astro";
 import Container from "../components/ui/Container.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import { hospitalConfig } from "../config/hospital";
+import { siteConfig } from "../config/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
   getGoogleMapsDirectionsUrl,
@@ -14,6 +15,28 @@ import {
 const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
 const mapsUrl = getGoogleMapsDirectionsUrl();
+
+const enquiryTopics = [
+  {
+    title: "Specialist consultation availability",
+    description:
+      "Confirm when your preferred specialist doctor is available for OPD consultations.",
+  },
+  {
+    title: "OPD timing information",
+    description:
+      "Enquire directly with reception regarding current consultation schedules before visiting.",
+  },
+  {
+    title: "Hospital directions",
+    description: `Receive landmarks for reaching ${hospitalConfig.address.street}, ${hospitalConfig.address.city}.`,
+  },
+  {
+    title: "General hospital enquiries",
+    description:
+      "Speak with reception staff for administrative assistance. Please avoid sharing sensitive medical records online.",
+  },
+] as const;
 ---
 
 <BaseLayout
@@ -22,148 +45,233 @@ const mapsUrl = getGoogleMapsDirectionsUrl();
   canonicalPath="/contact/"
 >
   <PageHero
-    title="Contact Hospital Reception"
+    eyebrow="Contact Reception"
+    title="We’re here to help."
     breadcrumbLabel="Contact Us"
-    description="Reach our reception desk directly on WhatsApp or by telephone for specialist consultation timings, OPD enquiries, and directions. No online registration or form is required."
+    description="Reach our reception desk directly by telephone or WhatsApp for specialist consultation timings, OPD enquiries, and hospital directions. No online form is required."
   />
 
-  <section class="bg-surface py-12 lg:py-16">
+  <!-- Primary Reception Contact Pathways -->
+  <section
+    id="primary-contact"
+    class="border-b border-border bg-surface py-14 lg:py-24"
+  >
+    <Container class="flex flex-col gap-8 lg:gap-10">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+            aria-hidden="true"
+          ></span>
+          <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+            Direct Channels
+          </p>
+        </div>
+        <h2 class="text-balance text-heading">
+          Reach our reception desk directly.
+        </h2>
+        <p class="m-0 max-w-2xl text-base leading-relaxed text-text-muted">
+          Reception coordinates consultations manually. Clicking WhatsApp does
+          not confirm an appointment, and WhatsApp is not an emergency response
+          channel.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="flex flex-col justify-between gap-5 rounded-lg border border-border bg-background-alt p-6">
+          <div class="flex flex-col gap-2">
+            <span class="flex h-11 w-11 items-center justify-center rounded-sm bg-surface-tint text-primary">
+              <Phone class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 class="mt-2 text-lg font-semibold text-heading">
+              Call Reception
+            </h3>
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              Speak directly with our reception desk at{" "}
+              <strong class="font-semibold tabular-nums text-heading">
+                {hospitalConfig.contact.receptionPhoneDisplay}
+              </strong>
+              .
+            </p>
+          </div>
+          <Button
+            variant="primary"
+            href={telHref}
+            class="w-full"
+            ariaLabel={`Call hospital reception at ${hospitalConfig.contact.receptionPhoneDisplay}`}
+          >
+            <Phone class="h-4 w-4" aria-hidden="true" />
+            <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
+          </Button>
+        </div>
+
+        <div class="flex flex-col justify-between gap-5 rounded-lg border border-border bg-background-alt p-6">
+          <div class="flex flex-col gap-2">
+            <span class="flex h-11 w-11 items-center justify-center rounded-sm bg-secondary-tint text-secondary">
+              <MessageCircle class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 class="mt-2 text-lg font-semibold text-heading">
+              WhatsApp Reception
+            </h3>
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              Send a consultation timing enquiry with a generic greeting—no
+              medical records required.
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            href={whatsappUrl}
+            external
+            class="w-full"
+            ariaLabel="Enquire about a consultation on WhatsApp"
+          >
+            <MessageCircle class="h-4 w-4" aria-hidden="true" />
+            <span>WhatsApp Reception</span>
+          </Button>
+        </div>
+
+        <div class="flex flex-col justify-between gap-5 rounded-lg border border-border bg-background-alt p-6">
+          <div class="flex flex-col gap-2">
+            <span class="flex h-11 w-11 items-center justify-center rounded-sm bg-surface-tint text-primary">
+              <MapPin class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 class="mt-2 text-lg font-semibold text-heading">
+              Get Directions
+            </h3>
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              {hospitalConfig.address.display}
+            </p>
+          </div>
+          {mapsUrl ? (
+            <Button
+              variant="secondary"
+              href={mapsUrl}
+              external
+              class="w-full"
+              ariaLabel="Open hospital location in Google Maps"
+            >
+              <Navigation class="h-4 w-4" aria-hidden="true" />
+              <span>Open Google Maps</span>
+            </Button>
+          ) : (
+            <a
+              href="#location"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-border bg-surface px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-surface-tint"
+            >
+              View Location Details
+            </a>
+          )}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Visit & Address Section -->
+  <section
+    id="location"
+    class="border-b border-border bg-background-alt py-14 lg:py-24"
+  >
     <Container>
-      <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-        <div class="lg:col-span-6">
-          <div class="flex h-full flex-col justify-between gap-6 rounded-xl border border-sage/80 bg-mint p-6 sm:p-8">
-            <div class="flex flex-col gap-5">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
+        <div class="flex flex-col gap-5 lg:col-span-6">
+          <div class="flex items-center gap-2.5">
+            <span
+              class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+              aria-hidden="true"
+            ></span>
+            <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+              Hospital Address
+            </p>
+          </div>
+
+          <h2 class="text-balance text-heading">
+            Visit {hospitalConfig.name.english}
+          </h2>
+
+          <p
+            lang="mr"
+            class="m-0 font-[family-name:var(--font-devanagari)] text-lg font-bold text-heading"
+          >
+            {hospitalConfig.name.marathi}
+          </p>
+
+          <div class="flex flex-col gap-4 border-t border-border pt-5">
+            <div class="flex items-start gap-3">
+              <MapPin
+                class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                aria-hidden="true"
+              />
               <div>
-                <h2 class="text-2xl font-semibold text-heading">
-                  {hospitalConfig.name.english}
-                </h2>
-                <p
-                  lang="mr"
-                  class="m-0 mt-1 font-[family-name:var(--font-devanagari)] text-base font-semibold text-heading"
-                >
-                  {hospitalConfig.name.marathi}
+                <h3 class="text-sm font-semibold uppercase tracking-wide text-heading">
+                  Address
+                </h3>
+                <p class="m-0 mt-1 text-base leading-relaxed text-text-muted">
+                  {hospitalConfig.address.display}
                 </p>
               </div>
-
-              <div class="flex flex-col gap-5 border-t border-sage/80 pt-5">
-                <div class="flex items-start gap-3">
-                  <MapPin
-                    class="mt-0.5 h-5 w-5 shrink-0 text-forest"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h3 class="text-base font-semibold text-heading">
-                      Hospital Address
-                    </h3>
-                    <p class="m-0 mt-1 text-base leading-relaxed text-heading">
-                      {hospitalConfig.address.display}
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                  <Phone
-                    class="mt-0.5 h-5 w-5 shrink-0 text-forest"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h3 class="text-base font-semibold text-heading">
-                      Official Reception Phone &amp; WhatsApp
-                    </h3>
-                    <p class="m-0 mt-1 text-base text-heading">
-                      <a
-                        href={telHref}
-                        class="font-semibold text-forest underline underline-offset-4 hover:text-navy"
-                      >
-                        {hospitalConfig.contact.receptionPhoneDisplay}
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                  <Clock
-                    class="mt-0.5 h-5 w-5 shrink-0 text-forest"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h3 class="text-base font-semibold text-heading">
-                      Hospital &amp; OPD Timings
-                    </h3>
-                    <p class="m-0 mt-1 text-sm leading-relaxed text-heading/90">
-                      {hospitalConfig.operations.openingHours
-                        ? hospitalConfig.operations.openingHours
-                        : "Please contact hospital reception for current specialist OPD schedules and consultation timings."}
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {mapsUrl && (
-              <div class="border-t border-sage/80 pt-5">
-                <Button
-                  variant="secondary"
-                  href={mapsUrl}
-                  external
-                  ariaLabel="Open hospital location in Google Maps"
-                >
-                  <Navigation class="h-4 w-4" aria-hidden="true" />
-                  <span>Get Directions on Google Maps</span>
-                </Button>
+            <div class="flex items-start gap-3">
+              <Clock
+                class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-wide text-heading">
+                  Hospital &amp; OPD Timings
+                </h3>
+                <p class="m-0 mt-1 text-base leading-relaxed text-text-muted">
+                  {hospitalConfig.operations.openingHours
+                    ? hospitalConfig.operations.openingHours
+                    : "Please contact hospital reception by telephone or WhatsApp to confirm specialist OPD schedules."}
+                </p>
               </div>
-            )}
+            </div>
           </div>
         </div>
 
-        <div class="lg:col-span-6">
-          <div class="flex h-full flex-col justify-between gap-6 rounded-xl border border-sage bg-sage p-6 sm:p-8">
-            <div class="flex flex-col gap-3">
-              <h2 class="text-2xl font-semibold text-heading">
-                Consultation Enquiries via Reception
-              </h2>
-              <p class="m-0 text-base leading-relaxed text-heading">
-                Message hospital reception on WhatsApp or call directly to
-                enquire about specialist availability. A generic greeting is
-                prefilled—please avoid sharing medical reports or personal
-                health details in the initial message.
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-4 rounded-lg border border-ice-blue bg-surface p-5 sm:p-6">
-              <div class="flex flex-col gap-3">
-                <Button
-                  variant="primary"
-                  href={whatsappUrl}
-                  external
-                  class="w-full"
-                  ariaLabel="Enquire about a consultation on WhatsApp"
-                >
-                  <MessageCircle class="h-4 w-4" aria-hidden="true" />
-                  <span>Enquire on WhatsApp</span>
-                </Button>
-
-                <Button
-                  variant="secondary"
-                  href={telHref}
-                  class="w-full"
-                  ariaLabel={`Call hospital reception at ${hospitalConfig.contact.receptionPhoneDisplay}`}
-                >
-                  <Phone class="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    Call {hospitalConfig.contact.receptionPhoneDisplay}
-                  </span>
-                </Button>
-              </div>
-
-              <p class="m-0 text-xs leading-relaxed text-text/80">
-                <strong>Please note:</strong> Reception staff coordinate
-                consultations manually. Clicking WhatsApp does not confirm an
-                appointment, and WhatsApp is not an emergency response service.
-              </p>
-            </div>
+        <figure class="m-0 lg:col-span-6">
+          <div class="flex aspect-[16/10] w-full flex-col items-center justify-center rounded-lg border border-border bg-surface-tint p-8 text-center">
+            <MapPin class="h-10 w-10 text-primary/75" aria-hidden="true" />
+            <p class="mt-3 m-0 text-sm font-medium text-text-muted">
+              {siteConfig.allowPlaceholders
+                ? `${hospitalConfig.address.city} Location Reference (Verified Maps Link Pending)`
+                : hospitalConfig.address.display}
+            </p>
           </div>
+        </figure>
+      </div>
+    </Container>
+  </section>
+
+  <!-- How Can We Help You -->
+  <section class="border-b border-secondary/20 bg-secondary-tint py-14 lg:py-20">
+    <Container class="flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+            aria-hidden="true"
+          ></span>
+          <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+            Patient Guidance
+          </p>
         </div>
+        <h2 class="text-balance text-heading">How can we help you?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {enquiryTopics.map((topic, idx) => (
+          <div class="flex flex-col gap-2 rounded-lg border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
+            <span class="text-xs font-semibold tabular-nums text-secondary">
+              0{idx + 1}
+            </span>
+            <h3 class="text-base font-semibold text-heading">{topic.title}</h3>
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              {topic.description}
+            </p>
+          </div>
+        ))}
       </div>
     </Container>
   </section>

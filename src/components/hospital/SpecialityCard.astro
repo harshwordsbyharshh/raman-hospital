@@ -28,15 +28,15 @@ const IconComponent =
   iconMap[speciality.iconName as keyof typeof iconMap] ?? Stethoscope;
 ---
 
-<article class="flex h-full items-start gap-4 rounded-xl border border-sage/80 bg-mint p-5 transition-colors duration-200 hover:border-forest/40">
-  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-sage/80 bg-surface">
-    <IconComponent class="h-5 w-5 text-forest" aria-hidden="true" />
+<article class="flex h-full items-start gap-4 rounded-lg border border-border bg-surface p-5 transition-colors duration-200 hover:border-primary/40">
+  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-surface-tint text-primary">
+    <IconComponent class="h-5 w-5" aria-hidden="true" />
   </div>
   <div class="flex flex-col gap-1.5">
     <h3 class="text-[17px] font-semibold leading-snug text-heading">
       {speciality.name}
     </h3>
-    <p class="m-0 text-sm leading-relaxed text-heading/85">
+    <p class="m-0 text-sm leading-relaxed text-text-muted">
       {speciality.shortDescription}
     </p>
   </div>

@@ -15,15 +15,26 @@ const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
 ---
 
-<section class="border-t border-sage bg-sage py-10 lg:py-12">
+<section class="border-t border-border bg-background-alt py-12 lg:py-16">
   <Container>
-    <div class="flex flex-col justify-between gap-6 rounded-lg border border-ice-blue bg-surface p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-10">
-      <div class="flex max-w-xl flex-col gap-2">
+    <div class="flex flex-col justify-between gap-6 rounded-lg border border-border bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8 lg:flex-row lg:items-center lg:gap-10">
+      <div class="flex max-w-xl flex-col gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+            aria-hidden="true"
+          ></span>
+          <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+            Reception Assistance
+          </p>
+        </div>
         <h2 class="text-heading">{heading}</h2>
-        <p class="m-0 text-base leading-relaxed text-text">{description}</p>
-        <p class="m-0 text-xs leading-relaxed text-text/80">
-          Reception coordinates consultations. WhatsApp is not an appointment
-          confirmation or emergency channel.
+        <p class="m-0 text-base leading-relaxed text-text-muted">
+          {description}
+        </p>
+        <p class="m-0 text-xs leading-relaxed text-text-muted">
+          Reception coordinates consultations manually. WhatsApp is not an
+          automated appointment confirmation or emergency channel.
         </p>
       </div>
 
@@ -43,7 +54,7 @@ const telHref = getTelHref();
           ariaLabel={`Call hospital reception at ${hospitalConfig.contact.receptionPhoneDisplay}`}
         >
           <Phone class="h-4 w-4" aria-hidden="true" />
-          <span>Call {hospitalConfig.contact.receptionPhoneDisplay}</span>
+          <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
         </Button>
       </div>
     </div>
