@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/*
+ * Raman Superspeciality Hospital — Global Design System
+ * Locked 9-colour palette and tokens per docs/DESIGN-SYSTEM.md.
+ * Self-hosted WOFF2 fonts (Manrope, Inter, Noto Sans Devanagari) will be
+ * wired via @font-face once licensed assets are added to public/fonts/.
+ */
+
+@theme {
+  /* Locked 9-Colour Brand Palette */
+  --color-mint: #cfe5d9;
+  --color-sage: #9dc7b2;
+  --color-white: #ffffff;
+  --color-ice-blue: #d6e4ed;
+  --color-powder-blue: #afd3e5;
+  --color-sky-blue: #8bc0dc;
+  --color-forest: #285c48;
+  --color-navy: #25283d;
+  --color-red: #e10600;
+
+  /* Typography Families (self-hosted WOFF2 pending; system fallbacks active) */
+  --font-heading:
+    "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-devanagari:
+    "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
+
+  /* Border Radii */
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-card: 1rem; /* 16px max */
+
+  /* Layout Widths */
+  --container-max: 77.5rem; /* 1240px */
+}
+
+@theme inline {
+  /* Semantic Colour Tokens */
+  --color-primary: var(--color-sage);
+  --color-background: var(--color-white);
+  --color-background-alt: var(--color-mint);
+  --color-surface: var(--color-white);
+  --color-surface-secondary: var(--color-ice-blue);
+  --color-surface-accent: var(--color-powder-blue);
+  --color-text: var(--color-navy);
+  --color-heading: var(--color-navy);
+  --color-action: var(--color-forest);
+  --color-action-text: var(--color-white);
+  --color-brand-accent: var(--color-red);
+}
+
+:root {
+  /* Spacing Scale (4px–96px) */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    line-height: 1.25;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem); /* 32px -> 48px */
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem); /* 28px -> 36px */
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.375rem, 1.25rem + 0.35vw, 1.5rem); /* 22px -> 24px */
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem); /* 18px -> 20px */
+    font-weight: 600;
+  }
+
+  img,
+  picture,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-mint);
+    color: var(--color-navy);
+  }
+}
+
+.container-hospital {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container-hospital {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-hospital {
+    padding-inline: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
