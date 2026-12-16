@@ -1,0 +1,63 @@
+---
+import { ArrowLeft, Phone } from "@lucide/astro";
+import Button from "../components/ui/Button.astro";
+import Container from "../components/ui/Container.astro";
+import { hospitalConfig } from "../config/hospital";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getTelHref } from "../utils/contact";
+
+const telHref = getTelHref();
+---
+
+<BaseLayout
+  title={`Page Not Found | ${hospitalConfig.name.english}`}
+  description={`The requested page could not be found on the ${hospitalConfig.name.english} website.`}
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="flex flex-1 items-center bg-mint py-16 lg:py-24">
+    <Container>
+      <div class="mx-auto flex max-w-xl flex-col items-start gap-4 rounded-lg border border-sage bg-surface p-6 sm:p-10">
+        <span class="text-base font-semibold text-forest">404</span>
+        <h1 class="text-heading">Page Not Found</h1>
+        <p class="m-0 text-base leading-relaxed text-text sm:text-lg">
+          The page you are looking for may have moved or is no longer available.
+          You can return to the hospital homepage or contact our reception desk
+          for assistance.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <Button variant="primary" href="/">
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+            <span>Return to Home</span>
+          </Button>
+          <Button variant="secondary" href="/contact/">
+            <span>Contact Reception</span>
+          </Button>
+        </div>
+
+        <div class="mt-2 flex flex-wrap items-center gap-4 border-t border-ice-blue pt-4 text-sm">
+          <a
+            href="/about/"
+            class="inline-flex min-h-[44px] items-center font-medium text-forest underline underline-offset-4 hover:text-navy"
+          >
+            About Us
+          </a>
+          <a
+            href="/specialities/"
+            class="inline-flex min-h-[44px] items-center font-medium text-forest underline underline-offset-4 hover:text-navy"
+          >
+            Specialities
+          </a>
+          <a
+            href={telHref}
+            class="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-forest underline underline-offset-4 hover:text-navy"
+          >
+            <Phone class="h-4 w-4" aria-hidden="true" />
+            <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

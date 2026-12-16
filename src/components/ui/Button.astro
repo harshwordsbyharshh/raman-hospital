@@ -1,0 +1,47 @@
+---
+export interface Props {
+  variant?: "primary" | "secondary";
+  href?: string;
+  external?: boolean;
+  type?: "button" | "submit" | "reset";
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  variant = "primary",
+  href,
+  external = false,
+  type = "button",
+  class: className = "",
+  ariaLabel,
+} = Astro.props;
+
+const baseClasses =
+  "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[15px] font-semibold leading-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest";
+
+const variantClasses =
+  variant === "primary"
+    ? "bg-action text-action-text hover:bg-navy"
+    : "border border-action bg-surface text-action hover:bg-mint/50";
+---
+
+{href ? (
+  <a
+    href={href}
+    class:list={[baseClasses, variantClasses, className]}
+    aria-label={ariaLabel}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    class:list={[baseClasses, variantClasses, className]}
+    aria-label={ariaLabel}
+  >
+    <slot />
+  </button>
+)}

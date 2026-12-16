@@ -1,0 +1,66 @@
+---
+import { MessageCircle } from "@lucide/astro";
+import { PRIMARY_NAV_ITEMS } from "../../config/navigation";
+import { getWhatsAppConsultationUrl } from "../../utils/contact";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+import HospitalBrand from "./HospitalBrand.astro";
+import MobileNav from "./MobileNav.astro";
+
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const whatsappUrl = getWhatsAppConsultationUrl();
+---
+
+<header class="sticky top-0 z-40 border-b border-mint bg-surface">
+  <Container class="flex items-center justify-between gap-4 py-3.5">
+    <a
+      href="/"
+      class="inline-flex min-h-[44px] items-center rounded-md py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+      aria-label="Raman Superspeciality Hospital Home"
+    >
+      <HospitalBrand decorative />
+    </a>
+
+    <div class="hidden items-center gap-8 lg:flex">
+      <nav aria-label="Primary navigation">
+        <ul class="m-0 flex list-none items-center gap-7 p-0">
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const isActive = currentPath === item.href;
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  class:list={[
+                    "inline-flex min-h-[44px] items-center rounded-sm px-1 text-[15px] font-medium transition-colors",
+                    isActive
+                      ? "text-forest underline decoration-2 underline-offset-8"
+                      : "text-heading hover:text-forest",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <Button
+        variant="secondary"
+        href={whatsappUrl}
+        external
+        ariaLabel="Enquire about a consultation on WhatsApp"
+      >
+        <MessageCircle class="h-4 w-4" aria-hidden="true" />
+        <span>WhatsApp Consultation</span>
+      </Button>
+    </div>
+
+    <MobileNav currentPath={currentPath} />
+  </Container>
+</header>

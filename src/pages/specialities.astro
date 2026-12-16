@@ -1,0 +1,131 @@
+---
+import {
+  Activity,
+  Bone,
+  HeartPulse,
+  ScanLine,
+  Stethoscope,
+  Users,
+} from "@lucide/astro";
+import ContactStripSection from "../components/sections/ContactStripSection.astro";
+import Container from "../components/ui/Container.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import { hospitalConfig } from "../config/hospital";
+import { siteConfig } from "../config/site";
+import { doctors } from "../data/doctors";
+import { specialities } from "../data/specialities";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { filterPublishable } from "../utils/content";
+
+const visibleSpecialities = filterPublishable(specialities);
+
+const iconMap = {
+  stethoscope: Stethoscope,
+  bone: Bone,
+  activity: Activity,
+  "heart-pulse": HeartPulse,
+  users: Users,
+  "scan-line": ScanLine,
+} as const;
+
+const specialistsBySpecialityId: Record<string, string> = {
+  "urology-andrology": "Dr. Sainath Balaji Revanwar",
+  "orthopaedics-joint-replacement": "Dr. Mahesh Deshmukh",
+  "general-laparoscopic-surgery": "Dr. Pradeep Pawar (Patil)",
+  "obstetrics-gynaecology": "Dr. Kanchan Venkatesh Harale",
+  "infertility-care": "Dr. Kanchan Venkatesh Harale",
+  "radiology-diagnostic-imaging": "Dr. Shalaka Sainath Revanwar (Madurwar)",
+};
+---
+
+<BaseLayout
+  title={`Medical Specialities | ${hospitalConfig.name.english}`}
+  description={`Explore specialist departments at ${hospitalConfig.name.english}, ${hospitalConfig.address.city}, including Urology, Orthopaedics, General & Laparoscopic Surgery, Gynaecology, Infertility, and Radiology.`}
+  canonicalPath="/specialities/"
+>
+  <PageHero
+    title="Medical Specialities & Departments"
+    breadcrumbLabel="Specialities"
+    description="Specialist clinical departments for outpatient consultations and coordinated care. Contact hospital reception for current OPD schedules."
+  />
+
+  <section class="bg-surface py-12 lg:py-16">
+    <Container class="flex flex-col gap-5">
+      {siteConfig.allowPlaceholders && visibleSpecialities.length > 0 && (
+        <p class="m-0 rounded-lg border border-ice-blue bg-ice-blue/40 px-4 py-3 text-sm text-heading">
+          <strong class="font-semibold">Preview notice:</strong> Detailed
+          department procedures and diagnostic services will be published once
+          confirmed by {hospitalConfig.name.english}.
+        </p>
+      )}
+
+      {visibleSpecialities.length > 0 ? (
+        visibleSpecialities.map((speciality, index) => {
+          const IconComponent =
+            iconMap[speciality.iconName as keyof typeof iconMap] ?? Stethoscope;
+          const isMintCard = index % 2 === 0;
+          const matchedDoctor =
+            specialistsBySpecialityId[speciality.id] ??
+            doctors.find((d) => d.speciality === speciality.name)?.name;
+
+          return (
+            <article
+              class:list={[
+                "grid grid-cols-1 items-center gap-5 rounded-xl border p-6 sm:p-8 lg:grid-cols-12 lg:gap-8",
+                isMintCard
+                  ? "border-sage/80 bg-mint"
+                  : "border-ice-blue bg-surface shadow-[var(--shadow-card)]",
+              ]}
+            >
+              <div class="flex items-start gap-4 lg:col-span-5">
+                <div
+                  class:list={[
+                    "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border",
+                    isMintCard
+                      ? "border-sage/80 bg-surface"
+                      : "border-sage/70 bg-mint",
+                  ]}
+                >
+                  <IconComponent
+                    class="h-5 w-5 text-forest"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h2 class="text-xl font-semibold text-heading sm:text-[22px]">
+                    {speciality.name}
+                  </h2>
+                  {matchedDoctor && (
+                    <p class="m-0 text-sm font-medium text-forest">
+                      {matchedDoctor}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5 lg:col-span-7">
+                <p class="m-0 max-w-prose text-base leading-relaxed text-heading">
+                  {speciality.shortDescription}
+                </p>
+              </div>
+            </article>
+          );
+        })
+      ) : (
+        <div class="rounded-xl border border-ice-blue bg-mint/50 p-6">
+          <p class="m-0 text-base text-heading">
+            Confirmed medical speciality details are being updated. Please
+            contact hospital reception on{" "}
+            {hospitalConfig.contact.receptionPhoneDisplay} for current OPD
+            department availability.
+          </p>
+        </div>
+      )}
+    </Container>
+  </section>
+
+  <ContactStripSection
+    heading="Enquire About Specialist Consultation Timings"
+    description="All OPD enquiries and consultation timings are coordinated directly by hospital reception via WhatsApp or telephone."
+  />
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import { Building } from "@lucide/astro";
+import { facilities } from "../../data/facilities";
+import { filterPublishable } from "../../utils/content";
+import Container from "../ui/Container.astro";
+
+const visibleFacilities = filterPublishable(facilities);
+const isSingleFacility = visibleFacilities.length === 1;
+const gridClasses =
+  visibleFacilities.length === 2
+    ? "grid grid-cols-1 items-stretch gap-5 md:grid-cols-2"
+    : "grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3";
+---
+
+{visibleFacilities.length > 0 && (
+  <section class="border-t border-sage/80 bg-mint py-14 lg:py-20">
+    <Container class="flex flex-col gap-8 lg:gap-10">
+      <div class="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8">
+        <div class="flex flex-col gap-2.5 lg:col-span-6">
+          <div class="h-0.5 w-10 bg-forest" aria-hidden="true" />
+          <h2 class="text-balance text-heading">
+            Hospital Infrastructure &amp; Facilities
+          </h2>
+        </div>
+        <p class="m-0 text-base leading-relaxed text-heading lg:col-span-6">
+          Clean, well-maintained clinical environments designed for patient
+          safety and comfort.
+        </p>
+      </div>
+
+      {isSingleFacility ? (
+        visibleFacilities.map((facility) => (
+          <article class="grid grid-cols-1 items-center overflow-hidden rounded-xl border border-sage/80 bg-surface shadow-[var(--shadow-card)] md:grid-cols-12">
+            <div class="flex aspect-[4/3] w-full items-center justify-center bg-ice-blue/55 p-8 md:col-span-5 md:aspect-auto md:h-full md:min-h-[240px]">
+              <Building class="h-10 w-10 text-forest" aria-hidden="true" />
+            </div>
+            <div class="flex flex-col gap-2.5 p-6 sm:p-8 md:col-span-7">
+              <h3 class="text-xl font-semibold text-heading">
+                {facility.name}
+              </h3>
+              <p class="m-0 max-w-prose text-base leading-relaxed text-text">
+                {facility.description}
+              </p>
+            </div>
+          </article>
+        ))
+      ) : (
+        <div class={gridClasses}>
+          {visibleFacilities.map((facility) => (
+            <article class="flex h-full flex-col overflow-hidden rounded-xl border border-sage/80 bg-surface shadow-[var(--shadow-card)]">
+              <div class="flex aspect-[4/3] w-full items-center justify-center bg-ice-blue/55 p-6">
+                <Building class="h-10 w-10 text-forest" aria-hidden="true" />
+              </div>
+              <div class="flex flex-col gap-1.5 p-5">
+                <h3 class="text-lg font-semibold text-heading">
+                  {facility.name}
+                </h3>
+                <p class="m-0 text-sm leading-relaxed text-text">
+                  {facility.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </Container>
+  </section>
+)}

@@ -1,0 +1,35 @@
+---
+import { UserRound } from "@lucide/astro";
+import type { Doctor } from "../../types/hospital";
+
+export interface Props {
+  doctor: Doctor;
+}
+
+const { doctor } = Astro.props;
+---
+
+<article class="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-ice-blue bg-surface shadow-[var(--shadow-card)] transition-shadow duration-200 hover:shadow-[var(--shadow-card-hover)]">
+  <div class="flex aspect-[4/5] w-full items-center justify-center border-b border-ice-blue/80 bg-mint/45 p-6">
+    <div class="flex h-20 w-20 items-center justify-center rounded-full border border-sage/80 bg-surface text-forest">
+      <UserRound class="h-9 w-9" aria-hidden="true" />
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col gap-2 p-5">
+    <h3 class="text-[17px] font-semibold leading-snug text-heading">
+      {doctor.name}
+    </h3>
+    <p class="m-0 text-[13px] font-normal leading-relaxed text-forest">
+      {doctor.qualifications}
+    </p>
+    <p class="m-0 text-sm font-medium leading-snug text-heading/85">
+      {doctor.speciality}
+    </p>
+    {doctor.registrationNumber && (
+      <p class="m-0 mt-auto border-t border-ice-blue/70 pt-2.5 text-xs text-text/75">
+        Reg. No.: {doctor.registrationNumber}
+      </p>
+    )}
+  </div>
+</article>

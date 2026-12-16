@@ -1,0 +1,51 @@
+---
+import { MessageCircle, Phone } from "@lucide/astro";
+import { hospitalConfig } from "../../config/hospital";
+import { getTelHref, getWhatsAppConsultationUrl } from "../../utils/contact";
+import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
+
+export interface Props {
+  heading: string;
+  description: string;
+}
+
+const { heading, description } = Astro.props;
+const whatsappUrl = getWhatsAppConsultationUrl();
+const telHref = getTelHref();
+---
+
+<section class="border-t border-sage bg-sage py-10 lg:py-12">
+  <Container>
+    <div class="flex flex-col justify-between gap-6 rounded-lg border border-ice-blue bg-surface p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-10">
+      <div class="flex max-w-xl flex-col gap-2">
+        <h2 class="text-heading">{heading}</h2>
+        <p class="m-0 text-base leading-relaxed text-text">{description}</p>
+        <p class="m-0 text-xs leading-relaxed text-text/80">
+          Reception coordinates consultations. WhatsApp is not an appointment
+          confirmation or emergency channel.
+        </p>
+      </div>
+
+      <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+        <Button
+          variant="primary"
+          href={whatsappUrl}
+          external
+          ariaLabel="Contact hospital reception on WhatsApp"
+        >
+          <MessageCircle class="h-4 w-4" aria-hidden="true" />
+          <span>WhatsApp Reception</span>
+        </Button>
+        <Button
+          variant="secondary"
+          href={telHref}
+          ariaLabel={`Call hospital reception at ${hospitalConfig.contact.receptionPhoneDisplay}`}
+        >
+          <Phone class="h-4 w-4" aria-hidden="true" />
+          <span>Call {hospitalConfig.contact.receptionPhoneDisplay}</span>
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,147 @@
+---
+import { MapPin, MessageCircle, Phone } from "@lucide/astro";
+import { hospitalConfig } from "../../config/hospital";
+import {
+  FOOTER_LEGAL_NAV_ITEMS,
+  PRIMARY_NAV_ITEMS,
+} from "../../config/navigation";
+import {
+  getGoogleMapsDirectionsUrl,
+  getTelHref,
+  getWhatsAppConsultationUrl,
+} from "../../utils/contact";
+import Container from "../ui/Container.astro";
+import HospitalBrand from "./HospitalBrand.astro";
+
+const currentYear = new Date().getFullYear();
+const whatsappUrl = getWhatsAppConsultationUrl();
+const telHref = getTelHref();
+const mapsUrl = getGoogleMapsDirectionsUrl();
+const navLinks = PRIMARY_NAV_ITEMS;
+const legalLinks = FOOTER_LEGAL_NAV_ITEMS;
+---
+
+<footer class="bg-navy text-white">
+  <Container class="py-12 lg:py-14">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+      <div class="space-y-4 lg:col-span-4">
+        <div class="inline-block rounded-lg bg-white px-3.5 py-2.5">
+          <HospitalBrand compact />
+        </div>
+        <p class="m-0 max-w-xs text-sm leading-relaxed text-mint/90">
+          {hospitalConfig.name.english}, {hospitalConfig.address.city},{" "}
+          {hospitalConfig.address.state}. Specialist consultations coordinated
+          by hospital reception.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">
+          Navigation
+        </h2>
+        <nav aria-label="Footer navigation" class="mt-3.5">
+          <ul class="m-0 flex list-none flex-col gap-1 p-0">
+            {navLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex min-h-[40px] items-center text-sm text-mint/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">
+          Reception &amp; Address
+        </h2>
+        <ul class="m-0 mt-3.5 flex list-none flex-col gap-2.5 p-0 text-sm text-mint/90">
+          <li class="flex items-start gap-2.5">
+            <MapPin
+              class="mt-0.5 h-4 w-4 shrink-0 text-sage"
+              aria-hidden="true"
+            />
+            <span class="leading-relaxed">
+              {hospitalConfig.address.display}
+            </span>
+          </li>
+          <li>
+            <a
+              href={telHref}
+              class="inline-flex min-h-[40px] items-center gap-2.5 text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-white"
+            >
+              <Phone class="h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+              <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[40px] items-center gap-2.5 text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-white"
+            >
+              <MessageCircle
+                class="h-4 w-4 shrink-0 text-sage"
+                aria-hidden="true"
+              />
+              <span>WhatsApp Reception</span>
+            </a>
+          </li>
+          {mapsUrl && (
+            <li>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[40px] items-center gap-2.5 text-sm text-mint underline-offset-4 hover:text-white hover:underline focus-visible:outline-white"
+              >
+                <MapPin class="h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+                <span>Google Maps Directions</span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">
+          Consultation Guidance
+        </h2>
+        <div class="mt-3.5 space-y-2.5 text-sm leading-relaxed text-mint/90">
+          {hospitalConfig.operations.openingHours ? (
+            <p class="m-0">{hospitalConfig.operations.openingHours}</p>
+          ) : (
+            <p class="m-0">
+              OPD schedules are coordinated via hospital reception.
+            </p>
+          )}
+          <p class="m-0 text-xs leading-relaxed text-mint/80">
+            WhatsApp enquiries are not automated appointment confirmations or an
+            emergency response channel.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-mint/85 sm:flex-row sm:items-center sm:justify-between">
+      <p class="m-0">
+        &copy; {currentYear} {hospitalConfig.name.english}. All rights reserved.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        {legalLinks.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex min-h-[36px] items-center text-xs text-mint/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </Container>
+</footer>

@@ -1,0 +1,178 @@
+---
+import Container from "../components/ui/Container.astro";
+import PageHero from "../components/ui/PageHero.astro";
+import { hospitalConfig } from "../config/hospital";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title={`Privacy Policy (Draft) | ${hospitalConfig.name.english}`}
+  description={`Draft website privacy notice for ${hospitalConfig.name.english} explaining static architecture, hosting logs, reception WhatsApp/phone enquiries, and DPDP Act 2023 readiness.`}
+  canonicalPath="/privacy/"
+>
+  <PageHero
+    title="Privacy Policy (Draft)"
+    breadcrumbLabel="Privacy Policy"
+    description="This draft privacy notice reflects the website's current static architecture and is subject to hospital and legal review before public launch."
+  />
+
+  <section class="bg-surface py-12 lg:py-16">
+    <Container>
+      <div class="mx-auto flex max-w-3xl flex-col gap-8">
+        <aside
+          aria-label="Draft status notice"
+          class="rounded-lg border border-sage bg-mint p-5 text-sm leading-relaxed text-heading"
+        >
+          <strong>Draft Notice — Pending Hospital &amp; Legal Approval:</strong>{" "}
+          Verified legal entity details, dedicated privacy/grievance contact,
+          retention periods, and the final effective date will be confirmed by{" "}
+          {hospitalConfig.name.english} prior to public launch.
+        </aside>
+
+        <section
+          lang="mr"
+          aria-labelledby="mr-privacy-heading"
+          class="rounded-lg border border-ice-blue bg-ice-blue/40 p-6"
+        >
+          <h2
+            id="mr-privacy-heading"
+            class="font-[family-name:var(--font-devanagari)] text-xl font-semibold text-heading"
+          >
+            गोपनीयता सूचना सारांश (मसुदा)
+          </h2>
+          <p class="m-0 mt-2 font-[family-name:var(--font-devanagari)] text-base leading-relaxed text-text">
+            ही वेबसाइट {hospitalConfig.name.marathi} ची माहिती देणारी स्थिर
+            (static) वेबसाइट आहे. या वेबसाइटवर रुग्णांची वैद्यकीय माहिती, नोंदणी फॉर्म
+            किंवा अपॉइंटमेंट डेटाबेस गोळा केला जात नाही. आपण स्वतःहून व्हॉट्सॲप किंवा
+            दूरध्वनीद्वारे ({hospitalConfig.contact.receptionPhoneDisplay}) संपर्क
+            साधल्यास, आमचे स्वागत कक्ष (Reception) आपल्याला मार्गदर्शन करेल. ही सूचना
+            अंतिम कायदेशीर व रुग्णालय मंजुरीच्या अधीन आहे.
+          </p>
+        </section>
+
+        <div class="flex flex-col gap-2">
+          <h2 class="text-2xl font-semibold text-heading">
+            1. Hospital Identity &amp; Website Scope
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-text">
+            This website is an informational showcase for{" "}
+            <strong>{hospitalConfig.name.english}</strong> (
+            {hospitalConfig.name.marathi}), {hospitalConfig.address.display}.
+          </p>
+          <p class="m-0 text-base leading-relaxed text-text">
+            Based on the current implementation, this website does{" "}
+            <strong>not</strong> operate patient information collection forms,
+            appointment databases, medical record storage, advertising trackers,
+            analytics scripts, or non-essential cookies.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h2 class="text-2xl font-semibold text-heading">
+            2. Personal Data Processing Associated With Website Use
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-text">
+            Although the website does not collect form submissions, standard
+            internet delivery and visitor-initiated external interactions
+            involve limited technical or communication data:
+          </p>
+          <ul class="m-0 flex list-disc flex-col gap-2 pl-5 text-base leading-relaxed text-text">
+            <li>
+              <strong>Website Hosting, CDN &amp; Security Logs:</strong> When
+              deployed on static hosting/CDN infrastructure (planned: Cloudflare
+              Pages), visitor IP addresses, request headers, and operational or
+              security logs may be processed by the hosting provider for
+              security and reliable delivery. Provider retention periods and
+              data processing terms are subject to confirmation before launch.
+            </li>
+            <li>
+              <strong>Direct WhatsApp Links:</strong> Clicking a WhatsApp link
+              opens WhatsApp with a generic administrative greeting to hospital
+              reception ({hospitalConfig.contact.receptionPhoneDisplay}). No
+              patient name or medical condition is placed in the prefilled URL.
+              WhatsApp is operated independently by WhatsApp LLC, and reception
+              enquiries do not confirm an appointment or serve as an emergency
+              channel.
+            </li>
+            <li>
+              <strong>Telephone Enquiries:</strong> Calling{" "}
+              {hospitalConfig.contact.receptionPhoneDisplay} connects directly
+              to hospital reception. Please avoid sharing confidential medical
+              documents unnecessarily over unencrypted channels.
+            </li>
+            <li>
+              <strong>Google Maps Outbound Links:</strong> No external map
+              frames are loaded automatically. If a confirmed Google Maps link
+              is provided and clicked, Google processes that visit under its own
+              privacy policy.
+            </li>
+            <li>
+              <strong>Doctor Information &amp; Photographs:</strong>{" "}
+              Professional names, qualifications, and authorized photographs of
+              specialist doctors are published by the hospital.
+            </li>
+            <li>
+              <strong>Cookies, Fonts &amp; Analytics:</strong> No advertising
+              trackers, Google Analytics, Meta Pixel, or external font requests
+              are enabled. Cloudflare Web Analytics remains disabled unless
+              explicitly approved.
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h2 class="text-2xl font-semibold text-heading">
+            3. Indian Data Protection Framework (DPDP Act, 2023 &amp; Rules,
+            2025)
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-text">
+            This draft is structured with reference to the{" "}
+            <strong>Digital Personal Data Protection Act, 2023</strong> and the{" "}
+            <strong>Digital Personal Data Protection Rules, 2025</strong> (MeitY
+            Notification G.S.R. 846(E), dated 13 November 2025):
+          </p>
+          <ul class="m-0 flex list-disc flex-col gap-2 pl-5 text-base leading-relaxed text-text">
+            <li>
+              <strong>Currently in force:</strong> Rules 1, 2, and 17–21 (and
+              corresponding Act provisions including definitions and the Data
+              Protection Board, effective 13 November 2025), and Rule 4 (Consent
+              Managers, effective 13 November 2026).
+            </li>
+            <li>
+              <strong>Upcoming commencement (13 May 2027):</strong> Rules 3,
+              5–16, and 22–23 covering Data Fiduciary notices, processing
+              grounds, security safeguards, personal data breach notifications,
+              individual rights (access, correction, erasure, grievance
+              redressal, consent withdrawal), and children&apos;s data
+              obligations.
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h2 class="text-2xl font-semibold text-heading">
+            4. Pending Confirmations Before Public Launch
+          </h2>
+          <p class="m-0 text-base leading-relaxed text-text">
+            Before this policy becomes effective, {hospitalConfig.name.english}{" "}
+            and legal reviewers must confirm: (a) the full legal entity name,
+            (b) verified privacy and grievance contact details, (c) hosting and
+            reception retention practices, (d) any consent-withdrawal and
+            grievance-handling procedures applicable to reception enquiries, and
+            (e) the policy effective date.
+          </p>
+          <p class="m-0 text-base leading-relaxed text-text">
+            For current reception assistance, please call{" "}
+            <a
+              href={`tel:${hospitalConfig.contact.receptionPhoneE164}`}
+              class="font-semibold text-forest underline underline-offset-4 hover:text-navy"
+            >
+              {hospitalConfig.contact.receptionPhoneDisplay}
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

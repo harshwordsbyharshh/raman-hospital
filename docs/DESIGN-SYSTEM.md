@@ -97,10 +97,10 @@ Both supplied branding assets must be preserved verbatim:
 
 ## 5. Typography System
 
-**Provisional Font Families:**
-- **English Headings:** `Manrope`
-- **English Body Text:** `Inter`
-- **Marathi Text:** `Noto Sans Devanagari`
+**Finalized Self-Hosted Font Families (SIL Open Font License 1.1):**
+- **English Headings & Doctor Names:** `Manrope` (`manrope-latin-variable.woff2`, weights `600–700`)
+- **English Body, Navigation, Buttons & Qualifications:** `Inter` (`inter-latin-variable.woff2`, weights `400–600`)
+- **Marathi Content:** `Noto Sans Devanagari` (`noto-sans-devanagari-variable.woff2`, weights `400–700`)
 - *(Note: The original hospital wordmark image asset remains independent of website typography.)*
 
 ### Typography Scale

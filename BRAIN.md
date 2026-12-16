@@ -47,15 +47,16 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Figma design (V3 Node `8-976` selected as visual reference; client approval pending)
 - [x] Project documentation (`PRD.md`, `DESIGN-SYSTEM.md`, `ARCHITECTURE.md`, `SEO.md`, `AGENTS.md`, `BRAIN.md`)
 - [x] Environment initialization (`astro@7.5.2`, `typescript@6.0.3`, `tailwindcss@4.3.5`, `@tailwindcss/vite@4.3.5`, `@lucide/astro@1.92.0`, `@astrojs/sitemap@3.7.8`, `@astrojs/check@0.9.12`, `prettier@3.10.3`)
-- [x] Asset organization (`src/assets/`, `public/fonts/`, `public/social/`, `references/` directories created; media & font files pending)
-- [ ] Hospital data configuration (`src/config/`, `src/data/`, `src/types/`)
+- [x] Asset organization (`src/assets/branding/` populated with transparent `hospital-emblem.png` & `marathi-wordmark.png`; `public/fonts/` & favicons populated; hospital/doctor photos pending)
+- [x] Hospital data configuration (`src/types/hospital.ts`, `src/config/`, `src/data/`, `src/utils/`)
 - [x] Global styling (`src/styles/global.css` — locked 9-colour `@theme` + semantic tokens + base typography)
-- [ ] Header and footer (`Header.astro`, `MobileNav.astro`, `Footer.astro`)
-- [ ] Homepage (`/`)
-- [ ] About page (`/about/`)
-- [ ] Specialities page (`/specialities/`)
-- [ ] Contact page (`/contact/`)
-- [ ] Privacy and 404 pages (`/privacy/`, `/404.html`)
+- [x] Shared layout (`src/layouts/BaseLayout.astro`) and SEO head (`src/components/seo/SEOHead.astro`)
+- [x] Header and footer (`Header.astro`, `MobileNav.astro`, `Footer.astro`, `HospitalBrand.astro`)
+- [x] Homepage (`/`) — Stitch-aligned sections (`HeroSection`, `AboutPreviewSection`, `SpecialitiesSection`, `DoctorsSection`, `FacilitiesSection`, `ContactSection`) using centralized data & `hospital-emblem.png`
+- [x] About page (`/about/`) — Stitch-aligned institutional overview, patient-care philosophy, facilities preview, and reception strip
+- [x] Specialities page (`/specialities/`) — All 6 shortlisted specialities with specialist attribution and pending-verification safeguards
+- [x] Contact page (`/contact/`) — Reception details (`+91 98221 31205`), WhatsApp/call actions, no forms, conditional Google Maps directions
+- [x] Privacy and 404 pages (`/privacy/`, `/404.html`) — English & Marathi DPDP draft notice + custom `noindex` 404 page
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)
 - [ ] Client approval
@@ -94,7 +95,7 @@ Never treat any item below as verified or invent values:
 - **Tailwind CSS:** `4.3.5` + `@tailwindcss/vite@4.3.5`
 - **Icons & Sitemap:** `@lucide/astro@1.92.0`, `@astrojs/sitemap@3.7.8` (gated on `PUBLIC_SITE_URL`)
 - **Tooling:** `@astrojs/check@0.9.12`, `prettier@3.10.3`, `prettier-plugin-astro@1.1.2`
-- **Scripts:** `npm run dev`, `npm run check`, `npm run build`, `npm run preview`, `npm run format`, `npm run format:check`
+- **Fonts:** Self-hosted variable `WOFF2` fonts in `public/fonts/` (`Manrope`, `Inter`, `Noto Sans Devanagari` — SIL OFL 1.1, `font-display: swap`, zero external font requests).
 
 ---
 
@@ -111,6 +112,7 @@ Never treat any item below as verified or invent values:
   - *Google Maps (Outbound Link):* External navigation only when clicked; governed by Google's privacy policy.
   - *Doctor Info & Photos:* Public professional details/portraits published by Hospital as Data Fiduciary with verified doctor consent/authorization.
   - *ÖTZI Role:* Website developer/technical agency (no access to patient enquiries or hospital reception systems).
+- **Environment & Preview Protection:** `siteConfig` (`src/config/site.ts`) distinguishes `development`, `preview` (default `npm run build`), and `production` (`PUBLIC_DEPLOY_ENV=production` + confirmed `PUBLIC_SITE_URL`). Indexing (`index, follow`) is disabled by default (`noindex, nofollow`), and client-review preview deployments must additionally be access-restricted (e.g., Cloudflare Access / password gate) before sharing externally.
 
 ---
 
@@ -135,11 +137,11 @@ Never treat any item below as verified or invent values:
 
 ## 9. Latest Development Session
 
-- **Last Completed Task:** Audited `css-what`/`svgo` advisories, fixed `docs/ARCHITECTURE.md` references, connected GitHub `origin` remote (`https://github.com/harshwordsbyharshh/raman-hospital.git`), created asset/reference directories, and implemented locked 9-colour design tokens + base CSS in `src/styles/global.css`.
-- **Important Files Modified:** `docs/ARCHITECTURE.md`, `.gitignore`, `src/styles/global.css`, `src/pages/index.astro`, `BRAIN.md`.
-- **Validation Results:** `npm run check`, `npm run build`, `npm run format:check`, `git diff --check`, and `npm audit` executed (see session report for details).
-- **Remaining Blockers:** Client verification items (Section 5), authentic hospital/doctor media assets, licensed self-hosted `WOFF2` fonts (`Manrope`, `Inter`, `Noto Sans Devanagari`), and legal/hospital sign-off on privacy policy details.
-- **Immediate Next Task:** Hospital data configuration (`src/config/`, `src/data/`, `src/types/`) once/while client assets are gathered.
+- **Last Completed Task:** Verified emblem/wordmark fidelity against original Stitch references, generated branded `1200×630` Open Graph image (`public/social/og-default.png`, 187,157 bytes) using only approved assets and locked palette, and configured `defaultOgImagePath` in `src/config/site.ts`.
+- **Important Files Modified:** `public/social/og-default.png`, `src/config/site.ts`, `BRAIN.md`.
+- **Validation Results:** `npm run check`, `npm run build`, `npm run format:check`, and `git diff --check` executed after final edits.
+- **Remaining Blockers:** Authentic hospital/facility/doctor photographs, client verification items (Section 5), legal/hospital sign-off on `/privacy/`, and live browser verification (Chrome DevTools remote debugging unavailable).
+- **Immediate Next Task:** Implement Technical SEO & Security Hardening (`StructuredData.astro`, `src/pages/robots.txt.ts`, `public/_headers`) and run live browser/accessibility verification.
 
 ---
 

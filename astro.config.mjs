@@ -9,6 +9,9 @@ const siteUrl = process.env.PUBLIC_SITE_URL?.trim();
 export default defineConfig({
   output: "static",
   trailingSlash: "always",
+  devToolbar: {
+    enabled: false,
+  },
   ...(siteUrl ? { site: siteUrl } : {}),
   integrations: [
     // Enable sitemap generation only when the confirmed production domain is provided.

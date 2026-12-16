@@ -1,21 +1,23 @@
 ---
-import "../styles/global.css";
+import AboutPreviewSection from "../components/sections/AboutPreviewSection.astro";
+import ContactSection from "../components/sections/ContactSection.astro";
+import DoctorsSection from "../components/sections/DoctorsSection.astro";
+import FacilitiesSection from "../components/sections/FacilitiesSection.astro";
+import HeroSection from "../components/sections/HeroSection.astro";
+import SpecialitiesSection from "../components/sections/SpecialitiesSection.astro";
+import { hospitalConfig } from "../config/hospital";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Raman Superspeciality Hospital — Development Setup</title>
-  </head>
-  <body class="bg-background text-text">
-    <main class="container-hospital py-16">
-      <h1>Raman Superspeciality Hospital</h1>
-      <p class="mt-3 max-w-prose text-base">
-        Astro development environment and design foundation initialized. Page
-        milestones will be implemented next.
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title={`${hospitalConfig.name.english} — Parbhani | Superspeciality Healthcare`}
+  description="Raman Superspeciality Hospital in Parbhani, Maharashtra. Specialist consultations in Urology, Orthopaedics, General & Laparoscopic Surgery, Gynaecology, Infertility, and Radiology."
+  canonicalPath="/"
+>
+  <HeroSection />
+  <AboutPreviewSection />
+  <SpecialitiesSection />
+  <DoctorsSection />
+  <FacilitiesSection />
+  <ContactSection />
+</BaseLayout>

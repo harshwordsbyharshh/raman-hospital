@@ -1,0 +1,198 @@
+---
+import { Menu, MessageCircle, Phone, X } from "@lucide/astro";
+import { hospitalConfig } from "../../config/hospital";
+import { PRIMARY_NAV_ITEMS } from "../../config/navigation";
+import { getTelHref, getWhatsAppConsultationUrl } from "../../utils/contact";
+import Button from "../ui/Button.astro";
+
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const whatsappUrl = getWhatsAppConsultationUrl();
+const telHref = getTelHref();
+---
+
+<div class="lg:hidden">
+  <button
+    id="mobile-menu-toggle"
+    type="button"
+    class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ice-blue bg-surface p-2 text-heading transition-colors hover:bg-mint/40"
+    aria-expanded="false"
+    aria-controls="mobile-nav-panel"
+    aria-label="Open navigation menu"
+  >
+    <Menu class="h-6 w-6" aria-hidden="true" />
+  </button>
+
+  <div
+    id="mobile-nav-panel"
+    class="fixed inset-0 z-50 hidden bg-navy/40"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+  >
+    <div class="ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto bg-surface p-6 shadow-lg">
+      <div>
+        <div class="flex items-center justify-between border-b border-ice-blue pb-4">
+          <span class="text-sm font-semibold text-heading">
+            {hospitalConfig.name.english}
+          </span>
+          <button
+            id="mobile-menu-close"
+            type="button"
+            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ice-blue bg-surface p-2 text-heading transition-colors hover:bg-mint/40"
+            aria-label="Close navigation menu"
+          >
+            <X class="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <nav aria-label="Mobile primary navigation" class="mt-6">
+          <ul class="m-0 flex list-none flex-col gap-1 p-0">
+            {PRIMARY_NAV_ITEMS.map((item) => {
+              const isActive = currentPath === item.href;
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    class:list={[
+                      "flex min-h-[44px] items-center rounded-md px-3 py-2 text-base font-medium transition-colors",
+                      isActive
+                        ? "bg-mint font-semibold text-heading"
+                        : "text-heading hover:bg-mint/40",
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="mt-8 border-t border-ice-blue pt-6">
+        <div class="flex flex-col gap-3">
+          <Button
+            variant="primary"
+            href={whatsappUrl}
+            external
+            class="w-full"
+            ariaLabel="Enquire about a consultation on WhatsApp"
+          >
+            <MessageCircle class="h-4 w-4" aria-hidden="true" />
+            <span>WhatsApp Reception</span>
+          </Button>
+          <Button
+            variant="secondary"
+            href={telHref}
+            class="w-full"
+            ariaLabel={`Call hospital reception at ${hospitalConfig.contact.receptionPhoneDisplay}`}
+          >
+            <Phone class="h-4 w-4" aria-hidden="true" />
+            <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
+          </Button>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-heading/80">
+          Reception coordinates consultations. WhatsApp is not an appointment
+          confirmation or emergency channel.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const closeBtn = document.getElementById("mobile-menu-close");
+  const panel = document.getElementById("mobile-nav-panel");
+  const mainEl = document.getElementById("main-content");
+  const footerEl = document.querySelector("footer");
+
+  if (toggleBtn && closeBtn && panel) {
+    const getFocusableElements = (): HTMLElement[] =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+
+    const setBackgroundInert = (isInert: boolean) => {
+      if (mainEl) mainEl.inert = isInert;
+      if (footerEl) footerEl.inert = isInert;
+      document.body.style.overflow = isInert ? "hidden" : "";
+    };
+
+    const openMenu = () => {
+      panel.classList.remove("hidden");
+      toggleBtn.setAttribute("aria-expanded", "true");
+      setBackgroundInert(true);
+      closeBtn.focus();
+    };
+
+    const closeMenu = (restoreFocus = true) => {
+      panel.classList.add("hidden");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      setBackgroundInert(false);
+      if (restoreFocus) {
+        toggleBtn.focus();
+      }
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    closeBtn.addEventListener("click", () => closeMenu());
+
+    panel.addEventListener("click", (event) => {
+      if (event.target === panel) {
+        closeMenu();
+      }
+    });
+
+    panel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeMenu(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (toggleBtn.getAttribute("aria-expanded") !== "true") return;
+
+      if (event.key === "Escape") {
+        closeMenu();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = getFocusableElements();
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    const desktopMedia = window.matchMedia("(min-width: 1024px)");
+    desktopMedia.addEventListener("change", (event) => {
+      if (event.matches && toggleBtn.getAttribute("aria-expanded") === "true") {
+        closeMenu(false);
+      }
+    });
+  }
+</script>

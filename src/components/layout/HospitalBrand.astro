@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import hospitalEmblem from "../../assets/branding/hospital-emblem.png";
+import marathiWordmark from "../../assets/branding/marathi-wordmark.png";
+import { hospitalConfig } from "../../config/hospital";
+
+export interface Props {
+  compact?: boolean;
+  decorative?: boolean;
+}
+
+const { compact = false, decorative = false } = Astro.props;
+---
+
+<div class="inline-flex items-center gap-2.5 sm:gap-3">
+  <Image
+    src={hospitalEmblem}
+    alt=""
+    width={compact ? 72 : 96}
+    height={compact ? 74 : 98}
+    format="webp"
+    quality={95}
+    loading="eager"
+    aria-hidden="true"
+    class:list={[
+      "w-auto shrink-0 object-contain",
+      compact ? "h-9" : "h-11 sm:h-12",
+    ]}
+  />
+  <Image
+    src={marathiWordmark}
+    alt={
+      decorative
+        ? ""
+        : `${hospitalConfig.name.marathi} — ${hospitalConfig.name.english}`
+    }
+    width={compact ? 232 : 320}
+    height={compact ? 64 : 88}
+    format="webp"
+    quality={95}
+    loading="eager"
+    aria-hidden={decorative ? "true" : undefined}
+    class:list={[
+      "w-auto shrink-0 object-contain",
+      compact ? "h-8" : "h-9 sm:h-11",
+    ]}
+  />
+</div>
