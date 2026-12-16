@@ -45,9 +45,9 @@ const gridClasses =
 
       {isSingleFacility ? (
         visibleFacilities.map((facility) => (
-          <article class="grid grid-cols-1 items-center overflow-hidden rounded-lg border border-border bg-background-alt shadow-[var(--shadow-card)] md:grid-cols-12">
+          <article class="grid grid-cols-1 items-center overflow-hidden rounded-sm border border-border bg-background-alt md:grid-cols-12">
             {clinicalObservationRoom ? (
-              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-tint md:col-span-5 md:aspect-auto md:h-full md:min-h-[260px]">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-tint md:col-span-6 md:aspect-auto md:h-full md:min-h-[280px]">
                 <Image
                   src={clinicalObservationRoom}
                   alt="Clean clinical observation room with bed and wall-mounted monitor at Raman Superspeciality Hospital, Parbhani"
@@ -60,7 +60,7 @@ const gridClasses =
                 />
               </div>
             ) : (
-              <div class="flex aspect-[4/3] w-full flex-col items-center justify-center bg-surface-tint p-8 text-center md:col-span-5 md:aspect-auto md:h-full md:min-h-[260px]">
+              <div class="flex aspect-[16/9] w-full flex-col items-center justify-center bg-surface-tint p-6 text-center md:col-span-6 md:aspect-auto md:h-full md:min-h-[240px]">
                 <Building
                   class="h-10 w-10 text-primary/75"
                   aria-hidden="true"
@@ -70,7 +70,7 @@ const gridClasses =
                 </span>
               </div>
             )}
-            <div class="flex flex-col gap-3 p-6 sm:p-8 md:col-span-7">
+            <div class="flex flex-col gap-3 p-6 sm:p-8 md:col-span-6 lg:p-10">
               <h3 class="text-xl font-semibold text-heading">
                 {facility.name}
               </h3>

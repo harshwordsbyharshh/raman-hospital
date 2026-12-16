@@ -69,11 +69,11 @@ const whatsappUrl = getWhatsAppConsultationUrl();
       </div>
     </div>
 
-    <!-- Mobile architectural photo frame -->
-    <div class="overflow-hidden rounded-lg border border-border bg-surface p-1.5 lg:hidden">
-      <div class="flex aspect-[16/10] w-full flex-col items-center justify-center rounded-sm bg-surface-tint p-6 text-center">
-        <Building class="h-10 w-10 text-primary/70" aria-hidden="true" />
-        <p class="mt-2.5 m-0 text-xs font-medium text-text-muted">
+    <!-- Mobile architectural photo frame (compact when placeholder is active) -->
+    <div class="overflow-hidden rounded-sm border border-border bg-surface-tint lg:hidden">
+      <div class="flex aspect-[16/7] w-full flex-col items-center justify-center p-4 text-center sm:aspect-[16/9]">
+        <Building class="h-8 w-8 text-primary/70" aria-hidden="true" />
+        <p class="mt-2 m-0 text-xs font-medium text-text-muted">
           {siteConfig.allowPlaceholders
             ? `${hospitalConfig.name.english} — Exterior (Preview Placeholder)`
             : hospitalConfig.name.english}
