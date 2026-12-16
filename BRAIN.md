@@ -59,7 +59,7 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Phase 6.4 — V2 Premium Homepage (`/`) with Hero, QuickNavBar, AboutPreview, Interactive Specialities Selector, 5-Doctor Grid, WhyChoose, Infrastructure, and Reception Contact
 - [x] Phase 6.5 — V2 Interior Pages (`/about/`, `/specialities/`, `/contact/`, `/privacy/`, `/404.html`) + removal of V1 compatibility aliases
 - [x] Phase 6.6 — Responsive & WCAG 2.2 AA accessibility audit (`44px` mobile touch targets, WAI-ARIA Tabs roving `tabindex` + `Home`/`End`, zero broken links/anchors, contrast verified; live browser verification pending)
-- [ ] Phase 6.7 — Authentic photography and asset integration
+- [x] Phase 6.7 — Authentic photography audit & asset integration (`docs/ASSET-INVENTORY.md`; 3 clean WebP preview photos integrated via `<Image />` behind `siteConfig.allowPlaceholders`; 6 excluded for patient privacy/competing branding/quality; V2 `public/social/og-default.png` generated; hero & 5 doctor portraits still missing)
 - [ ] Phase 7.0–8.0 — Technical SEO (`StructuredData.astro`, `robots.txt.ts`, `public/_headers`), security/DPDP verification, client approval, and deployment
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)

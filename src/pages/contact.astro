@@ -1,5 +1,6 @@
 ---
 import { Clock, MapPin, MessageCircle, Navigation, Phone } from "@lucide/astro";
+import { Image } from "astro:assets";
 import Button from "../components/ui/Button.astro";
 import Container from "../components/ui/Container.astro";
 import PageHero from "../components/ui/PageHero.astro";
@@ -15,6 +16,12 @@ import {
 const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
 const mapsUrl = getGoogleMapsDirectionsUrl();
+const ramanDiagnosticExterior =
+  import.meta.env.PUBLIC_DEPLOY_ENV !== "production" &&
+  siteConfig.allowPlaceholders
+    ? (await import("../assets/hospital/raman-diagnostic-exterior.webp"))
+        .default
+    : undefined;
 
 const enquiryTopics = [
   {
@@ -231,14 +238,33 @@ const enquiryTopics = [
         </div>
 
         <figure class="m-0 lg:col-span-6">
-          <div class="flex aspect-[16/10] w-full flex-col items-center justify-center rounded-lg border border-border bg-surface-tint p-8 text-center">
-            <MapPin class="h-10 w-10 text-primary/75" aria-hidden="true" />
-            <p class="mt-3 m-0 text-sm font-medium text-text-muted">
-              {siteConfig.allowPlaceholders
-                ? `${hospitalConfig.address.city} Location Reference (Verified Maps Link Pending)`
-                : hospitalConfig.address.display}
-            </p>
-          </div>
+          {ramanDiagnosticExterior ? (
+            <>
+              <div class="mx-auto aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-lg border border-border bg-surface-tint">
+                <Image
+                  src={ramanDiagnosticExterior}
+                  alt="Raman Diagnostic Center exterior entrance showing Sonography and X-Ray signage in Parbhani"
+                  width={720}
+                  height={960}
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption class="mx-auto mt-2.5 max-w-[420px] text-xs text-text-muted">
+                Raman Diagnostic Center entrance, {hospitalConfig.address.city}{" "}
+                (pending client publication approval).
+              </figcaption>
+            </>
+          ) : (
+            <div class="flex aspect-[16/10] w-full flex-col items-center justify-center rounded-lg border border-border bg-surface-tint p-8 text-center">
+              <MapPin class="h-10 w-10 text-primary/75" aria-hidden="true" />
+              <p class="mt-3 m-0 text-sm font-medium text-text-muted">
+                {hospitalConfig.address.display}
+              </p>
+            </div>
+          )}
         </figure>
       </div>
     </Container>
