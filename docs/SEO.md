@@ -37,7 +37,8 @@ Consistent **Name, Address, and Phone (NAP)** details must be maintained across 
 | **English Name** | Raman Superspeciality Hospital | Confirmed |
 | **Marathi Name** | रमण सुपरस्पेशालिटी हॉस्पिटल | Confirmed |
 | **Target Location** | Parbhani, Maharashtra, India | Confirmed |
-| **Street / Area** | Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra, India | Partial (PIN code pending) |
+| **Street / Area (English)** | Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra — 431401, India | Confirmed |
+| **Address (Marathi)** | भार्गव ले-आउट, न्यू डॉक्टर लाईन, बस स्टँड रोड, परभणी, महाराष्ट्र — ४३१४०१ | Confirmed |
 | **Official Reception & WhatsApp** | `+91 98221 31205` | Confirmed |
 | **Hospital Manager (Internal)** | Ram Satpute | Internal only — **do not publish** |
 | **Canonical Production Domain** | *Pending domain registration* | Pending |
@@ -308,3 +309,37 @@ Achieved via static HTML, build-time image optimization, self-hosted `WOFF2` fon
 - Maintain the approved 5-page + 404 sitemap (no blog, no individual doctor pages, no new routes).
 - **Do not** introduce GEO, unnecessary paid SEO tools/packages, databases, or backend APIs.
 - Defer domain registration, deployment, and Search Console/GBP account setup until the designated project phase.
+
+---
+
+## 19. Phase 7.1 Technical & Local SEO Implementation Summary
+
+### Implemented Architecture
+- **Centralized NAP (`src/config/hospital.ts`):** Confirmed PIN code `431401` integrated across English (`Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra — 431401, India`) and Marathi (`भार्गव ले-आउट, न्यू डॉक्टर लाईन, बस स्टँड रोड, परभणी, महाराष्ट्र — ४३१४०१`) address fields, Footer, Contact Us, and Schema.org JSON-LD.
+- **Metadata (`src/components/seo/SEOHead.astro`):** Unique page `<title>`, `<meta name="description">`, trailing-slash canonical URL normalization (when `PUBLIC_SITE_URL` is set), fail-closed `robots` meta (`noindex, nofollow` unless `PUBLIC_DEPLOY_ENV=production`, `PUBLIC_SITE_URL` set, and `PUBLIC_ENABLE_INDEXING=true`), Open Graph (`1200×630` `image/png` `/social/og-default.png`), and Twitter/X cards.
+- **Structured Data (`src/components/seo/StructuredData.astro`):** Schema.org `@graph` containing `Hospital` (with `PostalAddress` including `postalCode: "431401"`, `telephone: "+919822131205"`, `alternateName`), `WebSite` (homepage), `WebPage` (interior routes), and `BreadcrumbList` (interior routes). Omitted on `/404.html`. Zero fabricated `geo`, `openingHoursSpecification`, `aggregateRating`, `review`, `sameAs`, or unverified procedures.
+- **Dynamic `robots.txt` (`src/pages/robots.txt.ts`):** Outputs `Disallow: /` in development/preview and `Allow: /` + `Sitemap: <PUBLIC_SITE_URL>/sitemap-index.xml` only when `PUBLIC_ENABLE_INDEXING=true` in production.
+- **Sitemap (`astro.config.mjs`):** `@astrojs/sitemap` enabled only when `PUBLIC_SITE_URL` is provided; filters out `/404/` and `/404.html`.
+
+### Google Search Console Readiness Checklist (Post-Launch)
+1. Confirm HTTPS production domain (`PUBLIC_SITE_URL`) and DNS readiness.
+2. Create a Google Search Console **Domain property** (or URL-prefix property) and verify ownership via DNS TXT record (do not add unverified meta tokens beforehand).
+3. Deploy with `PUBLIC_DEPLOY_ENV=production`, `PUBLIC_SITE_URL=https://<domain>`, and `PUBLIC_ENABLE_INDEXING=true`.
+4. Submit `<PUBLIC_SITE_URL>/sitemap-index.xml` in Search Console.
+5. Run URL Inspection on `/`, `/about/`, `/specialities/`, `/contact/`, `/privacy/`.
+6. Monitor Index Coverage and Core Web Vitals after real user traffic accumulates.
+
+### Google Business Profile Readiness Checklist (Post-Launch)
+1. Create or claim the official **Raman Superspeciality Hospital** listing (do not duplicate listings).
+2. Align exact NAP: `Raman Superspeciality Hospital`, `Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra 431401`, `+91 98221 31205`.
+3. Select accurate primary/secondary healthcare categories (e.g., Hospital / Urology / Orthopaedic / Maternity categories as verified).
+4. Add verified hospital & OPD opening hours, official website URL, and client-approved, privacy-safe photographs.
+5. Verify physical pin location and supply the confirmed Google Maps URL / coordinates back to `src/config/hospital.ts`.
+
+### Remaining Verified-Content & Launch Blockers
+- Confirmed production domain (`PUBLIC_SITE_URL`).
+- Verified Google Maps URL and GPS coordinates.
+- Verified hospital opening hours, OPD timings, establishment year, and emergency availability.
+- Verified medical procedures/treatments per speciality and confirmed in-house facilities list.
+- Client publication approval for the 3 preview photographs + missing hero/doctor photographs.
+- Legal/hospital approval of the `/privacy/` policy and DPDP grievance contact.

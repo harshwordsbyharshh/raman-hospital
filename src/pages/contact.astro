@@ -47,9 +47,13 @@ const enquiryTopics = [
 ---
 
 <BaseLayout
-  title={`Contact Us | ${hospitalConfig.name.english}`}
-  description={`Contact ${hospitalConfig.name.english} reception in ${hospitalConfig.address.city} via WhatsApp or telephone (${hospitalConfig.contact.receptionPhoneDisplay}) for consultation timings and directions.`}
+  title={`Contact Us | ${hospitalConfig.name.english}, ${hospitalConfig.address.city}`}
+  description={`Contact ${hospitalConfig.name.english} reception at ${hospitalConfig.address.display} via WhatsApp or telephone (${hospitalConfig.contact.receptionPhoneDisplay}) for consultation timings and directions.`}
   canonicalPath="/contact/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Contact Us", path: "/contact/" },
+  ]}
 >
   <PageHero
     eyebrow="Contact Reception"
@@ -215,6 +219,14 @@ const enquiryTopics = [
                 <p class="m-0 mt-1 text-base leading-relaxed text-text-muted">
                   {hospitalConfig.address.display}
                 </p>
+                {hospitalConfig.address.marathiDisplay && (
+                  <p
+                    lang="mr"
+                    class="m-0 mt-1 font-[family-name:var(--font-devanagari)] text-sm leading-relaxed text-text-muted"
+                  >
+                    {hospitalConfig.address.marathiDisplay}
+                  </p>
+                )}
               </div>
             </div>
 

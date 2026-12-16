@@ -1,0 +1,105 @@
+---
+import { hospitalConfig } from "../../config/hospital";
+import { siteConfig } from "../../config/site";
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
+}
+
+const { title, description, canonicalPath = "/", breadcrumbs } = Astro.props;
+
+const baseUrl = siteConfig.siteUrl ? `${siteConfig.siteUrl}/` : undefined;
+const hospitalId = baseUrl ? `${siteConfig.siteUrl}/#hospital` : "#hospital";
+const websiteId = baseUrl ? `${siteConfig.siteUrl}/#website` : "#website";
+
+const normalizedPath = canonicalPath.startsWith("/")
+  ? canonicalPath
+  : `/${canonicalPath}`;
+const pageUrl = baseUrl
+  ? new URL(normalizedPath, baseUrl).toString()
+  : undefined;
+const ogImageUrl =
+  baseUrl && siteConfig.defaultOgImagePath
+    ? new URL(siteConfig.defaultOgImagePath, baseUrl).toString()
+    : undefined;
+
+const hospitalEntity: Record<string, unknown> = {
+  "@type": "Hospital",
+  "@id": hospitalId,
+  name: hospitalConfig.name.english,
+  alternateName: hospitalConfig.name.marathi,
+  description:
+    "Raman Superspeciality Hospital in Parbhani, Maharashtra offering specialist consultations in Urology & Andrology, Orthopaedics & Joint Replacement, General & Laparoscopic Surgery, Obstetrics & Gynaecology, Infertility Care, and Radiology.",
+  telephone: hospitalConfig.contact.receptionPhoneE164,
+  ...(baseUrl ? { url: siteConfig.siteUrl } : {}),
+  ...(ogImageUrl ? { logo: ogImageUrl, image: ogImageUrl } : {}),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: hospitalConfig.address.street,
+    addressLocality: hospitalConfig.address.city,
+    addressRegion: hospitalConfig.address.state,
+    ...(hospitalConfig.address.pinCode
+      ? { postalCode: hospitalConfig.address.pinCode }
+      : {}),
+    addressCountry: "IN",
+  },
+};
+
+const graph: Record<string, unknown>[] = [hospitalEntity];
+
+if (normalizedPath === "/") {
+  graph.push({
+    "@type": "WebSite",
+    "@id": websiteId,
+    name: hospitalConfig.name.english,
+    inLanguage: siteConfig.defaultLanguage,
+    ...(baseUrl ? { url: siteConfig.siteUrl } : {}),
+    publisher: { "@id": hospitalId },
+  });
+} else {
+  graph.push({
+    "@type": "WebPage",
+    ...(pageUrl ? { "@id": pageUrl, url: pageUrl } : {}),
+    name: title,
+    description,
+    inLanguage: siteConfig.defaultLanguage,
+    about: { "@id": hospitalId },
+  });
+}
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, index) => {
+      const crumbPath = crumb.path.startsWith("/")
+        ? crumb.path
+        : `/${crumb.path}`;
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        ...(baseUrl ? { item: new URL(crumbPath, baseUrl).toString() } : {}),
+      };
+    }),
+  });
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": graph,
+};
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(jsonLd)}
+/>

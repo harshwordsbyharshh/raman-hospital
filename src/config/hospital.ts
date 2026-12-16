@@ -16,10 +16,12 @@ export const hospitalConfig: HospitalConfig = {
     city: "Parbhani",
     state: "Maharashtra",
     country: "India",
-    pinCode: undefined,
+    pinCode: "431401",
     display:
-      "Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra, India",
-    verificationStatus: "pending",
+      "Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra — 431401, India",
+    marathiDisplay:
+      "भार्गव ले-आउट, न्यू डॉक्टर लाईन, बस स्टँड रोड, परभणी, महाराष्ट्र — ४३१४०१",
+    verificationStatus: "confirmed",
   },
   contact: {
     receptionPhoneDisplay: "+91 98221 31205",

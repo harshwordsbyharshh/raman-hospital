@@ -22,9 +22,13 @@ const urologyClinicCorridor =
 ---
 
 <BaseLayout
-  title={`About Us | ${hospitalConfig.name.english}`}
-  description={`Learn about ${hospitalConfig.name.english} in ${hospitalConfig.address.city}, ${hospitalConfig.address.state}, our patient-care approach, specialist faculty, and hospital infrastructure.`}
+  title={`About Us | ${hospitalConfig.name.english}, ${hospitalConfig.address.city}`}
+  description={`Learn about ${hospitalConfig.name.english} in ${hospitalConfig.address.city}, ${hospitalConfig.address.state} (${hospitalConfig.address.pinCode}), our patient-care approach, specialist faculty, and hospital infrastructure.`}
   canonicalPath="/about/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about/" },
+  ]}
 >
   <PageHero
     eyebrow={`About ${hospitalConfig.name.english}`}

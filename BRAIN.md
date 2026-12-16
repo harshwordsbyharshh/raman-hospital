@@ -61,7 +61,8 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Phase 6.6 — Responsive & WCAG 2.2 AA accessibility audit (`44px` mobile touch targets, WAI-ARIA Tabs roving `tabindex` + `Home`/`End`, zero broken links/anchors, contrast verified; live browser verification pending)
 - [x] Phase 6.7 — Authentic photography audit & asset integration (`docs/ASSET-INVENTORY.md`; 3 clean WebP preview photos integrated via `<Image />` behind `siteConfig.allowPlaceholders`; 6 excluded for patient privacy/competing branding/quality; V2 `public/social/og-default.png` generated; hero & 5 doctor portraits still missing)
 - [x] Phase 6.8 — Final visual refinement (unboxed Swiss-editorial Clinical Approach & Consultation bands, portrait-led 2-col mobile / 5-col desktop Doctors grid, compact mobile visual placeholders, tighter Specialities/About/Contact rhythm)
-- [ ] Phase 7.0–8.0 — Technical SEO (`StructuredData.astro`, `robots.txt.ts`, `public/_headers`), security/DPDP verification, client approval, and deployment
+- [x] Phase 7.1 — Technical & Local SEO (`StructuredData.astro`, `robots.txt.ts`, confirmed PIN `431401` in `hospital.ts`, OG image dimensions/MIME metadata, `BreadcrumbList` on interior routes, `docs/SEO.md` GSC/GBP checklists)
+- [ ] Phase 7.2–8.0 — Security hardening (`public/_headers`, CSP), DPDP verification, client approval, and deployment
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)
 - [ ] Client approval
@@ -75,8 +76,7 @@ Never treat any item below as verified or invent values:
 
 - Doctor photographs (neutral non-AI placeholders required in development)
 - Verified English name spellings, qualifications, and designations for all 5 doctors
-- Complete hospital postal address and PIN code
-- Verified Google Maps link and coordinates
+- Verified Google Maps link and coordinates (PIN code `431401` confirmed)
 - Hospital and OPD opening hours
 - Confirmed in-house facilities and infrastructure list
 - Confirmed medical treatments/procedures per speciality

@@ -17,6 +17,10 @@ const sections = [
   title={`Privacy Policy (Draft) | ${hospitalConfig.name.english}`}
   description={`Draft website privacy notice for ${hospitalConfig.name.english} explaining static architecture, hosting logs, reception WhatsApp/phone enquiries, and DPDP Act 2023 readiness.`}
   canonicalPath="/privacy/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Privacy Policy", path: "/privacy/" },
+  ]}
 >
   <PageHero
     eyebrow="Legal & Privacy"

@@ -15,6 +15,7 @@ export interface HospitalConfig {
     country: string;
     pinCode?: string;
     display: string;
+    marathiDisplay?: string;
     verificationStatus: VerificationStatus;
   };
   contact: {

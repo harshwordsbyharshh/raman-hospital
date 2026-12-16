@@ -3,6 +3,9 @@ import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
 import MobileContactBar from "../components/layout/MobileContactBar.astro";
 import SEOHead from "../components/seo/SEOHead.astro";
+import StructuredData, {
+  type BreadcrumbItem,
+} from "../components/seo/StructuredData.astro";
 import { siteConfig } from "../config/site";
 import "../styles/global.css";
 
@@ -13,6 +16,7 @@ export interface Props {
   ogType?: "website" | "article";
   ogImage?: string;
   noindex?: boolean;
+  breadcrumbs?: readonly BreadcrumbItem[];
 }
 
 const {
@@ -22,6 +26,7 @@ const {
   ogType = "website",
   ogImage,
   noindex = false,
+  breadcrumbs,
 } = Astro.props;
 ---
 
@@ -45,6 +50,14 @@ const {
       ogImage={ogImage}
       noindex={noindex}
     />
+    {!noindex && (
+      <StructuredData
+        title={title}
+        description={description}
+        canonicalPath={canonicalPath}
+        breadcrumbs={breadcrumbs}
+      />
+    )}
   </head>
   <body class="flex min-h-screen flex-col bg-background text-text">
     <a
