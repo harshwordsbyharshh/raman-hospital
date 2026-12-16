@@ -96,10 +96,11 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": graph,
 };
+
+const safeJsonLd = JSON.stringify(jsonLd)
+  .replace(/</g, "\\u003c")
+  .replace(/>/g, "\\u003e")
+  .replace(/&/g, "\\u0026");
 ---
 
-<script
-  is:inline
-  type="application/ld+json"
-  set:html={JSON.stringify(jsonLd)}
-/>
+<script is:inline type="application/ld+json" set:html={safeJsonLd} />

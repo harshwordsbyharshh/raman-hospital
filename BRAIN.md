@@ -62,7 +62,8 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Phase 6.7 — Authentic photography audit & asset integration (`docs/ASSET-INVENTORY.md`; 3 clean WebP preview photos integrated via `<Image />` behind `siteConfig.allowPlaceholders`; 6 excluded for patient privacy/competing branding/quality; V2 `public/social/og-default.png` generated; hero & 5 doctor portraits still missing)
 - [x] Phase 6.8 — Final visual refinement (unboxed Swiss-editorial Clinical Approach & Consultation bands, portrait-led 2-col mobile / 5-col desktop Doctors grid, compact mobile visual placeholders, tighter Specialities/About/Contact rhythm)
 - [x] Phase 7.1 — Technical & Local SEO (`StructuredData.astro`, `robots.txt.ts`, confirmed PIN `431401` in `hospital.ts`, OG image dimensions/MIME metadata, `BreadcrumbList` on interior routes, `docs/SEO.md` GSC/GBP checklists)
-- [ ] Phase 7.2–8.0 — Security hardening (`public/_headers`, CSP), DPDP verification, client approval, and deployment
+- [x] Phase 7.2 — Production Security Hardening (`public/_headers` with strict CSP without `'unsafe-inline'`/`'unsafe-eval'`, externalized `public/scripts/`, URL/JSON-LD hardening, draft `/privacy/` `noindex`, `docs/SECURITY.md`)
+- [ ] Phase 7.3–8.0 — DPDP privacy review, client approval, and deployment
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)
 - [ ] Client approval

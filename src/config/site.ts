@@ -1,8 +1,29 @@
 import type { DeployEnvironment, SiteConfig } from "../types/hospital";
 import { hospitalConfig } from "./hospital";
 
-const rawSiteUrl = import.meta.env.PUBLIC_SITE_URL?.trim();
-const siteUrl = rawSiteUrl ? rawSiteUrl.replace(/\/+$/, "") : undefined;
+function parseValidatedProductionUrl(raw?: string): string | undefined {
+  const trimmed = raw?.trim();
+  if (!trimmed) return undefined;
+
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase();
+    if (
+      parsed.protocol !== "https:" ||
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "::1" ||
+      host.endsWith(".pages.dev")
+    ) {
+      return undefined;
+    }
+    return parsed.origin;
+  } catch {
+    return undefined;
+  }
+}
+
+const siteUrl = parseValidatedProductionUrl(import.meta.env.PUBLIC_SITE_URL);
 
 function resolveDeployEnvironment(): DeployEnvironment {
   if (import.meta.env.DEV) {

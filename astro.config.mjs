@@ -3,7 +3,32 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-const siteUrl = process.env.PUBLIC_SITE_URL?.trim();
+/**
+ * @param {string | undefined} raw
+ * @returns {string | undefined}
+ */
+function parseValidatedSiteUrl(raw) {
+  const trimmed = raw?.trim();
+  if (!trimmed) return undefined;
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.toLowerCase();
+    if (
+      parsed.protocol !== "https:" ||
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "::1" ||
+      host.endsWith(".pages.dev")
+    ) {
+      return undefined;
+    }
+    return parsed.origin;
+  } catch {
+    return undefined;
+  }
+}
+
+const siteUrl = parseValidatedSiteUrl(process.env.PUBLIC_SITE_URL);
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,12 +39,14 @@ export default defineConfig({
   },
   ...(siteUrl ? { site: siteUrl } : {}),
   integrations: [
-    // Enable sitemap generation only when the confirmed production domain is provided.
+    // Enable sitemap generation only when a valid HTTPS production domain is provided.
     ...(siteUrl
       ? [
           sitemap({
             filter: (page) =>
-              !page.endsWith("/404/") && !page.endsWith("/404.html"),
+              !page.endsWith("/404/") &&
+              !page.endsWith("/404.html") &&
+              !page.endsWith("/privacy/"),
           }),
         ]
       : []),
