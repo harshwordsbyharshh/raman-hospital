@@ -88,6 +88,7 @@ const initial = enrichedSpecialities[0];
                 id={`spec-tab-${item.id}`}
                 aria-selected={isSelected ? "true" : "false"}
                 aria-controls="speciality-panel"
+                tabindex={isSelected ? 0 : -1}
                 data-spec-index={idx}
                 class:list={[
                   "spec-tab flex min-h-[56px] w-full items-center justify-between gap-3 rounded-sm border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
@@ -237,6 +238,7 @@ const initial = enrichedSpecialities[0];
       tabs.forEach((tab, i) => {
         const active = i === idx;
         tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.setAttribute("tabindex", active ? "0" : "-1");
         tab.classList.toggle("border-primary", active);
         tab.classList.toggle("bg-primary", active);
         tab.classList.toggle("text-action-text", active);
@@ -277,6 +279,12 @@ const initial = enrichedSpecialities[0];
         } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
           event.preventDefault();
           selectTab((current - 1 + tabs.length) % tabs.length, true);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          selectTab(0, true);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          selectTab(tabs.length - 1, true);
         }
       });
     });

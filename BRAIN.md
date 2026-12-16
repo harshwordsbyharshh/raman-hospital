@@ -58,7 +58,8 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Phase 6.3 — V2 Shared Header (`39px` utility bar + `88px` nav), MobileNav, Footer, and MobileContactBar
 - [x] Phase 6.4 — V2 Premium Homepage (`/`) with Hero, QuickNavBar, AboutPreview, Interactive Specialities Selector, 5-Doctor Grid, WhyChoose, Infrastructure, and Reception Contact
 - [x] Phase 6.5 — V2 Interior Pages (`/about/`, `/specialities/`, `/contact/`, `/privacy/`, `/404.html`) + removal of V1 compatibility aliases
-- [ ] Phase 6.6–6.7 — Mobile responsiveness, WCAG 2.2 AA, and authentic photography integration
+- [x] Phase 6.6 — Responsive & WCAG 2.2 AA accessibility audit (`44px` mobile touch targets, WAI-ARIA Tabs roving `tabindex` + `Home`/`End`, zero broken links/anchors, contrast verified; live browser verification pending)
+- [ ] Phase 6.7 — Authentic photography and asset integration
 - [ ] Phase 7.0–8.0 — Technical SEO (`StructuredData.astro`, `robots.txt.ts`, `public/_headers`), security/DPDP verification, client approval, and deployment
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)
@@ -140,11 +141,11 @@ Never treat any item below as verified or invent values:
 
 ## 9. Latest Development Session
 
-- **Last Completed Task:** Committed Phase 6.4 checkpoint (`4656622`) on `feature/premium-healthcare-redesign`, refactored `PageHero.astro` and `ContactStripSection.astro`, implemented all 5 V2 interior pages (`/about/`, `/specialities/`, `/contact/`, `/privacy/`, `/404.html`), updated `SpecialityCard.astro` to V2 tokens, and removed obsolete V1 compatibility aliases from `src/styles/global.css`.
-- **Important Files Modified:** `src/components/ui/PageHero.astro`, `src/components/sections/ContactStripSection.astro`, `src/components/hospital/SpecialityCard.astro`, `src/styles/global.css`, `src/pages/about.astro`, `src/pages/specialities.astro`, `src/pages/contact.astro`, `src/pages/privacy.astro`, `src/pages/404.astro`, `BRAIN.md`.
-- **Validation Results:** `npm run check`, `npm run build`, `npm run format:check`, `git diff --check`, and `git status` executed after final edits.
-- **Remaining Blockers:** Authentic hospital/facility/doctor photographs, client verification items (Section 5), legal/hospital sign-off on `/privacy/`, and live browser verification (Chrome DevTools remote debugging unavailable).
-- **Immediate Next Task:** Phase 6.6 — Mobile responsiveness and WCAG 2.2 AA accessibility verification across `320px`–`1920px`.
+- **Last Completed Task:** Committed Phase 6.5 checkpoint (`d4440f3`) on `feature/premium-healthcare-redesign`, investigated `DevToolsActivePort ENOENT` (Chrome installed, not running with remote debugging), audited all 6 built routes for headings/landmarks/links/anchors/WCAG contrast, upgraded mobile touch targets to `>= 44px` (`Footer.astro`, `PageHero.astro`, `privacy.astro`, `specialities.astro`), and added roving `tabindex` + `Home`/`End` support to `SpecialitiesSection.astro`.
+- **Important Files Modified:** `src/components/layout/Footer.astro`, `src/components/ui/PageHero.astro`, `src/pages/privacy.astro`, `src/pages/specialities.astro`, `src/components/sections/SpecialitiesSection.astro`, `BRAIN.md`.
+- **Validation Results:** `npm run check`, `npm run build`, `npm run format:check`, `git diff --check`, and static `dist/` link/anchor/heading/WCAG contrast checks passed; live Chrome DevTools viewport/AT testing NOT TESTED (`DevToolsActivePort` absent).
+- **Remaining Blockers:** Live browser responsive/screenshot verification (`320px`–`1920px`) & manual screen-reader/keyboard testing, authentic hospital/facility/doctor photographs (Phase 6.7), client verification items (Section 5), and legal/hospital sign-off on `/privacy/`.
+- **Immediate Next Task:** Phase 6.7 — Authentic photography and asset integration (or manual Chrome DevTools review at `http://localhost:4321/`).
 
 ---
 
