@@ -1,47 +1,70 @@
 ---
 import { ArrowRight, HeartHandshake } from "@lucide/astro";
 import { hospitalConfig } from "../../config/hospital";
+import { siteConfig } from "../../config/site";
 import Container from "../ui/Container.astro";
 ---
 
-<section class="bg-surface py-14 lg:py-20">
+<section id="about" class="bg-surface py-14 lg:py-24">
   <Container>
-    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-      <div class="lg:col-span-5">
-        <div class="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-xl border border-ice-blue bg-mint/45 p-6 text-center">
-          <HeartHandshake class="h-10 w-10 text-forest" aria-hidden="true" />
-          <p class="mt-3 m-0 text-sm font-medium text-heading/80">
-            Patient Consultation &amp; Care
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
+      <div class="flex flex-col gap-5 lg:col-span-6">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+            aria-hidden="true"
+          ></span>
+          <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+            About {hospitalConfig.name.english}
           </p>
         </div>
-      </div>
 
-      <div class="flex flex-col gap-4 lg:col-span-7">
-        <div class="h-0.5 w-10 bg-forest" aria-hidden="true"></div>
         <h2 class="text-balance text-heading">
-          Patient-Centred Care Built on Clarity and Respect
-        </h2>
-        <p class="m-0 max-w-[62ch] text-base leading-relaxed text-text sm:text-[17px]">
-          At {hospitalConfig.name.english}, quality healthcare begins with
-          listening carefully. Every patient and family member is welcomed with
-          unhurried consultations, clear medical explanations, and coordinated
-          care.
-        </p>
-        <p class="m-0 max-w-[62ch] text-base leading-relaxed text-text">
-          Thoughtfully planned for comfort and accessibility—especially for
-          senior citizens—with direct guidance from our reception desk in{" "}
+          Dedicated specialist care in the heart of{" "}
           {hospitalConfig.address.city}.
+        </h2>
+
+        <p class="m-0 max-w-[60ch] text-base leading-relaxed text-text-muted sm:text-[17px]">
+          At {hospitalConfig.name.english} ({hospitalConfig.name.marathi}),
+          clinical care begins with listening carefully. Patients and families
+          are welcomed with unhurried consultations, clear explanations, and
+          respectful coordination through our reception desk.
         </p>
+
+        <p class="m-0 max-w-[60ch] text-base leading-relaxed text-text-muted">
+          Our specialist departments work together to support thoughtful
+          diagnosis and follow-up care in an accessible environment designed for
+          comfort—especially for senior citizens.
+        </p>
+
         <div class="pt-1">
           <a
             href="/about/"
-            class="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-forest underline underline-offset-4 transition-colors hover:text-navy"
+            class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
           >
-            <span>Learn More About Us</span>
+            <span>Learn more about our hospital</span>
             <ArrowRight class="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>
+
+      <figure class="m-0 lg:col-span-6">
+        <div class="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-lg border border-border bg-surface-tint p-8 text-center">
+          <HeartHandshake
+            class="h-12 w-12 text-primary/70"
+            aria-hidden="true"
+          />
+          <p class="mt-3 m-0 text-sm font-medium text-text-muted">
+            {siteConfig.allowPlaceholders
+              ? "Hospital consultation photography (Preview Placeholder)"
+              : hospitalConfig.name.english}
+          </p>
+        </div>
+        <figcaption class="mt-2.5 text-xs text-text-muted">
+          Patient-centred specialist consultations at{" "}
+          {hospitalConfig.name.english}, {hospitalConfig.address.city}.
+        </figcaption>
+      </figure>
     </div>
   </Container>
 </section>

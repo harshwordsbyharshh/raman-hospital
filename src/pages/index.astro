@@ -4,20 +4,24 @@ import ContactSection from "../components/sections/ContactSection.astro";
 import DoctorsSection from "../components/sections/DoctorsSection.astro";
 import FacilitiesSection from "../components/sections/FacilitiesSection.astro";
 import HeroSection from "../components/sections/HeroSection.astro";
+import QuickNavBar from "../components/sections/QuickNavBar.astro";
 import SpecialitiesSection from "../components/sections/SpecialitiesSection.astro";
+import WhyChooseSection from "../components/sections/WhyChooseSection.astro";
 import { hospitalConfig } from "../config/hospital";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title={`${hospitalConfig.name.english} — Parbhani | Superspeciality Healthcare`}
-  description="Raman Superspeciality Hospital in Parbhani, Maharashtra. Specialist consultations in Urology, Orthopaedics, General & Laparoscopic Surgery, Gynaecology, Infertility, and Radiology."
+  title={`${hospitalConfig.name.english} — ${hospitalConfig.address.city}, ${hospitalConfig.address.state}`}
+  description="Raman Superspeciality Hospital in Parbhani, Maharashtra. Specialist consultations in Urology & Andrology, Orthopaedics & Joint Replacement, General & Laparoscopic Surgery, Obstetrics & Gynaecology, Infertility Care, and Radiology."
   canonicalPath="/"
 >
   <HeroSection />
+  <QuickNavBar />
   <AboutPreviewSection />
   <SpecialitiesSection />
   <DoctorsSection />
+  <WhyChooseSection />
   <FacilitiesSection />
   <ContactSection />
 </BaseLayout>

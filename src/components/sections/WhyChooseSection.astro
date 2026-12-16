@@ -1,0 +1,69 @@
+---
+import Container from "../ui/Container.astro";
+import { hospitalConfig } from "../../config/hospital";
+
+const pillars = [
+  {
+    title: "Specialist Medical Care",
+    description:
+      "Consultations led by qualified specialists across urology, orthopaedics, general and laparoscopic surgery, obstetrics and gynaecology, infertility, and radiology.",
+  },
+  {
+    title: "Patient-Centered Communication",
+    description:
+      "Unhurried discussions and plain-language medical explanations so patients and senior family members understand every step of care.",
+  },
+  {
+    title: "Diagnostic Support",
+    description:
+      "Radiology and diagnostic imaging evaluation integrated into specialist consultation workflows for timely clinical decisions.",
+  },
+  {
+    title: "Coordinated Consultation",
+    description:
+      "Direct reception guidance via telephone and WhatsApp so patients can confirm specialist OPD availability without complex online forms.",
+  },
+] as const;
+---
+
+<section
+  id="approach"
+  class="border-y border-secondary/20 bg-secondary-tint py-14 lg:py-24"
+>
+  <Container>
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="flex flex-col gap-4 lg:col-span-4">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+            aria-hidden="true"
+          ></span>
+          <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+            Our Clinical Approach
+          </p>
+        </div>
+        <h2 class="text-balance text-heading">
+          Why {hospitalConfig.name.english}
+        </h2>
+        <p class="m-0 text-base leading-relaxed text-text-muted">
+          Built around clinical clarity, respectful communication, and direct
+          personal coordination for families in {hospitalConfig.address.city}.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8 lg:gap-5">
+        {pillars.map((pillar, idx) => (
+          <article class="flex flex-col gap-2 rounded-lg border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+            <span class="text-xs font-semibold tabular-nums text-secondary">
+              0{idx + 1}
+            </span>
+            <h3 class="text-lg font-semibold text-heading">{pillar.title}</h3>
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              {pillar.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>

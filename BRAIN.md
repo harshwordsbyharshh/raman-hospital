@@ -56,7 +56,7 @@ Read these before implementation (do not duplicate their contents here):
 - [x] V1 baseline checkpoint (`b00bcf7`, tag `v1-baseline` on `main`) & V2 branch (`feature/premium-healthcare-redesign`)
 - [x] Phase 6.1 & 6.2 — V2 preparation, documentation updates, V2 design tokens, `Inter` + `Noto Sans Devanagari` typography, and `1280px` layout foundations
 - [x] Phase 6.3 — V2 Shared Header (`39px` utility bar + `88px` nav), MobileNav, Footer, and MobileContactBar
-- [ ] Phase 6.4 — V2 Premium Homepage (`/`)
+- [x] Phase 6.4 — V2 Premium Homepage (`/`) with Hero, QuickNavBar, AboutPreview, Interactive Specialities Selector, 5-Doctor Grid, WhyChoose, Infrastructure, and Reception Contact
 - [ ] Phase 6.5 — V2 Interior Pages (`/about/`, `/specialities/`, `/contact/`, `/privacy/`, `/404.html`)
 - [ ] Phase 6.6–6.7 — Mobile responsiveness, WCAG 2.2 AA, and authentic photography integration
 - [ ] Phase 7.0–8.0 — Technical SEO (`StructuredData.astro`, `robots.txt.ts`, `public/_headers`), security/DPDP verification, client approval, and deployment
@@ -140,11 +140,11 @@ Never treat any item below as verified or invent values:
 
 ## 9. Latest Development Session
 
-- **Last Completed Task:** Committed Phase 6.2 checkpoint (`0185c54`) on `feature/premium-healthcare-redesign` and implemented Phase 6.3 V2 shared layout components (`Header.astro`, `HospitalBrand.astro`, `MobileNav.astro`, `Footer.astro`, `MobileContactBar.astro`, `Button.astro`, `BaseLayout.astro`).
-- **Important Files Modified:** `src/components/layout/Header.astro`, `src/components/layout/HospitalBrand.astro`, `src/components/layout/MobileNav.astro`, `src/components/layout/Footer.astro`, `src/components/layout/MobileContactBar.astro`, `src/components/ui/Button.astro`, `src/layouts/BaseLayout.astro`, `src/components/sections/DoctorsSection.astro`, `src/components/sections/FacilitiesSection.astro`, `src/pages/specialities.astro`, `BRAIN.md`.
+- **Last Completed Task:** Committed Phase 6.3 checkpoint (`9acf95e`) on `feature/premium-healthcare-redesign` and implemented Phase 6.4 V2 Premium Homepage (`HeroSection`, `QuickNavBar`, `AboutPreviewSection`, interactive `SpecialitiesSection`, `DoctorsSection` + `DoctorCard`, `WhyChooseSection`, `FacilitiesSection`, `ContactSection`, `index.astro`).
+- **Important Files Modified:** `src/pages/index.astro`, `src/components/hospital/DoctorCard.astro`, `src/components/sections/HeroSection.astro`, `src/components/sections/QuickNavBar.astro`, `src/components/sections/AboutPreviewSection.astro`, `src/components/sections/SpecialitiesSection.astro`, `src/components/sections/DoctorsSection.astro`, `src/components/sections/WhyChooseSection.astro`, `src/components/sections/FacilitiesSection.astro`, `src/components/sections/ContactSection.astro`, `BRAIN.md`.
 - **Validation Results:** `npm run check`, `npm run build`, `npm run format:check`, `git diff --check`, and `git status` executed after final edits.
 - **Remaining Blockers:** Authentic hospital/facility/doctor photographs, client verification items (Section 5), legal/hospital sign-off on `/privacy/`, and live browser verification (Chrome DevTools remote debugging unavailable).
-- **Immediate Next Task:** Phase 6.4 — Implement V2 Premium Homepage (`/`) on `feature/premium-healthcare-redesign`.
+- **Immediate Next Task:** Phase 6.5 — Refactor interior pages (`/about/`, `/specialities/`, `/contact/`, `/privacy/`, `/404.html`) to V2 on `feature/premium-healthcare-redesign`.
 
 ---
 

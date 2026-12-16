@@ -1,0 +1,78 @@
+---
+import {
+  ArrowRight,
+  MapPin,
+  Phone,
+  Stethoscope,
+  UserSearch,
+} from "@lucide/astro";
+import { hospitalConfig } from "../../config/hospital";
+import { getTelHref } from "../../utils/contact";
+import Container from "../ui/Container.astro";
+
+const telHref = getTelHref();
+
+const pathways = [
+  {
+    title: "Find a Specialist",
+    description: "Five specialist doctors",
+    href: "/#specialists",
+    icon: UserSearch,
+  },
+  {
+    title: "Explore Specialities",
+    description: "Six clinical departments",
+    href: "/specialities/",
+    icon: Stethoscope,
+  },
+  {
+    title: "Contact Reception",
+    description: hospitalConfig.contact.receptionPhoneDisplay,
+    href: telHref,
+    icon: Phone,
+  },
+  {
+    title: "Get Directions",
+    description: `${hospitalConfig.address.city}, ${hospitalConfig.address.state}`,
+    href: "/contact/",
+    icon: MapPin,
+  },
+] as const;
+---
+
+<section
+  aria-label="Quick Patient Actions"
+  class="border-b border-border bg-surface"
+>
+  <Container>
+    <div class="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-y-0 lg:min-h-[98px] lg:grid-cols-4 lg:divide-x lg:divide-border">
+      {pathways.map((item) => {
+        const IconComponent = item.icon;
+        return (
+          <a
+            href={item.href}
+            class="group flex min-h-[72px] items-center justify-between gap-3 px-1 py-4 transition-colors hover:bg-background-alt sm:px-4 lg:px-5"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-surface-tint text-primary transition-colors group-hover:bg-primary group-hover:text-action-text">
+                <IconComponent class="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <span class="block text-sm font-semibold text-heading">
+                  {item.title}
+                </span>
+                <span class="block text-xs text-text-muted">
+                  {item.description}
+                </span>
+              </div>
+            </div>
+            <ArrowRight
+              class="h-4 w-4 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+              aria-hidden="true"
+            />
+          </a>
+        );
+      })}
+    </div>
+  </Container>
+</section>

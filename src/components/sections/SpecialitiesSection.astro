@@ -1,47 +1,284 @@
 ---
-import { ArrowRight } from "@lucide/astro";
+import { ArrowRight, MessageCircle, Stethoscope } from "@lucide/astro";
 import { siteConfig } from "../../config/site";
+import { doctors } from "../../data/doctors";
 import { specialities } from "../../data/specialities";
+import { getWhatsAppConsultationUrl } from "../../utils/contact";
 import { filterPublishable } from "../../utils/content";
-import SpecialityCard from "../hospital/SpecialityCard.astro";
 import Container from "../ui/Container.astro";
 
 const visibleSpecialities = filterPublishable(specialities);
+const whatsappUrl = getWhatsAppConsultationUrl();
+
+const specialistsBySpecialityId: Record<string, string> = {
+  "urology-andrology": "Dr. Sainath Balaji Revanwar",
+  "orthopaedics-joint-replacement": "Dr. Mahesh Deshmukh",
+  "general-laparoscopic-surgery": "Dr. Pradeep Pawar (Patil)",
+  "obstetrics-gynaecology": "Dr. Kanchan Venkatesh Harale",
+  "infertility-care": "Dr. Kanchan Venkatesh Harale",
+  "radiology-diagnostic-imaging": "Dr. Shalaka Sainath Revanwar (Madurwar)",
+};
+
+const enrichedSpecialities = visibleSpecialities.map((item, index) => ({
+  ...item,
+  index,
+  counter: `0${index + 1} / 0${visibleSpecialities.length}`,
+  specialist:
+    specialistsBySpecialityId[item.id] ??
+    doctors.find((d) => d.speciality === item.name)?.name ??
+    "Specialist Consultation",
+}));
+
+const initial = enrichedSpecialities[0];
 ---
 
-{visibleSpecialities.length > 0 && (
-  <section class="border-t border-ice-blue bg-surface py-14 lg:py-20">
-    <Container class="flex flex-col gap-8 lg:gap-10">
-      <div class="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-        <div class="flex flex-col gap-2.5 lg:col-span-6">
-          <div class="h-0.5 w-10 bg-forest" aria-hidden="true" />
-          <h2 class="text-balance text-heading">Our Specialities</h2>
+{initial && (
+  <section
+    id="specialities"
+    class="border-y border-border bg-background-alt py-14 lg:py-24"
+  >
+    <Container class="flex flex-col gap-8 lg:gap-12">
+      <div class="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8">
+        <div class="flex flex-col gap-3 lg:col-span-6">
+          <div class="flex items-center gap-2.5">
+            <span
+              class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+              aria-hidden="true"
+            />
+            <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+              Clinical Departments
+            </p>
+          </div>
+          <h2 class="text-balance text-heading">Medical Specialities</h2>
         </div>
-        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:col-span-6">
-          <p class="m-0 max-w-md text-base leading-relaxed text-text">
-            Specialist clinical departments structured for coordinated patient
-            consultations.
+        <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end lg:col-span-6">
+          <p class="m-0 max-w-md text-base leading-relaxed text-text-muted">
+            Select a department below to view specialist leadership and
+            consultation details.
             {siteConfig.allowPlaceholders && (
-              <span class="block text-xs font-medium text-forest">
-                Preview: detailed service lists are being finalized.
+              <span class="block text-xs font-medium text-primary">
+                Preview: detailed clinical procedures are pending confirmation.
               </span>
             )}
           </p>
           <a
             href="/specialities/"
-            class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-base font-semibold text-forest underline underline-offset-4 transition-colors hover:text-navy"
+            class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
           >
-            <span>View All Specialities</span>
+            <span>All Specialities</span>
             <ArrowRight class="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-        {visibleSpecialities.map((speciality) => (
-          <SpecialityCard speciality={speciality} />
-        ))}
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+        <!-- Speciality Selector Tabs -->
+        <div
+          role="tablist"
+          aria-label="Medical Specialities"
+          class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
+          data-specialities={JSON.stringify(enrichedSpecialities)}
+        >
+          {enrichedSpecialities.map((item, idx) => {
+            const isSelected = idx === 0;
+            return (
+              <button
+                type="button"
+                role="tab"
+                id={`spec-tab-${item.id}`}
+                aria-selected={isSelected ? "true" : "false"}
+                aria-controls="speciality-panel"
+                data-spec-index={idx}
+                class:list={[
+                  "spec-tab flex min-h-[56px] w-full items-center justify-between gap-3 rounded-sm border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  isSelected
+                    ? "border-primary bg-primary text-action-text"
+                    : "border-border bg-surface text-text hover:border-primary/40 hover:bg-surface-tint/50",
+                ]}
+              >
+                <span class="flex flex-col gap-0.5">
+                  <span class="text-sm font-semibold leading-snug sm:text-[15px]">
+                    {item.name}
+                  </span>
+                  <span
+                    class:list={[
+                      "spec-tab-sub text-xs",
+                      isSelected ? "text-white/85" : "text-text-muted",
+                    ]}
+                  >
+                    {item.specialist}
+                  </span>
+                </span>
+                <ArrowRight
+                  class:list={[
+                    "spec-tab-icon h-4 w-4 shrink-0 transition-transform",
+                    isSelected ? "text-white" : "text-text-muted",
+                  ]}
+                  aria-hidden="true"
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        <!-- Synchronized Active Speciality Panel -->
+        <div
+          id="speciality-panel"
+          role="tabpanel"
+          aria-labelledby={`spec-tab-${initial.id}`}
+          aria-live="polite"
+          class="overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] lg:col-span-7"
+        >
+          <div class="flex aspect-[16/9] w-full flex-col items-center justify-center border-b border-border bg-surface-tint p-6 text-center">
+            <Stethoscope class="h-11 w-11 text-primary/75" aria-hidden="true" />
+            <p
+              id="spec-panel-photo-label"
+              class="mt-3 m-0 text-sm font-medium text-text-muted"
+            >
+              {initial.name} — Clinical Consultation (Preview Placeholder)
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-4 p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span
+                id="spec-panel-lead"
+                class="text-xs font-semibold uppercase tracking-wider text-secondary"
+              >
+                {initial.specialist}
+              </span>
+              <span
+                id="spec-panel-counter"
+                class="text-xs font-medium tabular-nums text-text-muted"
+              >
+                {initial.counter}
+              </span>
+            </div>
+
+            <h3 id="spec-panel-title" class="text-2xl font-bold text-heading">
+              {initial.name}
+            </h3>
+
+            <p
+              id="spec-panel-desc"
+              class="m-0 text-base leading-relaxed text-text-muted"
+            >
+              {initial.shortDescription}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 border-t border-border pt-4">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-action-text transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <MessageCircle class="h-4 w-4" aria-hidden="true" />
+                <span>Enquire with Reception</span>
+              </a>
+              <a
+                id="spec-panel-link"
+                href={`/specialities/#${initial.id}`}
+                class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
+              >
+                <span>Department Details</span>
+                <ArrowRight class="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </Container>
   </section>
 )}
+
+<script>
+  const tablist = document.querySelector<HTMLElement>(
+    '[role="tablist"][data-specialities]',
+  );
+  const panel = document.getElementById("speciality-panel");
+  const titleEl = document.getElementById("spec-panel-title");
+  const leadEl = document.getElementById("spec-panel-lead");
+  const descEl = document.getElementById("spec-panel-desc");
+  const counterEl = document.getElementById("spec-panel-counter");
+  const photoLabelEl = document.getElementById("spec-panel-photo-label");
+  const linkEl = document.getElementById(
+    "spec-panel-link",
+  ) as HTMLAnchorElement | null;
+
+  if (tablist && panel && titleEl && leadEl && descEl && counterEl) {
+    const items = JSON.parse(tablist.dataset.specialities ?? "[]") as Array<{
+      id: string;
+      name: string;
+      specialist: string;
+      shortDescription: string;
+      counter: string;
+    }>;
+    const tabs = Array.from(
+      tablist.querySelectorAll<HTMLButtonElement>(".spec-tab"),
+    );
+
+    const selectTab = (idx: number, moveFocus = false) => {
+      const item = items[idx];
+      if (!item) return;
+
+      titleEl.textContent = item.name;
+      leadEl.textContent = item.specialist;
+      descEl.textContent = item.shortDescription;
+      counterEl.textContent = item.counter;
+      if (photoLabelEl) {
+        photoLabelEl.textContent = `${item.name} — Clinical Consultation (Preview Placeholder)`;
+      }
+      if (linkEl) {
+        linkEl.href = `/specialities/#${item.id}`;
+      }
+      panel.setAttribute("aria-labelledby", `spec-tab-${item.id}`);
+
+      tabs.forEach((tab, i) => {
+        const active = i === idx;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.classList.toggle("border-primary", active);
+        tab.classList.toggle("bg-primary", active);
+        tab.classList.toggle("text-action-text", active);
+        tab.classList.toggle("border-border", !active);
+        tab.classList.toggle("bg-surface", !active);
+        tab.classList.toggle("text-text", !active);
+        tab.classList.toggle("hover:border-primary/40", !active);
+        tab.classList.toggle("hover:bg-surface-tint/50", !active);
+
+        const sub = tab.querySelector(".spec-tab-sub");
+        const icon = tab.querySelector(".spec-tab-icon");
+        if (sub) {
+          sub.classList.toggle("text-white/85", active);
+          sub.classList.toggle("text-text-muted", !active);
+        }
+        if (icon) {
+          icon.classList.toggle("text-white", active);
+          icon.classList.toggle("text-text-muted", !active);
+        }
+      });
+
+      if (moveFocus) {
+        tabs[idx]?.focus();
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.dataset.specIndex ?? 0);
+        selectTab(idx);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        const current = Number(tab.dataset.specIndex ?? 0);
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          event.preventDefault();
+          selectTab((current + 1) % tabs.length, true);
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          selectTab((current - 1 + tabs.length) % tabs.length, true);
+        }
+      });
+    });
+  }
+</script>
