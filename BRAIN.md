@@ -65,7 +65,17 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Phase 7.2 — Production Security Hardening (`public/_headers` with strict CSP without `'unsafe-inline'`/`'unsafe-eval'`, externalized `public/scripts/`, URL/JSON-LD hardening, draft `/privacy/` `noindex`, `docs/SECURITY.md`)
 - [x] Phase 7.3 — Privacy & DPDP Readiness (`docs/PRIVACY-COMPLIANCE.md`, `src/pages/privacy.astro` security/retention/rights/children's data updates, `/fonts/*` revalidation caching, `sitemap` gated on `PUBLIC_ENABLE_INDEXING`)
 - [x] Phase 7.4 — Performance Optimization (`docs/PERFORMANCE.md`, removed unused `manrope-latin-variable.woff2` `-24.5 KB`, optimized PNG icons `-98.7 KB`, added `/scripts/*` revalidation caching, total `dist/` `977 KB` -> `854 KB`)
-- [ ] Phase 7.5–8.0 — Final QA, client approval, and deployment
+- [x] Phase 7.5 — Final Quality Assurance & Release Readiness (`docs/QA-REPORT.md`, `docs/CLIENT-APPROVAL.md`, `docs/DEPLOYMENT.md`, `320px` doctor grid fix `grid-cols-1 min-[360px]:grid-cols-2`, complete Marathi privacy draft, 6-config env matrix verified)
+- [ ] Phase 8.0 — Client approval & Cloudflare Pages production deployment
+
+### V2 RC1 Development Freeze Status (`v2.0.0-rc.1`)
+- Active development completed.
+- Technical static validation completed (`format:check`, `astro check`, `astro build`, `git diff --check`).
+- Client approval pending ([CLIENT-APPROVAL.md](./docs/CLIENT-APPROVAL.md)).
+- Final photography pending (Hero, Hospital Intro, 5 Doctor Portraits, and sign-off on 3 preview photos).
+- Live browser validation pending (`DevToolsActivePort ENOENT` locally; run manual checklist post-deploy).
+- Public production launch blocked (pending client content, photography, legal entity/grievance contact, and custom domain).
+- Search engine indexing disabled (`noindex, nofollow` / `Disallow: /`).
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)
 - [ ] Client approval
