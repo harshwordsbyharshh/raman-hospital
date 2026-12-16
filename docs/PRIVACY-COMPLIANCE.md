@@ -59,8 +59,8 @@ Verified against source code (`src/`) and built static output (`dist/`):
 ## 6. Privacy Notice Requirements (`src/pages/privacy.astro`)
 
 - Plain-language English notice + Marathi summary (`#mr-summary`, `lang="mr"`).
+- **Marathi completeness note:** `#mr-summary` is currently a shorter summary of the English notice (it does not yet translate the full DPDP `G.S.R. 846(E)` timeline, retention boundaries, rights, and children's data sections 1:1). A complete, human-reviewed Marathi translation must be approved alongside the English policy before final publication.
 - Marked as **Draft** and **`noindex={true}`** (excluded from `robots.txt` Allow and `sitemap-0.xml`) until hospital legal approval.
-- Marathi legal terminology flagged for human review before launch.
 
 ---
 

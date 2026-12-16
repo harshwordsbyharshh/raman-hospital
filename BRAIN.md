@@ -64,7 +64,8 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Phase 7.1 — Technical & Local SEO (`StructuredData.astro`, `robots.txt.ts`, confirmed PIN `431401` in `hospital.ts`, OG image dimensions/MIME metadata, `BreadcrumbList` on interior routes, `docs/SEO.md` GSC/GBP checklists)
 - [x] Phase 7.2 — Production Security Hardening (`public/_headers` with strict CSP without `'unsafe-inline'`/`'unsafe-eval'`, externalized `public/scripts/`, URL/JSON-LD hardening, draft `/privacy/` `noindex`, `docs/SECURITY.md`)
 - [x] Phase 7.3 — Privacy & DPDP Readiness (`docs/PRIVACY-COMPLIANCE.md`, `src/pages/privacy.astro` security/retention/rights/children's data updates, `/fonts/*` revalidation caching, `sitemap` gated on `PUBLIC_ENABLE_INDEXING`)
-- [ ] Phase 7.4–8.0 — Performance optimization, client approval, and deployment
+- [x] Phase 7.4 — Performance Optimization (`docs/PERFORMANCE.md`, removed unused `manrope-latin-variable.woff2` `-24.5 KB`, optimized PNG icons `-98.7 KB`, added `/scripts/*` revalidation caching, total `dist/` `977 KB` -> `854 KB`)
+- [ ] Phase 7.5–8.0 — Final QA, client approval, and deployment
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)
 - [ ] Client approval
