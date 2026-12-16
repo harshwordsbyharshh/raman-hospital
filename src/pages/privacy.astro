@@ -9,7 +9,8 @@ const sections = [
   { id: "sec-1", label: "1. Hospital Identity & Scope" },
   { id: "sec-2", label: "2. Personal Data Processing" },
   { id: "sec-3", label: "3. DPDP Act 2023 & Rules 2025" },
-  { id: "sec-4", label: "4. Pending Launch Confirmations" },
+  { id: "sec-4", label: "4. Security, Retention & Rights" },
+  { id: "sec-5", label: "5. Pending Launch Confirmations" },
 ] as const;
 ---
 
@@ -138,9 +139,13 @@ const sections = [
                 Clicking a WhatsApp link opens WhatsApp with a generic
                 administrative greeting to hospital reception (
                 {hospitalConfig.contact.receptionPhoneDisplay}). No patient name
-                or medical condition is placed in the prefilled URL. WhatsApp is
-                operated independently by WhatsApp LLC, and reception enquiries
-                do not confirm an appointment or serve as an emergency channel.
+                or medical condition is placed in the prefilled URL, and no
+                WhatsApp tracking SDK is installed. WhatsApp is operated
+                independently by WhatsApp LLC under its own terms and privacy
+                policy. Reception enquiries do not confirm an appointment or
+                serve as an emergency channel—please avoid sending sensitive
+                medical records or unnecessary personal information in an
+                initial enquiry.
               </li>
               <li>
                 <strong class="text-heading">Telephone Enquiries:</strong>{" "}
@@ -212,9 +217,55 @@ const sections = [
             </ul>
           </div>
 
-          <div id="sec-4" class="flex scroll-mt-36 flex-col gap-2">
+          <div id="sec-4" class="flex scroll-mt-36 flex-col gap-3">
             <h2 class="text-2xl font-semibold text-heading">
-              4. Pending Confirmations Before Public Launch
+              4. Security, Retention, Rights &amp; Children&apos;s Data
+            </h2>
+            <ul class="m-0 flex list-disc flex-col gap-2 pl-5 text-base leading-relaxed text-text-muted">
+              <li>
+                <strong class="text-heading">Security Safeguards:</strong> The
+                website uses a static architecture with no patient database,
+                HTTPS transport, and restrictive HTTP security headers (such as
+                Content Security Policy and clickjacking protections).
+              </li>
+              <li>
+                <strong class="text-heading">Data Retention:</strong> This
+                website does not store form submissions or user accounts.
+                Hosting/CDN security log retention and any subsequent hospital
+                reception or medical record retention are governed by provider
+                terms and hospital policies (pending confirmation).
+              </li>
+              <li>
+                <strong class="text-heading">
+                  Data Principal Rights &amp; Grievance Redressal:
+                </strong>{" "}
+                Subject to applicable legal commencement, individuals may seek
+                access, correction, erasure, consent withdrawal, or grievance
+                redressal once the hospital&apos;s verified privacy and
+                grievance contact details are published.
+              </li>
+              <li>
+                <strong class="text-heading">Children&apos;s Data:</strong> This
+                informational website does not contain patient registration
+                forms or knowingly collect children&apos;s personal data
+                directly. Subsequent clinical care involving minors is subject
+                to parental or guardian consent at the hospital.
+              </li>
+              <li>
+                <strong class="text-heading">
+                  External Services &amp; Updates:
+                </strong>{" "}
+                External services linked from this site (such as WhatsApp or
+                future Google Maps links) are governed by their own privacy
+                policies. This draft notice will be updated with an effective
+                date upon hospital and legal approval.
+              </li>
+            </ul>
+          </div>
+
+          <div id="sec-5" class="flex scroll-mt-36 flex-col gap-2">
+            <h2 class="text-2xl font-semibold text-heading">
+              5. Pending Confirmations Before Public Launch
             </h2>
             <p class="m-0 text-base leading-relaxed text-text-muted">
               Before this policy becomes effective,{" "}

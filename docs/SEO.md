@@ -319,7 +319,7 @@ Achieved via static HTML, build-time image optimization, self-hosted `WOFF2` fon
 - **Metadata (`src/components/seo/SEOHead.astro`):** Unique page `<title>`, `<meta name="description">`, trailing-slash canonical URL normalization (when `PUBLIC_SITE_URL` is set), fail-closed `robots` meta (`noindex, nofollow` unless `PUBLIC_DEPLOY_ENV=production`, `PUBLIC_SITE_URL` set, and `PUBLIC_ENABLE_INDEXING=true`), Open Graph (`1200×630` `image/png` `/social/og-default.png`), and Twitter/X cards.
 - **Structured Data (`src/components/seo/StructuredData.astro`):** Schema.org `@graph` containing `Hospital` (with `PostalAddress` including `postalCode: "431401"`, `telephone: "+919822131205"`, `alternateName`), `WebSite` (homepage), `WebPage` (interior routes), and `BreadcrumbList` (interior routes). Omitted on `/404.html`. Zero fabricated `geo`, `openingHoursSpecification`, `aggregateRating`, `review`, `sameAs`, or unverified procedures.
 - **Dynamic `robots.txt` (`src/pages/robots.txt.ts`):** Outputs `Disallow: /` in development/preview and `Allow: /` + `Sitemap: <PUBLIC_SITE_URL>/sitemap-index.xml` only when `PUBLIC_ENABLE_INDEXING=true` in production.
-- **Sitemap (`astro.config.mjs`):** `@astrojs/sitemap` enabled only when `PUBLIC_SITE_URL` is provided; filters out `/404/` and `/404.html`.
+- **Sitemap (`astro.config.mjs`):** `@astrojs/sitemap` enabled only when `PUBLIC_DEPLOY_ENV=production`, `PUBLIC_SITE_URL` is valid HTTPS, and `PUBLIC_ENABLE_INDEXING=true`; filters out `/404/`, `/404.html`, and draft `/privacy/`.
 
 ### Google Search Console Readiness Checklist (Post-Launch)
 1. Confirm HTTPS production domain (`PUBLIC_SITE_URL`) and DNS readiness.

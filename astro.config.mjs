@@ -29,6 +29,10 @@ function parseValidatedSiteUrl(raw) {
 }
 
 const siteUrl = parseValidatedSiteUrl(process.env.PUBLIC_SITE_URL);
+const isProductionIndexingEnabled =
+  process.env.PUBLIC_DEPLOY_ENV === "production" &&
+  Boolean(siteUrl) &&
+  process.env.PUBLIC_ENABLE_INDEXING === "true";
 
 // https://astro.build/config
 export default defineConfig({
@@ -39,8 +43,8 @@ export default defineConfig({
   },
   ...(siteUrl ? { site: siteUrl } : {}),
   integrations: [
-    // Enable sitemap generation only when a valid HTTPS production domain is provided.
-    ...(siteUrl
+    // Enable sitemap generation only when production indexing is explicitly authorized.
+    ...(isProductionIndexingEnabled
       ? [
           sitemap({
             filter: (page) =>

@@ -63,7 +63,8 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Phase 6.8 — Final visual refinement (unboxed Swiss-editorial Clinical Approach & Consultation bands, portrait-led 2-col mobile / 5-col desktop Doctors grid, compact mobile visual placeholders, tighter Specialities/About/Contact rhythm)
 - [x] Phase 7.1 — Technical & Local SEO (`StructuredData.astro`, `robots.txt.ts`, confirmed PIN `431401` in `hospital.ts`, OG image dimensions/MIME metadata, `BreadcrumbList` on interior routes, `docs/SEO.md` GSC/GBP checklists)
 - [x] Phase 7.2 — Production Security Hardening (`public/_headers` with strict CSP without `'unsafe-inline'`/`'unsafe-eval'`, externalized `public/scripts/`, URL/JSON-LD hardening, draft `/privacy/` `noindex`, `docs/SECURITY.md`)
-- [ ] Phase 7.3–8.0 — DPDP privacy review, client approval, and deployment
+- [x] Phase 7.3 — Privacy & DPDP Readiness (`docs/PRIVACY-COMPLIANCE.md`, `src/pages/privacy.astro` security/retention/rights/children's data updates, `/fonts/*` revalidation caching, `sitemap` gated on `PUBLIC_ENABLE_INDEXING`)
+- [ ] Phase 7.4–8.0 — Performance optimization, client approval, and deployment
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)
 - [ ] Client approval
