@@ -168,36 +168,36 @@ All consultation buttons across the website must direct visitors to hospital rec
 
 ---
 
-## 12. Locked Brand Colour Palette & Wordmark Rules
+## 12. V2 Brand Colour System & Wordmark Rules
 
-The following colour palette is **permanently finalized**. Never alter these HEX codes or the recommended overall visual proportions.
+The V1 nine-colour palette is superseded by the finalized V2 colour system:
 
-| Colour Name | HEX Code | Target Proportion | Role / Usage |
+| Role | Colour Name | HEX Code | Usage |
 | :--- | :--- | :--- | :--- |
-| **Pale Mint Green** | `#CFE5D9` | 30% | Dominant primary surface / soft background |
-| **Soft Sage Green** | `#9DC7B2` | 25% | Dominant secondary surface / accents |
-| **Pure White** | `#FFFFFF` | 25% | Clean content cards & primary canvas |
-| **Pale Ice Blue** | `#D6E4ED` | 6% | Subtle secondary surface / dividers |
-| **Powder Blue** | `#AFD3E5` | 4% | Supporting UI accents |
-| **Pastel Sky Blue** | `#8BC0DC` | 2% | Supporting highlights |
-| **Deep Forest Green** | `#285C48` | 3% | High-contrast headings, icons, primary CTAs |
-| **Deep Navy** | `#25283D` | 4% | Body text, dark UI elements, wordmark (`सुपरस्पेशालिटी हॉस्पिटल`) |
-| **Bright Red** | `#E10600` | 1% | Brand wordmark accent (`रमण`) & critical brand emphasis |
+| **Primary** | **Clinical Blue** | `#176B98` | Primary CTAs, active navigation, links, clinical icons |
+| **Primary** | **Institutional Navy** | `#123B63` | Secondary/institutional CTAs, utility bar, footer surface |
+| **Secondary** | **Deep Teal Green** | `#247568` | Healthcare identity accents, secondary clinical highlights |
+| **Secondary** | **Soft Sage Green** | `#E6F0EA` | Gentle healthcare tint surface |
+| **Accent** | **Warm Amber** | `#D99A38` | Restrained accent highlights |
+| **Neutral Surface** | **Pure White** | `#FFFFFF` | Dominant page and card canvas |
+| **Neutral Surface** | **Cloud White** | `#F4F8FB` | Subtle alternating section background |
+| **Neutral Surface** | **Soft Medical Blue** | `#E4EFF6` | Supporting medical-blue container tint |
+| **Text** | **Midnight Slate** | `#182D40` | Headings and primary readable text |
+| **Text** | **Muted Slate** | `#4C6075` | Supporting body copy, captions, labels |
+| **Border** | **Cool Grey** | `#DCE3E9` | Subtle structural borders and dividers |
+| **Original Brand** | **Raman Red** | `#E10600` | Original hospital brand identity (`रमण`) |
 
 **Branding & Proportion Rules:**
-- Mint and sage green are the dominant colours.
-- Preserve the original hospital emblem and Marathi wordmark.
-- **रमण** must be rendered in **Bright Red (`#E10600`)**.
-- **सुपरस्पेशालिटी हॉस्पिटल** must be rendered in **Deep Navy (`#25283D`)**.
-- Proportions represent overall visual targets across the site, not mandatory ratios for every individual section.
+- Pure White (`#FFFFFF`) is the dominant surface; blue establishes institutional credibility; green establishes healthcare identity; amber is a restrained accent; red belongs primarily to the original hospital brand identity.
+- Preserve the original hospital emblem and Marathi wordmark (`रमण` `#E10600`, `सुपरस्पेशालिटी हॉस्पिटल` `#123B63`/`#182D40`).
 
 ---
 
 ## 13. Design Reference
 
-- **Figma V3 Reference:** [Raman Superspeciality Hospital — Website Design (Node 8-976)](https://www.figma.com/design/QdDKQrbxpFOZv25bHTK5B6/Raman-Superspeciality-Hospital-%E2%80%94-Website-Design?node-id=8-976)
-- **Visual Direction:** Institutional, premium, minimalist healthcare appearance.
-- **Status:** Client approval remains pending.
+- **Figma V2 Reference:** [Raman Superspeciality Hospital — Final Design V2](https://www.figma.com/design/QhnyI9rXN2w9qQN9zamwWa/Raman-Superspeciality-Hospital-%E2%80%94-Final-Design-V2.?node-id=0-1)
+- **Local Stitch V2 Exports:** `references/design-v2/` (with Narayana Health full-page screenshot as institutional inspiration only)
+- **Visual Direction:** Bespoke institutional healthcare website with editorial typography, calm whitespace, and restrained styling.
 
 ---
 

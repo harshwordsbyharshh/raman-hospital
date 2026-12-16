@@ -362,8 +362,8 @@ All reception contact links are generated from `src/config/hospital.ts` and `src
 ## 14. Styling Architecture
 
 - **Framework & Tokens:** Tailwind CSS paired with centralized CSS custom properties in `src/styles/global.css` as specified in [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
-- **Locked Palette:** All nine finalized HEX codes and their target proportions remain strictly enforced; no additional brand colours may be introduced.
-- **Layout:** Fluid CSS Grid and Flexbox across standard breakpoints (`320px`, `390px`, `768px`, `1024px`, `1440px+`), avoiding fixed Figma pixel heights.
+- **Locked V2 Palette:** Pure White (`#FFFFFF`) dominant surface, Clinical Blue (`#176B98`), Institutional Navy (`#123B63`), Deep Teal Green (`#247568`), Soft Sage (`#E6F0EA`), Warm Amber (`#D99A38`), Cloud White (`#F4F8FB`), Soft Medical Blue (`#E4EFF6`), Midnight Slate (`#182D40`), Muted Slate (`#4C6075`), Cool Grey (`#DCE3E9`), and Raman Red (`#E10600`).
+- **Layout:** Fluid CSS Grid and Flexbox across standard breakpoints (`320px`, `390px`, `768px`, `1024px`, `1280px` max container, `1440px+`), avoiding fixed Figma pixel heights.
 - **Restraint:** Minimal custom CSS, no duplicated style rules, and no heavy UI component libraries.
 
 ---
@@ -389,7 +389,7 @@ Detailed implementation will be documented in `docs/SEO.md`.
 
 - Minimal client-side JavaScript (essential interactive UI only).
 - Build-time optimized images (`AVIF`/`WebP`) with explicit dimensions.
-- Self-hosted `WOFF2` fonts (`Manrope`, `Inter`, `Noto Sans Devanagari`) with `font-display: swap` and subsetting.
+- Self-hosted `WOFF2` fonts (`Inter`, `Noto Sans Devanagari`) with `font-display: swap` and subsetting.
 - Zero unnecessary third-party scripts or heavy animation libraries.
 - **No auto-loaded external map `<iframe>`:** The `/contact/` page links out to Google Maps directions rather than loading heavy third-party map embeds on page load.
 

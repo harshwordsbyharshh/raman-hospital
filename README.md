@@ -6,7 +6,7 @@ Static commercial hospital showcase website for **Raman Superspeciality Hospital
 
 - **Framework:** Astro (`output: 'static'`, `trailingSlash: 'always'`)
 - **Language:** TypeScript (`astro/tsconfigs/strict`)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + centralized CSS tokens
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + centralized V2 CSS tokens (`Inter` + `Noto Sans Devanagari` self-hosted `WOFF2`)
 - **Icons:** `@lucide/astro`
 - **SEO:** `@astrojs/sitemap` (enabled when `PUBLIC_SITE_URL` is configured with the confirmed production domain)
 - **Formatting & Checks:** Prettier (`prettier-plugin-astro`), `@astrojs/check`

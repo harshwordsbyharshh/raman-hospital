@@ -26,11 +26,11 @@ Separate documentation files for data, security, and testing (`DATA.md`, `SECURI
 
 ## 3. Non-Negotiable Rules
 
-- Never change the finalized nine-colour palette (`#CFE5D9`, `#9DC7B2`, `#FFFFFF`, `#D6E4ED`, `#AFD3E5`, `#8BC0DC`, `#285C48`, `#25283D`, `#E10600`).
+- Never change the finalized V2 colour system (`#176B98`, `#123B63`, `#247568`, `#E6F0EA`, `#D99A38`, `#FFFFFF`, `#F4F8FB`, `#E4EFF6`, `#182D40`, `#4C6075`, `#DCE3E9`, `#E10600`).
 - Never alter or distort the original circular hospital emblem or Marathi wordmark (`रमण सुपरस्पेशालिटी हॉस्पिटल`).
 - Never introduce unauthorized features (no contact forms, databases, CMS, auth, chatbots, or appointment backends).
 - Preserve the approved website routes (`/`, `/about/`, `/specialities/`, `/contact/`, `/privacy/`, and `/404.html`).
-- Follow the Figma V3 design direction while fixing responsive and doctor-grid issues.
+- Follow the Final Figma V2 and Stitch V2 design direction (with Narayana Health screenshot as institutional inspiration only) while building genuinely responsive layouts.
 - Maintain hospital-first branding (hospital identity more prominent than consultation buttons).
 - Use **only** the official reception and WhatsApp number: `+91 98221 31205` (never publish Ram Satpute's or any additional phone numbers).
 - Never fabricate hospital, facility, or doctor information.
@@ -95,8 +95,8 @@ Do **not** introduce React, Next.js, databases, authentication systems, backend 
 - Use centralized `:root` CSS design tokens (`--color-*`).
 - Preserve all finalized HEX values and target visual proportions.
 - Maintain original logo and Marathi wordmark aspect ratios on Pure White (`#FFFFFF`) backgrounds.
-- Use fluid responsive CSS Grid/Flexbox layouts (`320px` to `1440px+`).
-- Maintain consistent typography (`Manrope`, `Inter`, `Noto Sans Devanagari`) and spacing tokens (`4px–96px`).
+- Use fluid responsive CSS Grid/Flexbox layouts (`320px` to `1440px+`, `1280px` max container, `32px` desktop padding).
+- Maintain consistent typography (`Inter`, `Noto Sans Devanagari`) and spacing tokens (`4px–96px`).
 - Prioritize authentic hospital photography (`AVIF`/`WebP` via Astro Image/Picture).
 - Follow mobile-first WCAG 2.2 AA accessibility principles (`≥ 44px` touch targets, `:focus-visible`, contrast pairings).
 - Avoid unnecessary animations, glassmorphism, blobs, and heavy visual effects.

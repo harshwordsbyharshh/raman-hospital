@@ -32,8 +32,10 @@ Read these before implementation (do not duplicate their contents here):
 - **Five Finalized Specialist Doctors:** Dr. Sainath Balaji Revanwar (main doctor, first) + 4 specialists; no individual doctor pages.
 - **Hospital-First Branding:** Hospital emblem and Marathi wordmark (`रमण` `#E10600`, `सुपरस्पेशालिटी हॉस्पिटल` `#25283D`) take visual priority over consultation buttons.
 - **Approved Routes:** Four primary pages (`/`, `/about/`, `/specialities/`, `/contact/`) plus `/privacy/` and `/404.html`.
-- **Locked 9-Colour Palette:** `#CFE5D9`, `#9DC7B2`, `#FFFFFF`, `#D6E4ED`, `#AFD3E5`, `#8BC0DC`, `#285C48`, `#25283D`, `#E10600` (permanently finalized).
-- **Figma V3 Reference:** Node `8-976` serves as the primary visual direction (fixing known responsive/grid flaws).
+- **V2 Brand Colour System:** Pure White (`#FFFFFF`), Cloud White (`#F4F8FB`), Soft Medical Blue (`#E4EFF6`), Clinical Blue (`#176B98`), Institutional Navy (`#123B63`), Deep Teal Green (`#247568`), Soft Sage Green (`#E6F0EA`), Warm Amber (`#D99A38`), Midnight Slate (`#182D40`), Muted Slate (`#4C6075`), Cool Grey (`#DCE3E9`), Raman Red (`#E10600`).
+- **V2 Typography:** `Inter` for all English headings/body/UI + `Noto Sans Devanagari` for Marathi (superseding V1 `Manrope`).
+- **Figma V2 & Stitch V2:** `QhnyI9rXN2w9qQN9zamwWa` (14 frames) + `references/design-v2/` + Narayana Health screenshot (inspiration only).
+- **V1 Recovery Checkpoint:** Commit `b00bcf7` / tag `v1-baseline` on `main`; V2 work isolated on `feature/premium-healthcare-redesign`.
 - **SEO & Exclusions:** Technical, on-page, and local SEO included; **GEO explicitly excluded**.
 - **Deferred Setup:** Domain registration, GitHub remote, and Cloudflare deployment deferred until later phases.
 
@@ -51,12 +53,13 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Hospital data configuration (`src/types/hospital.ts`, `src/config/`, `src/data/`, `src/utils/`)
 - [x] Global styling (`src/styles/global.css` — locked 9-colour `@theme` + semantic tokens + base typography)
 - [x] Shared layout (`src/layouts/BaseLayout.astro`) and SEO head (`src/components/seo/SEOHead.astro`)
-- [x] Header and footer (`Header.astro`, `MobileNav.astro`, `Footer.astro`, `HospitalBrand.astro`)
-- [x] Homepage (`/`) — Stitch-aligned sections (`HeroSection`, `AboutPreviewSection`, `SpecialitiesSection`, `DoctorsSection`, `FacilitiesSection`, `ContactSection`) using centralized data & `hospital-emblem.png`
-- [x] About page (`/about/`) — Stitch-aligned institutional overview, patient-care philosophy, facilities preview, and reception strip
-- [x] Specialities page (`/specialities/`) — All 6 shortlisted specialities with specialist attribution and pending-verification safeguards
-- [x] Contact page (`/contact/`) — Reception details (`+91 98221 31205`), WhatsApp/call actions, no forms, conditional Google Maps directions
-- [x] Privacy and 404 pages (`/privacy/`, `/404.html`) — English & Marathi DPDP draft notice + custom `noindex` 404 page
+- [x] V1 baseline checkpoint (`b00bcf7`, tag `v1-baseline` on `main`) & V2 branch (`feature/premium-healthcare-redesign`)
+- [x] Phase 6.1 & 6.2 — V2 preparation, documentation updates, V2 design tokens, `Inter` + `Noto Sans Devanagari` typography, and `1280px` layout foundations
+- [ ] Phase 6.3 — V2 Shared Header (`39px` utility bar + `88px` nav), MobileNav, and Footer
+- [ ] Phase 6.4 — V2 Premium Homepage (`/`)
+- [ ] Phase 6.5 — V2 Interior Pages (`/about/`, `/specialities/`, `/contact/`, `/privacy/`, `/404.html`)
+- [ ] Phase 6.6–6.7 — Mobile responsiveness, WCAG 2.2 AA, and authentic photography integration
+- [ ] Phase 7.0–8.0 — Technical SEO (`StructuredData.astro`, `robots.txt.ts`, `public/_headers`), security/DPDP verification, client approval, and deployment
 - [ ] SEO implementation (`SEOHead.astro`, `StructuredData.astro`, sitemap, `robots.txt`)
 - [ ] Testing (`npm run check`, `npm run build`, responsive, a11y, link, SEO checks)
 - [ ] Client approval
@@ -137,11 +140,11 @@ Never treat any item below as verified or invent values:
 
 ## 9. Latest Development Session
 
-- **Last Completed Task:** Verified emblem/wordmark fidelity against original Stitch references, generated branded `1200×630` Open Graph image (`public/social/og-default.png`, 187,157 bytes) using only approved assets and locked palette, and configured `defaultOgImagePath` in `src/config/site.ts`.
-- **Important Files Modified:** `public/social/og-default.png`, `src/config/site.ts`, `BRAIN.md`.
-- **Validation Results:** `npm run check`, `npm run build`, `npm run format:check`, and `git diff --check` executed after final edits.
+- **Last Completed Task:** Created V1 recovery checkpoint (`b00bcf7`, tag `v1-baseline` on `main`), branched `feature/premium-healthcare-redesign`, updated documentation (`AGENTS.md`, `BRAIN.md`, `README.md`, `PRD.md`, `DESIGN-SYSTEM.md`, `ARCHITECTURE.md`, `SEO.md`) for V2, and implemented V2 colour tokens, `Inter` + `Noto Sans Devanagari` typography, and `1280px` layout foundations in `global.css` and `BaseLayout.astro`.
+- **Important Files Modified:** `AGENTS.md`, `BRAIN.md`, `README.md`, `docs/PRD.md`, `docs/DESIGN-SYSTEM.md`, `docs/ARCHITECTURE.md`, `docs/SEO.md`, `src/styles/global.css`, `src/layouts/BaseLayout.astro` (plus compatibility token updates where V1 tokens were replaced).
+- **Validation Results:** `npm run check`, `npm run build`, `npm run format:check`, and `git diff --check` executed after final edits (not committed/pushed).
 - **Remaining Blockers:** Authentic hospital/facility/doctor photographs, client verification items (Section 5), legal/hospital sign-off on `/privacy/`, and live browser verification (Chrome DevTools remote debugging unavailable).
-- **Immediate Next Task:** Implement Technical SEO & Security Hardening (`StructuredData.astro`, `src/pages/robots.txt.ts`, `public/_headers`) and run live browser/accessibility verification.
+- **Immediate Next Task:** Phase 6.3 — Implement V2 Shared Header (`39px` utility bar + `88px` main nav), MobileNav, and Footer on `feature/premium-healthcare-redesign`.
 
 ---
 

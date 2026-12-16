@@ -3,7 +3,7 @@
 **Project:** Raman Superspeciality Hospital Website  
 **Agency:** ÖTZI  
 **Reference PRD:** [PRD.md](./PRD.md)  
-**Design Reference:** [Figma V3 — Raman Superspeciality Hospital (Node 8-976)](https://www.figma.com/design/QdDKQrbxpFOZv25bHTK5B6/Raman-Superspeciality-Hospital-%E2%80%94-Website-Design?node-id=8-976)  
+**Design Reference:** [Figma V2 — Raman Superspeciality Hospital (Node 0-1)](https://www.figma.com/design/QhnyI9rXN2w9qQN9zamwWa/Raman-Superspeciality-Hospital-%E2%80%94-Final-Design-V2.?node-id=0-1) | Local Stitch V2 (`references/design-v2/`) | Narayana Health screenshot (inspiration only)  
 
 ---
 
@@ -20,59 +20,71 @@
 
 ---
 
-## 2. Locked Brand Colour System
+## 2. Final V2 Brand Colour System
 
-The following nine-colour palette is **permanently finalized** and must not be modified.
+The V1 nine-colour palette is superseded by the finalized **V2 colour system**. Pure White (`#FFFFFF`) is the dominant surface; Clinical Blue (`#176B98`) and Institutional Navy (`#123B63`) establish institutional credibility; Deep Teal Green (`#247568`) and Soft Sage (`#E6F0EA`) establish healthcare identity; Warm Amber (`#D99A38`) is a restrained accent; and Raman Red (`#E10600`) belongs primarily to the original brand identity.
 
-| Colour Name | HEX Code | Target Proportion | Primary Role |
+| Category | Colour Name | HEX Code | Primary Role |
 | :--- | :--- | :--- | :--- |
-| **Pale Mint Green** | `#CFE5D9` | 30% | Dominant soft section backgrounds & hero surfaces |
-| **Soft Sage Green** | `#9DC7B2` | 25% | Dominant secondary surfaces, speciality & consultation bands |
-| **Pure White** | `#FFFFFF` | 25% | Clean reading surfaces, cards, header, and branding backdrop |
-| **Pale Ice Blue** | `#D6E4ED` | 6% | Supporting surface & subtle structural separation |
-| **Powder Blue** | `#AFD3E5` | 4% | Supporting UI accents & secondary facility highlights |
-| **Pastel Sky Blue** | `#8BC0DC` | 2% | Restraint-driven visual highlights |
-| **Deep Forest Green** | `#285C48` | 3% | Primary actions (CTAs), icons, and active interactive accents |
-| **Deep Navy** | `#25283D` | 4% | Headings, body copy, footer surface, wordmark (`सुपरस्पेशालिटी हॉस्पिटल`) |
-| **Bright Red** | `#E10600` | 1% | Reserved exclusively for the `रमण` Marathi wordmark |
+| **Primary** | **Clinical Blue** | `#176B98` | Primary CTAs, active nav states, links, clinical icons |
+| **Primary** | **Institutional Navy** | `#123B63` | Secondary/institutional CTAs, utility bar, footer surface |
+| **Secondary** | **Deep Teal Green** | `#247568` | Healthcare identity accents, secondary clinical badges |
+| **Secondary** | **Soft Sage Green** | `#E6F0EA` | Gentle healthcare tint surface |
+| **Accent** | **Warm Amber** | `#D99A38` | Restrained accent highlights |
+| **Neutral Surface** | **Pure White** | `#FFFFFF` | Dominant page and card canvas |
+| **Neutral Surface** | **Cloud White** | `#F4F8FB` | Subtle alternating section background |
+| **Neutral Surface** | **Soft Medical Blue** | `#E4EFF6` | Approved supporting medical-blue container tint |
+| **Text** | **Midnight Slate** | `#182D40` | Headings and primary readable text |
+| **Text** | **Muted Slate** | `#4C6075` | Supporting body copy, captions, labels |
+| **Border** | **Cool Grey** | `#DCE3E9` | Subtle structural borders and dividers |
+| **Original Brand** | **Raman Red** | `#E10600` | Original hospital brand identity (`रमण`) |
 
 > [!CAUTION]
 > **Palette Rules:**
-> - Never change any HEX value.
-> - Never introduce additional brand colours.
-> - Never modify recommended proportions without explicit approval (proportions represent overall site-wide visual targets, not rigid per-component ratios).
-> - Mint (`#CFE5D9`) and sage (`#9DC7B2`) are the dominant brand colours; pastel blues are supporting; white provides clean reading surfaces and visual balance.
-> - Forest green (`#285C48`) is reserved for primary actions and functional accents; deep navy (`#25283D`) is used for headings and readable text; bright red (`#E10600`) is reserved for the `रमण` wordmark.
-> - The **original circular hospital emblem** is exempt from palette restrictions and must remain unchanged.
+> - Never alter any approved HEX value or introduce arbitrary extra brand colours.
+> - `#E4EFF6` is approved exclusively as a supporting medical-blue container tint.
+> - Pair Midnight Slate (`#182D40`) / Institutional Navy (`#123B63`) text on light surfaces (`#FFFFFF`, `#F4F8FB`, `#E4EFF6`, `#E6F0EA`); pair Pure White (`#FFFFFF`) text on `#176B98`, `#123B63`, and `#247568`.
+> - The **original circular hospital emblem** and **Marathi wordmark** remain unchanged.
 
 ---
 
 ## 3. Semantic Colour Tokens
 
-All future components must reference centralized CSS custom properties rather than hard-coded HEX values.
+All components must reference centralized CSS custom properties rather than hard-coded HEX values:
 
 ```css
 :root {
-  /* Core Locked Palette */
-  --color-mint: #CFE5D9;
-  --color-sage: #9DC7B2;
+  /* Core V2 Palette */
+  --color-clinical-blue: #176B98;
+  --color-institutional-navy: #123B63;
+  --color-deep-teal: #247568;
+  --color-soft-sage: #E6F0EA;
+  --color-warm-amber: #D99A38;
   --color-white: #FFFFFF;
-  --color-ice-blue: #D6E4ED;
-  --color-powder-blue: #AFD3E5;
-  --color-sky-blue: #8BC0DC;
-  --color-forest: #285C48;
-  --color-navy: #25283D;
-  --color-red: #E10600;
+  --color-cloud-white: #F4F8FB;
+  --color-soft-medical-blue: #E4EFF6;
+  --color-midnight-slate: #182D40;
+  --color-muted-slate: #4C6075;
+  --color-cool-grey: #DCE3E9;
+  --color-raman-red: #E10600;
 
   /* Semantic Tokens */
-  --color-primary: var(--color-sage);
+  --color-primary: var(--color-clinical-blue);
+  --color-primary-dark: var(--color-institutional-navy);
+  --color-secondary: var(--color-deep-teal);
+  --color-secondary-tint: var(--color-soft-sage);
+  --color-accent: var(--color-warm-amber);
   --color-background: var(--color-white);
-  --color-background-alt: var(--color-mint);
+  --color-background-alt: var(--color-cloud-white);
   --color-surface: var(--color-white);
-  --color-text: var(--color-navy);
-  --color-heading: var(--color-navy);
-  --color-action: var(--color-forest);
-  --color-brand-accent: var(--color-red);
+  --color-surface-tint: var(--color-soft-medical-blue);
+  --color-text: var(--color-midnight-slate);
+  --color-text-muted: var(--color-muted-slate);
+  --color-heading: var(--color-midnight-slate);
+  --color-border: var(--color-cool-grey);
+  --color-action: var(--color-clinical-blue);
+  --color-action-text: var(--color-white);
+  --color-brand-accent: var(--color-raman-red);
 }
 ```
 
@@ -97,9 +109,8 @@ Both supplied branding assets must be preserved verbatim:
 
 ## 5. Typography System
 
-**Finalized Self-Hosted Font Families (SIL Open Font License 1.1):**
-- **English Headings & Doctor Names:** `Manrope` (`manrope-latin-variable.woff2`, weights `600–700`)
-- **English Body, Navigation, Buttons & Qualifications:** `Inter` (`inter-latin-variable.woff2`, weights `400–600`)
+**Finalized V2 Self-Hosted Font Families (SIL Open Font License 1.1):**
+- **All English Typography (Headings, Body, Navigation, Buttons, Qualifications, Captions):** `Inter` (`inter-latin-variable.woff2`, weights `400–700`; supersedes V1 `Manrope` headings)
 - **Marathi Content:** `Noto Sans Devanagari` (`noto-sans-devanagari-variable.woff2`, weights `400–700`)
 - *(Note: The original hospital wordmark image asset remains independent of website typography.)*
 
@@ -145,9 +156,10 @@ Avoid excessive vertical whitespace that inflates page scroll length unnecessari
 
 | Reference | Specification |
 | :--- | :--- |
-| **Desktop Design Width** | `1440px` |
-| **Max Content Container Width** | `~1240px` (centered, consistent horizontal gutter padding) |
-| **Layout Engine** | Fluid CSS Grid and Flexbox |
+| **Desktop Design Widths** | `1485px` (homepage) / `1440px` (interior screens) |
+| **Max Content Container Width** | `1280px` (`80rem`), `32px` desktop horizontal padding |
+| **Header & Hero Proportions** | `39px` utility bar + `88px` main nav (`~128px` total), `64×64px` emblem, `48px` wordmark, `~510px` hero, `~98px` quick nav |
+| **Layout Engine** | Fluid CSS Grid and Flexbox (`~96px` major desktop section spacing) |
 
 **Responsive Reference Breakpoints:**
 - **Small Mobile:** `320px`
@@ -301,12 +313,14 @@ Use subtle `1px` borders (derived from mint/ice-blue tones) and restrained, low-
 
 ---
 
-## 17. Figma Design Reference
+## 17. Figma V2 & Stitch Design Reference
 
-- **Primary Visual Reference:** [Figma V3 — Node 8-976](https://www.figma.com/design/QdDKQrbxpFOZv25bHTK5B6/Raman-Superspeciality-Hospital-%E2%80%94-Website-Design?node-id=8-976)
-- Treat Figma V3 as a visual direction reference rather than production code.
-- Preserve the approved institutional aesthetic while correcting known responsive issues and doctor-grid inconsistencies.
-- Never blindly copy fixed pixel dimensions, broken assets, or inconsistent spacing from the design file.
+- **Primary Visual Reference:** [Figma V2 — Raman Superspeciality Hospital (Node 0-1)](https://www.figma.com/design/QhnyI9rXN2w9qQN9zamwWa/Raman-Superspeciality-Hospital-%E2%80%94-Final-Design-V2.?node-id=0-1)
+  - Desktop frames: Homepage (`2:2`), About Us (`2:429`), Medical Specialities (`2:784`), Contact Us (`2:1229`), Privacy Policy (`2:1496`), 404 (`2:1788`).
+  - Mobile frames: Homepage (`2:1935`), Expanded Nav (`2:2288`), About Us (`2:2375`), Medical Specialities (`2:2659`), Contact Us (`2:2984`), Privacy Policy (`2:3195`), 404 (`2:3396`).
+  - Design System Reference Board (`2:3511`).
+- **Local Stitch V2 Exports:** `references/design-v2/` + Narayana Health full-page screenshot (institutional inspiration only).
+- Build genuinely responsive layouts rather than copying fixed screenshot pixel dimensions.
 
 ---
 

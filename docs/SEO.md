@@ -304,7 +304,7 @@ Achieved via static HTML, build-time image optimization, self-hosted `WOFF2` fon
 
 ## 18. Project Restrictions *(Confirmed)*
 
-- Preserve the locked 9-colour palette and original Marathi/emblem hospital branding.
+- **Preserve the V2 colour system** and original Marathi/emblem hospital branding.
 - Maintain the approved 5-page + 404 sitemap (no blog, no individual doctor pages, no new routes).
 - **Do not** introduce GEO, unnecessary paid SEO tools/packages, databases, or backend APIs.
 - Defer domain registration, deployment, and Search Console/GBP account setup until the designated project phase.
