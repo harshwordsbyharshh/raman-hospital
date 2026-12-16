@@ -1,0 +1,33 @@
+---
+import { MessageCircle, Phone } from "@lucide/astro";
+import { hospitalConfig } from "../../config/hospital";
+import { getTelHref, getWhatsAppConsultationUrl } from "../../utils/contact";
+
+const telHref = getTelHref();
+const whatsappUrl = getWhatsAppConsultationUrl();
+---
+
+<div
+  id="mobile-contact-bar"
+  aria-label="Quick Reception Contact"
+  class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-border bg-surface px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] lg:hidden"
+>
+  <a
+    href={telHref}
+    aria-label={`Call reception at ${hospitalConfig.contact.receptionPhoneDisplay}`}
+    class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-sm bg-primary px-3 py-2 text-sm font-semibold text-action-text transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  >
+    <Phone class="h-4 w-4 shrink-0" aria-hidden="true" />
+    <span>Call Reception</span>
+  </a>
+  <a
+    href={whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp hospital reception"
+    class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-sm bg-secondary px-3 py-2 text-sm font-semibold text-action-text transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+  >
+    <MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
+    <span>WhatsApp</span>
+  </a>
+</div>

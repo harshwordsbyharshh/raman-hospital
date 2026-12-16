@@ -1,53 +1,120 @@
 ---
+import { Image } from "astro:assets";
 import { MapPin, MessageCircle, Phone } from "@lucide/astro";
+import hospitalEmblem from "../../assets/branding/hospital-emblem.png";
 import { hospitalConfig } from "../../config/hospital";
-import {
-  FOOTER_LEGAL_NAV_ITEMS,
-  PRIMARY_NAV_ITEMS,
-} from "../../config/navigation";
+import { FOOTER_LEGAL_NAV_ITEMS } from "../../config/navigation";
+import { specialities } from "../../data/specialities";
 import {
   getGoogleMapsDirectionsUrl,
   getTelHref,
   getWhatsAppConsultationUrl,
 } from "../../utils/contact";
 import Container from "../ui/Container.astro";
-import HospitalBrand from "./HospitalBrand.astro";
 
 const currentYear = new Date().getFullYear();
 const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
 const mapsUrl = getGoogleMapsDirectionsUrl();
-const navLinks = PRIMARY_NAV_ITEMS;
-const legalLinks = FOOTER_LEGAL_NAV_ITEMS;
 ---
 
-<footer class="bg-navy text-white">
-  <Container class="py-12 lg:py-14">
-    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-      <div class="space-y-4 lg:col-span-4">
-        <div class="inline-block rounded-lg bg-white px-3.5 py-2.5">
-          <HospitalBrand compact />
+<footer class="border-t-2 border-accent bg-primary-dark pb-24 pt-12 text-white lg:pb-10 lg:pt-16">
+  <Container>
+    <div class="grid grid-cols-1 gap-8 border-b border-white/20 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+      <!-- Branding Column -->
+      <div class="flex flex-col gap-4 sm:col-span-2 lg:col-span-4">
+        <div class="flex items-center gap-3.5">
+          <Image
+            src={hospitalEmblem}
+            alt=""
+            width={112}
+            height={114}
+            format="webp"
+            quality={95}
+            aria-hidden="true"
+            class="h-12 w-12 shrink-0 rounded-full bg-white object-contain p-0.5 lg:h-14 lg:w-14"
+          />
+          <div>
+            <p class="m-0 text-base font-semibold leading-snug text-white">
+              {hospitalConfig.name.english}
+            </p>
+            <p
+              lang="mr"
+              class="m-0 mt-0.5 font-[family-name:var(--font-devanagari)] text-sm font-semibold text-secondary-tint"
+            >
+              {hospitalConfig.name.marathi}
+            </p>
+          </div>
         </div>
-        <p class="m-0 max-w-xs text-sm leading-relaxed text-mint/90">
-          {hospitalConfig.name.english}, {hospitalConfig.address.city},{" "}
-          {hospitalConfig.address.state}. Specialist consultations coordinated
-          by hospital reception.
+        <p class="m-0 max-w-xs text-sm leading-relaxed text-white/85">
+          Specialist surgical, maternal, orthopaedic, and diagnostic healthcare
+          in {hospitalConfig.address.city}, {hospitalConfig.address.state}.
         </p>
       </div>
 
+      <!-- Hospital Navigation -->
       <div class="lg:col-span-2">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">
-          Navigation
-        </h2>
-        <nav aria-label="Footer navigation" class="mt-3.5">
+        <h2 class="text-sm font-semibold tracking-wide text-white">Hospital</h2>
+        <nav aria-label="Footer hospital navigation" class="mt-3">
           <ul class="m-0 flex list-none flex-col gap-1 p-0">
-            {navLinks.map((item) => (
+            <li>
+              <a
+                href="/about/"
+                class="inline-flex min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+              >
+                About Us
+              </a>
+            </li>
+            <li>
+              <a
+                href="/specialities/"
+                class="inline-flex min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+              >
+                Specialities
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#specialists"
+                class="inline-flex min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+              >
+                Specialists
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#infrastructure"
+                class="inline-flex min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+              >
+                Infrastructure
+              </a>
+            </li>
+            <li>
+              <a
+                href="/contact/"
+                class="inline-flex min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+              >
+                Contact Us
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Medical Specialities -->
+      <div class="lg:col-span-3">
+        <h2 class="text-sm font-semibold tracking-wide text-white">
+          Specialities
+        </h2>
+        <nav aria-label="Footer specialities navigation" class="mt-3">
+          <ul class="m-0 flex list-none flex-col gap-1 p-0">
+            {specialities.map((speciality) => (
               <li>
                 <a
-                  href={item.href}
-                  class="inline-flex min-h-[40px] items-center text-sm text-mint/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+                  href={`/specialities/#${speciality.id}`}
+                  class="inline-flex min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
                 >
-                  {item.label}
+                  {speciality.name}
                 </a>
               </li>
             ))}
@@ -55,14 +122,15 @@ const legalLinks = FOOTER_LEGAL_NAV_ITEMS;
         </nav>
       </div>
 
+      <!-- Reception & Location -->
       <div class="lg:col-span-3">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">
-          Reception &amp; Address
+        <h2 class="text-sm font-semibold tracking-wide text-white">
+          Reception &amp; Location
         </h2>
-        <ul class="m-0 mt-3.5 flex list-none flex-col gap-2.5 p-0 text-sm text-mint/90">
+        <ul class="m-0 mt-3 flex list-none flex-col gap-2.5 p-0 text-sm text-white/85">
           <li class="flex items-start gap-2.5">
             <MapPin
-              class="mt-0.5 h-4 w-4 shrink-0 text-sage"
+              class="mt-0.5 h-4 w-4 shrink-0 text-secondary-tint"
               aria-hidden="true"
             />
             <span class="leading-relaxed">
@@ -72,9 +140,12 @@ const legalLinks = FOOTER_LEGAL_NAV_ITEMS;
           <li>
             <a
               href={telHref}
-              class="inline-flex min-h-[40px] items-center gap-2.5 text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-white"
+              class="inline-flex min-h-[36px] items-center gap-2.5 text-sm font-medium tabular-nums text-white underline-offset-4 hover:underline focus-visible:outline-white"
             >
-              <Phone class="h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+              <Phone
+                class="h-4 w-4 shrink-0 text-secondary-tint"
+                aria-hidden="true"
+              />
               <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
             </a>
           </li>
@@ -83,10 +154,10 @@ const legalLinks = FOOTER_LEGAL_NAV_ITEMS;
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[40px] items-center gap-2.5 text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-white"
+              class="inline-flex min-h-[36px] items-center gap-2.5 text-sm text-white/90 underline-offset-4 hover:text-white hover:underline focus-visible:outline-white"
             >
               <MessageCircle
-                class="h-4 w-4 shrink-0 text-sage"
+                class="h-4 w-4 shrink-0 text-secondary-tint"
                 aria-hidden="true"
               />
               <span>WhatsApp Reception</span>
@@ -98,45 +169,30 @@ const legalLinks = FOOTER_LEGAL_NAV_ITEMS;
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-[40px] items-center gap-2.5 text-sm text-mint underline-offset-4 hover:text-white hover:underline focus-visible:outline-white"
+                class="inline-flex min-h-[36px] items-center gap-2.5 text-sm text-white/90 underline-offset-4 hover:text-white hover:underline focus-visible:outline-white"
               >
-                <MapPin class="h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+                <MapPin
+                  class="h-4 w-4 shrink-0 text-secondary-tint"
+                  aria-hidden="true"
+                />
                 <span>Google Maps Directions</span>
               </a>
             </li>
           )}
         </ul>
       </div>
-
-      <div class="lg:col-span-3">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">
-          Consultation Guidance
-        </h2>
-        <div class="mt-3.5 space-y-2.5 text-sm leading-relaxed text-mint/90">
-          {hospitalConfig.operations.openingHours ? (
-            <p class="m-0">{hospitalConfig.operations.openingHours}</p>
-          ) : (
-            <p class="m-0">
-              OPD schedules are coordinated via hospital reception.
-            </p>
-          )}
-          <p class="m-0 text-xs leading-relaxed text-mint/80">
-            WhatsApp enquiries are not automated appointment confirmations or an
-            emergency response channel.
-          </p>
-        </div>
-      </div>
     </div>
 
-    <div class="mt-10 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-mint/85 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-3 pt-6 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">
       <p class="m-0">
-        &copy; {currentYear} {hospitalConfig.name.english}. All rights reserved.
+        &copy; {currentYear} {hospitalConfig.name.english},{" "}
+        {hospitalConfig.address.city}. All rights reserved.
       </p>
       <div class="flex flex-wrap items-center gap-4">
-        {legalLinks.map((item) => (
+        {FOOTER_LEGAL_NAV_ITEMS.map((item) => (
           <a
             href={item.href}
-            class="inline-flex min-h-[36px] items-center text-xs text-mint/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+            class="inline-flex min-h-[36px] items-center text-xs text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-white"
           >
             {item.label}
           </a>

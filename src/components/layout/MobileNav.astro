@@ -18,31 +18,31 @@ const telHref = getTelHref();
   <button
     id="mobile-menu-toggle"
     type="button"
-    class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ice-blue bg-surface p-2 text-heading transition-colors hover:bg-mint/40"
+    class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border bg-surface text-text transition-colors hover:bg-background-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     aria-expanded="false"
     aria-controls="mobile-nav-panel"
     aria-label="Open navigation menu"
   >
-    <Menu class="h-6 w-6" aria-hidden="true" />
+    <Menu class="h-5 w-5" aria-hidden="true" />
   </button>
 
   <div
     id="mobile-nav-panel"
-    class="fixed inset-0 z-50 hidden bg-navy/40"
+    class="fixed inset-0 z-50 hidden bg-primary-dark/45"
     role="dialog"
     aria-modal="true"
     aria-label="Mobile navigation"
   >
     <div class="ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto bg-surface p-6 shadow-lg">
       <div>
-        <div class="flex items-center justify-between border-b border-ice-blue pb-4">
+        <div class="flex items-center justify-between border-b border-border pb-4">
           <span class="text-sm font-semibold text-heading">
             {hospitalConfig.name.english}
           </span>
           <button
             id="mobile-menu-close"
             type="button"
-            class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-ice-blue bg-surface p-2 text-heading transition-colors hover:bg-mint/40"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-primary-dark text-action-text transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             aria-label="Close navigation menu"
           >
             <X class="h-5 w-5" aria-hidden="true" />
@@ -50,6 +50,15 @@ const telHref = getTelHref();
         </div>
 
         <nav aria-label="Mobile primary navigation" class="mt-6">
+          <div class="mb-3 flex items-center gap-2">
+            <span
+              class="inline-block h-0.5 w-5 shrink-0 bg-accent"
+              aria-hidden="true"
+            ></span>
+            <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+              Pages
+            </p>
+          </div>
           <ul class="m-0 flex list-none flex-col gap-1 p-0">
             {PRIMARY_NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.href;
@@ -59,10 +68,10 @@ const telHref = getTelHref();
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     class:list={[
-                      "flex min-h-[44px] items-center rounded-md px-3 py-2 text-base font-medium transition-colors",
+                      "flex min-h-[44px] items-center rounded-sm px-3 py-2 text-base font-medium transition-colors",
                       isActive
-                        ? "bg-mint font-semibold text-heading"
-                        : "text-heading hover:bg-mint/40",
+                        ? "bg-surface-tint font-semibold text-primary"
+                        : "text-text hover:bg-background-alt hover:text-primary",
                     ]}
                   >
                     {item.label}
@@ -71,10 +80,38 @@ const telHref = getTelHref();
               );
             })}
           </ul>
+
+          <div class="mt-6 mb-2 flex items-center gap-2">
+            <span
+              class="inline-block h-0.5 w-5 shrink-0 bg-accent"
+              aria-hidden="true"
+            ></span>
+            <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+              Quick Sections
+            </p>
+          </div>
+          <ul class="m-0 flex list-none flex-col gap-1 p-0">
+            <li>
+              <a
+                href="/#specialists"
+                class="flex min-h-[44px] items-center rounded-sm px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-background-alt hover:text-primary"
+              >
+                Meet Our Specialists
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#infrastructure"
+                class="flex min-h-[44px] items-center rounded-sm px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-background-alt hover:text-primary"
+              >
+                Hospital Infrastructure
+              </a>
+            </li>
+          </ul>
         </nav>
       </div>
 
-      <div class="mt-8 border-t border-ice-blue pt-6">
+      <div class="mt-8 border-t border-border pt-6">
         <div class="flex flex-col gap-3">
           <Button
             variant="primary"
@@ -96,7 +133,7 @@ const telHref = getTelHref();
             <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
           </Button>
         </div>
-        <p class="mt-3 text-xs leading-relaxed text-heading/80">
+        <p class="mt-3 text-xs leading-relaxed text-text-muted">
           Reception coordinates consultations. WhatsApp is not an appointment
           confirmation or emergency channel.
         </p>
@@ -111,6 +148,7 @@ const telHref = getTelHref();
   const panel = document.getElementById("mobile-nav-panel");
   const mainEl = document.getElementById("main-content");
   const footerEl = document.querySelector("footer");
+  const mobileBarEl = document.getElementById("mobile-contact-bar");
 
   if (toggleBtn && closeBtn && panel) {
     const getFocusableElements = (): HTMLElement[] =>
@@ -123,6 +161,7 @@ const telHref = getTelHref();
     const setBackgroundInert = (isInert: boolean) => {
       if (mainEl) mainEl.inert = isInert;
       if (footerEl) footerEl.inert = isInert;
+      if (mobileBarEl) mobileBarEl.inert = isInert;
       document.body.style.overflow = isInert ? "hidden" : "";
     };
 

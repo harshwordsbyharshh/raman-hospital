@@ -1,7 +1,8 @@
 ---
-import { MessageCircle } from "@lucide/astro";
+import { MapPin, MessageCircle, Phone } from "@lucide/astro";
+import { hospitalConfig } from "../../config/hospital";
 import { PRIMARY_NAV_ITEMS } from "../../config/navigation";
-import { getWhatsAppConsultationUrl } from "../../utils/contact";
+import { getTelHref, getWhatsAppConsultationUrl } from "../../utils/contact";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
 import HospitalBrand from "./HospitalBrand.astro";
@@ -13,21 +14,64 @@ export interface Props {
 
 const { currentPath } = Astro.props;
 const whatsappUrl = getWhatsAppConsultationUrl();
+const telHref = getTelHref();
 ---
 
-<header class="sticky top-0 z-40 border-b border-mint bg-surface">
-  <Container class="flex items-center justify-between gap-4 py-3.5">
+<header class="sticky top-0 z-40 border-b border-border bg-surface">
+  <!-- Institutional Utility Bar (~39px desktop) -->
+  <div class="border-b border-border bg-background-alt">
+    <Container class="flex items-center justify-between gap-3 py-2">
+      <div class="flex items-center gap-1.5 text-xs font-normal text-text-muted sm:text-[13px]">
+        <MapPin class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <span>
+          {hospitalConfig.address.city}, {hospitalConfig.address.state}
+          <span class="hidden sm:inline">
+            , {hospitalConfig.address.country}
+          </span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 sm:gap-5">
+        <a
+          href={telHref}
+          class="inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums text-text transition-colors hover:text-primary sm:text-[13px]"
+        >
+          <Phone class="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+          <span>{hospitalConfig.contact.receptionPhoneDisplay}</span>
+        </a>
+        <span
+          class="hidden h-3.5 w-px bg-border sm:inline-block"
+          aria-hidden="true"
+        ></span>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden items-center gap-1.5 text-[13px] font-medium text-text-muted transition-colors hover:text-secondary sm:inline-flex"
+        >
+          <MessageCircle
+            class="h-3.5 w-3.5 shrink-0 text-secondary"
+            aria-hidden="true"
+          />
+          <span>WhatsApp Reception</span>
+        </a>
+      </div>
+    </Container>
+  </div>
+
+  <!-- Main Navigation Bar (~88px desktop) -->
+  <Container class="flex items-center justify-between gap-4 py-2.5 lg:py-3">
     <a
       href="/"
-      class="inline-flex min-h-[44px] items-center rounded-md py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+      class="inline-flex min-h-[44px] min-w-0 items-center rounded-sm py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       aria-label="Raman Superspeciality Hospital Home"
     >
       <HospitalBrand decorative />
     </a>
 
-    <div class="hidden items-center gap-8 lg:flex">
+    <div class="hidden items-center gap-7 lg:flex xl:gap-8">
       <nav aria-label="Primary navigation">
-        <ul class="m-0 flex list-none items-center gap-7 p-0">
+        <ul class="m-0 flex list-none items-center gap-6 p-0 xl:gap-7">
           {PRIMARY_NAV_ITEMS.map((item) => {
             const isActive = currentPath === item.href;
             return (
@@ -36,10 +80,10 @@ const whatsappUrl = getWhatsAppConsultationUrl();
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   class:list={[
-                    "inline-flex min-h-[44px] items-center rounded-sm px-1 text-[15px] font-medium transition-colors",
+                    "inline-flex min-h-[44px] items-center border-b-2 py-1 text-[15px] font-medium transition-colors",
                     isActive
-                      ? "text-forest underline decoration-2 underline-offset-8"
-                      : "text-heading hover:text-forest",
+                      ? "border-primary font-semibold text-primary"
+                      : "border-transparent text-text hover:border-primary/40 hover:text-primary",
                   ]}
                 >
                   {item.label}
@@ -51,16 +95,24 @@ const whatsappUrl = getWhatsAppConsultationUrl();
       </nav>
 
       <Button
-        variant="secondary"
+        variant="primary"
         href={whatsappUrl}
         external
         ariaLabel="Enquire about a consultation on WhatsApp"
       >
-        <MessageCircle class="h-4 w-4" aria-hidden="true" />
-        <span>WhatsApp Consultation</span>
+        <span>Consultation Enquiry</span>
       </Button>
     </div>
 
-    <MobileNav currentPath={currentPath} />
+    <div class="flex shrink-0 items-center gap-1.5 lg:hidden">
+      <a
+        href={telHref}
+        aria-label={`Call Hospital Reception at ${hospitalConfig.contact.receptionPhoneDisplay}`}
+        class="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-surface-tint text-primary transition-colors hover:bg-primary hover:text-action-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <Phone class="h-5 w-5" aria-hidden="true" />
+      </a>
+      <MobileNav currentPath={currentPath} />
+    </div>
   </Container>
 </header>

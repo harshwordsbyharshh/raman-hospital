@@ -12,19 +12,19 @@ export interface Props {
 const { compact = false, decorative = false } = Astro.props;
 ---
 
-<div class="inline-flex items-center gap-2.5 sm:gap-3">
+<div class="inline-flex items-center gap-2.5 sm:gap-3 lg:gap-4">
   <Image
     src={hospitalEmblem}
     alt=""
-    width={compact ? 72 : 96}
-    height={compact ? 74 : 98}
+    width={compact ? 88 : 128}
+    height={compact ? 90 : 130}
     format="webp"
     quality={95}
     loading="eager"
     aria-hidden="true"
     class:list={[
       "w-auto shrink-0 object-contain",
-      compact ? "h-9" : "h-11 sm:h-12",
+      compact ? "h-10 sm:h-11" : "h-11 sm:h-12 lg:h-16",
     ]}
   />
   <Image
@@ -34,15 +34,15 @@ const { compact = false, decorative = false } = Astro.props;
         ? ""
         : `${hospitalConfig.name.marathi} — ${hospitalConfig.name.english}`
     }
-    width={compact ? 232 : 320}
-    height={compact ? 64 : 88}
+    width={compact ? 240 : 350}
+    height={compact ? 66 : 96}
     format="webp"
     quality={95}
     loading="eager"
     aria-hidden={decorative ? "true" : undefined}
     class:list={[
-      "w-auto shrink-0 object-contain",
-      compact ? "h-8" : "h-9 sm:h-11",
+      "w-auto shrink-0 object-contain object-left",
+      compact ? "h-8 sm:h-9" : "h-8 sm:h-10 lg:h-12",
     ]}
   />
 </div>
