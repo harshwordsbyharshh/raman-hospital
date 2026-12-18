@@ -2,7 +2,7 @@ import type { HospitalConfig } from "../types/hospital";
 
 /**
  * Centralized hospital configuration.
- * Only verified reception contact (+91 98221 31205) may be published.
+ * Only verified reception contact (+91 90967 92332) may be published.
  * Unverified fields remain undefined until confirmed by the hospital.
  */
 export const hospitalConfig: HospitalConfig = {
@@ -24,9 +24,9 @@ export const hospitalConfig: HospitalConfig = {
     verificationStatus: "confirmed",
   },
   contact: {
-    receptionPhoneDisplay: "+91 98221 31205",
-    receptionPhoneE164: "+919822131205",
-    whatsappDigits: "919822131205",
+    receptionPhoneDisplay: "+91 90967 92332",
+    receptionPhoneE164: "+919096792332",
+    whatsappDigits: "919096792332",
     whatsappDefaultMessage:
       "Hello, I would like to enquire about a consultation at Raman Superspeciality Hospital. Please share the available timings.",
     email: undefined,

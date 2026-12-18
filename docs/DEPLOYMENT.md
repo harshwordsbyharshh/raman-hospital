@@ -41,4 +41,4 @@ Configure in Cloudflare Pages **Production** environment only after [CLIENT-APPR
 - **Rollback Procedure:** In Cloudflare Pages **Deployments**, click **Rollback to this deployment** on the last known-good build (or revert `main` via Git).
 - **Performance Checks:** Run PageSpeed Insights / Lighthouse (Mobile & Desktop) on `/`, `/about/`, `/specialities/`, `/` (repeat after final photography integration) and verify Brotli compression & `Cache-Control` headers.
 - **Google Search Console:** Create Domain property, verify via DNS TXT, submit `<PUBLIC_SITE_URL>/sitemap-index.xml`, and inspect `/`, `/about/`, `/specialities/`, `/contact/`.
-- **Google Business Profile:** Claim/align official listing (`Raman Superspeciality Hospital`, `Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra 431401`, `+91 98221 31205`), add verified hours & approved photos.
+- **Google Business Profile:** Claim/align official listing (`Raman Superspeciality Hospital`, `Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra 431401`, `+91 90967 92332`), add verified hours & approved photos.

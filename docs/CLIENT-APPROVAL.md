@@ -8,7 +8,7 @@
 ## A. Hospital Identity & Legal Information
 - [x] **Hospital Names:** `Raman Superspeciality Hospital` / `रमण सुपरस्पेशालिटी हॉस्पिटल` *(confirmed)*
 - [x] **Postal Address & PIN Code:** `Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra — 431401, India` (`भार्गव ले-आउट, न्यू डॉक्टर लाईन, बस स्टँड रोड, परभणी, महाराष्ट्र — ४३१४०१`) *(PIN `431401` confirmed)*
-- [x] **Official Reception & WhatsApp Number:** `+91 98221 31205` *(confirmed; hospital manager number excluded)*
+- [x] **Official Reception & WhatsApp Number:** `+91 90967 92332` *(confirmed; hospital manager number excluded; supersedes previously supplied incorrect `+91 98221 31205`)*
 - [ ] **Full Legal Entity Name:** Registered trust/company/LLP/proprietorship name *(pending)*
 - [ ] **Official Business Email & Privacy/Grievance Contact:** Verified institutional email and grievance officer/desk *(pending)*
 - [ ] **Establishment Year & Opening/OPD Hours:** Verified hospital hours, OPD timings, and emergency service availability *(pending)*

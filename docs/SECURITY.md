@@ -13,7 +13,7 @@ The realistic attack surface is limited to:
 1. **Static HTTP response hardening & clickjacking/MIME protection** at the Cloudflare Pages CDN edge (`public/_headers`).
 2. **Client-side DOM interactions** in two small vanilla JS files (`public/scripts/mobile-nav.js` and `public/scripts/specialities-tabs.js`).
 3. **JSON-LD structured data serialization** (`src/components/seo/StructuredData.astro`).
-4. **External outbound navigation** (`https://wa.me/919822131205?...`, `tel:+919822131205`).
+4. **External outbound navigation** (`https://wa.me/919096792332?...`, `tel:+919096792332`).
 5. **Build-time dependencies** (`astro`, `svgo`, `css-select`, `css-what`) and **environment gating** (`PUBLIC_DEPLOY_ENV`, `PUBLIC_SITE_URL`, `PUBLIC_ENABLE_INDEXING`).
 6. **Photography & PII hygiene** (preventing unapproved or privacy-sensitive hospital photos or internal contacts from entering Git or production `dist/`).
 

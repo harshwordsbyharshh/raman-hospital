@@ -39,14 +39,14 @@ Consistent **Name, Address, and Phone (NAP)** details must be maintained across 
 | **Target Location** | Parbhani, Maharashtra, India | Confirmed |
 | **Street / Area (English)** | Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra — 431401, India | Confirmed |
 | **Address (Marathi)** | भार्गव ले-आउट, न्यू डॉक्टर लाईन, बस स्टँड रोड, परभणी, महाराष्ट्र — ४३१४०१ | Confirmed |
-| **Official Reception & WhatsApp** | `+91 98221 31205` | Confirmed |
+| **Official Reception & WhatsApp** | `+91 90967 92332` | Confirmed |
 | **Hospital Manager (Internal)** | Ram Satpute | Internal only — **do not publish** |
 | **Canonical Production Domain** | *Pending domain registration* | Pending |
 | **Opening Hours** | *Pending verification* | Pending |
 | **Google Maps URL & Coordinates** | *Pending verification* | Pending |
 
 > [!CAUTION]
-> **NAP Privacy Rule:** Never publish additional phone numbers or the hospital manager's personal/direct contact details. Only `+91 98221 31205` may appear publicly.
+> **NAP Privacy Rule:** Never publish additional phone numbers or the hospital manager's personal/direct contact details. Only `+91 90967 92332` may appear publicly.
 
 ---
 
@@ -185,7 +185,7 @@ Generate clean JSON-LD via `src/components/seo/StructuredData.astro` and `src/ut
 - **Verified Properties to Include (when confirmed):**
   - Hospital name (`Raman Superspeciality Hospital`) and alternate Marathi name
   - Canonical website URL and verified logo URL
-  - Reception telephone (`+91-98221-31205`)
+  - Reception telephone (`+91-90967-92332`)
   - `PostalAddress` (including verified PIN code)
   - `openingHoursSpecification` (once verified)
   - `geo` coordinates (`GeoCoordinates`, once verified)
@@ -214,7 +214,7 @@ Local visibility in Parbhani is a primary driver of genuine patient enquiries:
 
 - **Google Business Profile (GBP) Alignment:**
   - Official name: `Raman Superspeciality Hospital` (never stuff promotional keywords into the business name).
-  - Verified street address + PIN code, primary phone (`+91 98221 31205`), accurate primary/secondary categories, verified opening hours, official website URL, and authentic hospital photos.
+  - Verified street address + PIN code, primary phone (`+91 90967 92332`), accurate primary/secondary categories, verified opening hours, official website URL, and authentic hospital photos.
 - **Directory & Profile Consistency:** Keep identical NAP across the website, Google Business Profile, Google Maps, Justdial, legitimate healthcare directories, and official social profiles.
 - **Patient Reviews:** Encourage genuine patient feedback ethically; never use fake reviews, incentives, or review gating. Respond to reviews professionally without disclosing any patient health information.
 
@@ -283,7 +283,7 @@ Achieved via static HTML, build-time image optimization, self-hosted `WOFF2` fon
 - [ ] All internal links crawlable (`<a>`), working mobile navigation, zero broken links (`HTTP 200` on valid routes, `HTTP 404` on missing routes)
 - [ ] Validated JSON-LD structured data with zero fabricated ratings or unverified properties
 - [ ] All hospital info, opening hours, facilities, and doctor details verified and client-approved
-- [ ] Consistent NAP (`+91 98221 31205`) with zero unauthorized numbers
+- [ ] Consistent NAP (`+91 90967 92332`) with zero unauthorized numbers
 - [ ] Working WhatsApp and `tel:` links across all CTAs
 - [ ] Single `<h1>` per page, logical heading hierarchy, optimized images with accurate `alt` text
 - [ ] HTTPS enforced and alternate domain variants redirected (`301`/`308`) to canonical domain
@@ -317,7 +317,7 @@ Achieved via static HTML, build-time image optimization, self-hosted `WOFF2` fon
 ### Implemented Architecture
 - **Centralized NAP (`src/config/hospital.ts`):** Confirmed PIN code `431401` integrated across English (`Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra — 431401, India`) and Marathi (`भार्गव ले-आउट, न्यू डॉक्टर लाईन, बस स्टँड रोड, परभणी, महाराष्ट्र — ४३१४०१`) address fields, Footer, Contact Us, and Schema.org JSON-LD.
 - **Metadata (`src/components/seo/SEOHead.astro`):** Unique page `<title>`, `<meta name="description">`, trailing-slash canonical URL normalization (when `PUBLIC_SITE_URL` is set), fail-closed `robots` meta (`noindex, nofollow` unless `PUBLIC_DEPLOY_ENV=production`, `PUBLIC_SITE_URL` set, and `PUBLIC_ENABLE_INDEXING=true`), Open Graph (`1200×630` `image/png` `/social/og-default.png`), and Twitter/X cards.
-- **Structured Data (`src/components/seo/StructuredData.astro`):** Schema.org `@graph` containing `Hospital` (with `PostalAddress` including `postalCode: "431401"`, `telephone: "+919822131205"`, `alternateName`), `WebSite` (homepage), `WebPage` (interior routes), and `BreadcrumbList` (interior routes). Omitted on `/404.html`. Zero fabricated `geo`, `openingHoursSpecification`, `aggregateRating`, `review`, `sameAs`, or unverified procedures.
+- **Structured Data (`src/components/seo/StructuredData.astro`):** Schema.org `@graph` containing `Hospital` (with `PostalAddress` including `postalCode: "431401"`, `telephone: "+919096792332"`, `alternateName`), `WebSite` (homepage), `WebPage` (interior routes), and `BreadcrumbList` (interior routes). Omitted on `/404.html`. Zero fabricated `geo`, `openingHoursSpecification`, `aggregateRating`, `review`, `sameAs`, or unverified procedures.
 - **Dynamic `robots.txt` (`src/pages/robots.txt.ts`):** Outputs `Disallow: /` in development/preview and `Allow: /` + `Sitemap: <PUBLIC_SITE_URL>/sitemap-index.xml` only when `PUBLIC_ENABLE_INDEXING=true` in production.
 - **Sitemap (`astro.config.mjs`):** `@astrojs/sitemap` enabled only when `PUBLIC_DEPLOY_ENV=production`, `PUBLIC_SITE_URL` is valid HTTPS, and `PUBLIC_ENABLE_INDEXING=true`; filters out `/404/`, `/404.html`, and draft `/privacy/`.
 
@@ -331,7 +331,7 @@ Achieved via static HTML, build-time image optimization, self-hosted `WOFF2` fon
 
 ### Google Business Profile Readiness Checklist (Post-Launch)
 1. Create or claim the official **Raman Superspeciality Hospital** listing (do not duplicate listings).
-2. Align exact NAP: `Raman Superspeciality Hospital`, `Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra 431401`, `+91 98221 31205`.
+2. Align exact NAP: `Raman Superspeciality Hospital`, `Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra 431401`, `+91 90967 92332`.
 3. Select accurate primary/secondary healthcare categories (e.g., Hospital / Urology / Orthopaedic / Maternity categories as verified).
 4. Add verified hospital & OPD opening hours, official website URL, and client-approved, privacy-safe photographs.
 5. Verify physical pin location and supply the confirmed Google Maps URL / coordinates back to `src/config/hospital.ts`.

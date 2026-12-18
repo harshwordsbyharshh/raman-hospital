@@ -32,7 +32,7 @@ Separate documentation files for data, security, and testing (`DATA.md`, `SECURI
 - Preserve the approved website routes (`/`, `/about/`, `/specialities/`, `/contact/`, `/privacy/`, and `/404.html`).
 - Follow the Final Figma V2 and Stitch V2 design direction (with Narayana Health screenshot as institutional inspiration only) while building genuinely responsive layouts.
 - Maintain hospital-first branding (hospital identity more prominent than consultation buttons).
-- Use **only** the official reception and WhatsApp number: `+91 98221 31205` (never publish Ram Satpute's or any additional phone numbers).
+- Use **only** the official reception and WhatsApp number: `+91 90967 92332` (never publish Ram Satpute's or any additional phone numbers).
 - Never fabricate hospital, facility, or doctor information.
 - Do **not** introduce GEO (Generative Engine Optimization).
 - Do **not** deploy without authorization.
@@ -134,7 +134,7 @@ Follow [SEO.md](./docs/SEO.md) throughout implementation. Every relevant change 
 - Build-time image optimization with descriptive filenames and accurate `alt` text.
 - Accurate Schema.org JSON-LD structured data without fabricated ratings or unverified properties.
 - Valid `@astrojs/sitemap` and `robots.txt` directives.
-- Consistent local NAP (`Raman Superspeciality Hospital`, Parbhani address, `+91 98221 31205`).
+- Consistent local NAP (`Raman Superspeciality Hospital`, Parbhani address, `+91 90967 92332`).
 
 Do not fabricate keyword research, search volumes, or ranking results. Prevent development and preview deployments from being indexed (`noindex, nofollow`).
 
@@ -153,7 +153,7 @@ Do not fabricate keyword research, search volumes, or ranking results. Prevent d
 - Do not automatically fix dependency vulnerabilities using breaking upgrades.
 - Enforce HTTPS in production (and HSTS only after confirming HTTPS and domain readiness).
 
-All WhatsApp consultation (`https://wa.me/919822131205?...`) and click-to-call (`tel:+919822131205`) links must use the centralized reception configuration with a generic administrative message (never medical conditions or patient PII), and make clear that reception coordinates consultations and WhatsApp is neither an appointment confirmation nor an emergency response channel.
+All WhatsApp consultation (`https://wa.me/919096792332?...`) and click-to-call (`tel:+919096792332`) links must use the centralized reception configuration with a generic administrative message (never medical conditions or patient PII), and make clear that reception coordinates consultations and WhatsApp is neither an appointment confirmation nor an emergency response channel.
 
 ---
 

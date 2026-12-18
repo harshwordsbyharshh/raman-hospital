@@ -300,8 +300,8 @@ All hospital-specific content is isolated from presentation components in `src/c
   - English hospital name (`Raman Superspeciality Hospital`)
   - Marathi hospital name (`रमण सुपरस्पेशालिटी हॉस्पिटल`)
   - Address (PIN code pending verification)
-  - Official reception phone (`+91 98221 31205`)
-  - WhatsApp number (`919822131205`) and prefilled consultation message
+  - Official reception phone (`+91 90967 92332`)
+  - WhatsApp number (`919096792332`) and prefilled consultation message
   - Google Maps directions URL (when verified)
   - Opening hours reference
   - Canonical site URL (when confirmed)
@@ -336,10 +336,10 @@ All reception contact links are generated from `src/config/hospital.ts` and `src
 
 | Channel | Value / Format |
 | :--- | :--- |
-| **Display Number** | `+91 98221 31205` |
-| **WhatsApp Digits** | `919822131205` |
-| **Click-to-Call** | `tel:+919822131205` |
-| **WhatsApp URL** | `https://wa.me/919822131205?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20at%20Raman%20Superspeciality%20Hospital.%20Please%20share%20the%20available%20timings.` |
+| **Display Number** | `+91 90967 92332` |
+| **WhatsApp Digits** | `919096792332` |
+| **Click-to-Call** | `tel:+919096792332` |
+| **WhatsApp URL** | `https://wa.me/919096792332?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20at%20Raman%20Superspeciality%20Hospital.%20Please%20share%20the%20available%20timings.` |
 
 - **Strict Rules:**
   - All consultation buttons must use this centralized generator.

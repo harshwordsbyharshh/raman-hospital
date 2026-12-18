@@ -48,7 +48,7 @@ This website is provided as part of ÖTZI's digital marketing service package. P
 | **English Name** | Raman Superspeciality Hospital | Confirmed |
 | **Marathi Name** | रमण सुपरस्पेशालिटी हॉस्पिटल | Confirmed |
 | **Address** | Bhargav Layout, New Doctor Line, Bus Stand Road, Parbhani, Maharashtra, India | Partial (PIN code pending) |
-| **Official Reception & WhatsApp Number** | `+91 98221 31205` | Confirmed |
+| **Official Reception & WhatsApp Number** | `+91 90967 92332` | Confirmed |
 | **Hospital Manager (Internal Only)** | Ram Satpute | Confirmed (Internal coordination only) |
 | **Establishment Year** | *Pending verification* | Unverified |
 | **Complete Address & PIN Code** | *Pending verification* | Unverified |
@@ -56,7 +56,7 @@ This website is provided as part of ÖTZI's digital marketing service package. P
 | **Facilities & Detailed Services** | *Pending verification* | Unverified |
 
 > [!CAUTION]
-> **Contact Privacy Rule:** Hospital manager details (Ram Satpute) are strictly for internal coordination. Do **not** publish the manager's phone number or any additional phone numbers on the website. Only the official reception number (`+91 98221 31205`) may be published.
+> **Contact Privacy Rule:** Hospital manager details (Ram Satpute) are strictly for internal coordination. Do **not** publish the manager's phone number or any additional phone numbers on the website. Only the official reception number (`+91 90967 92332`) may be published.
 
 ---
 
@@ -144,7 +144,7 @@ Initial speciality categories to feature on `/specialities/`:
 The Contact Us page (`/contact/`) must include:
 
 - Hospital address (including PIN code once verified).
-- Official reception phone number (`+91 98221 31205`).
+- Official reception phone number (`+91 90967 92332`).
 - WhatsApp consultation link.
 - Click-to-call functionality.
 - Hospital opening hours (once verified).
@@ -159,9 +159,9 @@ All consultation buttons across the website must direct visitors to hospital rec
 
 | Channel | Implementation |
 | :--- | :--- |
-| **WhatsApp Consultation** | `https://wa.me/919822131205?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20at%20Raman%20Superspeciality%20Hospital.%20Please%20share%20the%20available%20timings.` |
+| **WhatsApp Consultation** | `https://wa.me/919096792332?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20at%20Raman%20Superspeciality%20Hospital.%20Please%20share%20the%20available%20timings.` |
 | **Prefilled Message (Decoded)** | `"Hello, I would like to enquire about a consultation at Raman Superspeciality Hospital. Please share the available timings."` |
-| **Click-to-Call** | `tel:+919822131205` |
+| **Click-to-Call** | `tel:+919096792332` |
 
 - Reception staff will manually arrange all consultations.
 - Do **not** collect patient information, form submissions, or medical records on the website.

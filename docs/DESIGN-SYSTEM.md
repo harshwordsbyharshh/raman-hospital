@@ -180,7 +180,7 @@ All components must consume centralized `--color-*`, spacing, and typography tok
 | :--- | :--- |
 | **Global Header** | Pure White (`#FFFFFF`) background, subtle bottom border, hospital emblem + Marathi wordmark on left/leading edge, concise nav links (`15px`, weight `500`), and reception CTA. |
 | **Mobile Navigation** | Accessible drawer/panel triggered by a `≥ 44px` tap target, clear close button, `16px` nav links, direct reception WhatsApp & call actions. |
-| **Global Footer** | Deep Navy (`#25283D`) background with Pure White (`#FFFFFF`) / soft mint text, hospital address, official reception number (`+91 98221 31205`), sitemap links, and `/privacy/` link. |
+| **Global Footer** | Deep Navy (`#25283D`) background with Pure White (`#FFFFFF`) / soft mint text, hospital address, official reception number (`+91 90967 92332`), sitemap links, and `/privacy/` link. |
 | **Homepage Hero** | Pale Mint Green (`#CFE5D9`) surface, Display/H1 institutional headline, concise summary, primary WhatsApp + secondary Call CTAs, and wide landscape hospital exterior photograph. |
 | **Interior Page Hero** | Pale Mint Green (`#CFE5D9`) band with breadcrumb, `H1` page title, and concise 1–2 line lead description. |
 | **Breadcrumb** | `14px` label scale, Deep Navy (`#25283D`) / Deep Forest Green (`#285C48`) links, semantic `<nav aria-label="Breadcrumb">`. |
@@ -188,8 +188,8 @@ All components must consume centralized `--color-*`, spacing, and typography tok
 | **Primary Button** | Deep Forest Green (`#285C48`) fill, Pure White (`#FFFFFF`) text, `8px` radius, `≥ 44px` min-height, clear hover/focus states. |
 | **Secondary Button** | Pure White (`#FFFFFF`) or transparent background, `1px–1.5px` Deep Forest Green (`#285C48`) border, Deep Forest Green text, `8px` radius. |
 | **Text Link** | Deep Forest Green (`#285C48`) on white/mint backgrounds; Deep Navy (`#25283D`) where contrast requires; distinct underline or icon indicator. |
-| **WhatsApp Button** | Primary button styling linking to `https://wa.me/919822131205?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20at%20Raman%20Superspeciality%20Hospital.%20Please%20share%20the%20available%20timings.` with Lucide icon. |
-| **Phone Button** | Secondary or Primary button linking to `tel:+919822131205` with phone icon and `+91 98221 31205` label. |
+| **WhatsApp Button** | Primary button styling linking to `https://wa.me/919096792332?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20at%20Raman%20Superspeciality%20Hospital.%20Please%20share%20the%20available%20timings.` with Lucide icon. |
+| **Phone Button** | Secondary or Primary button linking to `tel:+919096792332` with phone icon and `+91 90967 92332` label. |
 | **Directions Button** | Secondary button linking to verified Google Maps hospital URL (`target="_blank" rel="noopener noreferrer"`). |
 | **Doctor Card** | Pure White (`#FFFFFF`) surface, subtle border, consistent portrait frame, doctor name (`H4`), qualifications, speciality, and registration no. (where applicable). |
 | **Speciality Card** | Pale Mint Green (`#CFE5D9`) or Soft Sage Green (`#9DC7B2`) surface, consistent Lucide medical line icon, department name (`H4`), and concise description in Deep Navy (`#25283D`). |

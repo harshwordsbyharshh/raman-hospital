@@ -12,7 +12,7 @@
 | **Routes** | All 6 routes (`/`, `/about/`, `/specialities/`, `/contact/`, `/privacy/`, `/404.html`) | `astro build` + HTML scan | 6 routes build cleanly, 1 `<h1>` each | 6 routes + `/robots.txt` built, `h1Count: 1` each | **PASS** | Automated `dist/` inspection |
 | **Responsive (320px)** | 2-col doctor grid readability at `320px` | Code inspection (`DoctorsSection.astro`) | Readable without cramped text | Fixed to `grid-cols-1 min-[360px]:grid-cols-2` | **PASS** (Static) | Live browser visual check pending |
 | **Live Browser / AT** | `320px`–`1920px` layout, 200% zoom, mobile drawer, tabs, keyboard/SR | Browser subagent + `Get-Command` | Render & interaction verified | `DevToolsActivePort ENOENT`; no browser on `PATH` | **NOT TESTED** | Run manual checklist in local Chrome/Edge |
-| **Hospital NAP** | Name, Marathi name, Bhargav Layout, PIN `431401`, `+91 98221 31205` | Source & `dist/` scan | Consistent everywhere, no manager PII | Verified `431401`, `tel:+919822131205`, `wa.me/919822131205`, `hasSatpute: false` | **PASS** | `dist/` HTML verified |
+| **Hospital NAP** | Name, Marathi name, Bhargav Layout, PIN `431401`, `+91 90967 92332` | Source & `dist/` scan | Consistent everywhere, no manager PII | Verified `431401`, `tel:+919096792332`, `wa.me/919096792332`, `hasSatpute: false` | **PASS** | `dist/` HTML verified |
 | **Env Matrix (A–F)** | 6 env configs (preview, no URL, HTTP, `*.pages.dev`, HTTPS noindex/index) | `run-env-matrix.mjs` (`astro build`) | Fail-closed indexing & photo exclusion | All 6 configs matched expected outputs | **PASS** | `hasPreviewPhoto: false` in B–F; sitemap only in F |
 | **Security & CSP** | `public/_headers`, external `/scripts/*.js`, JSON-LD escaping | Static `dist/` audit | 0 inline exec scripts, 0 inline styles, safe JSON-LD | `inlineExecScripts: 0`, `styles: 0`, `httpRefs: 0`, `_headers` present | **PASS** (Static) | Live Cloudflare header enforcement **NOT TESTED** |
 | **Dependencies** | `npm audit` & `npm audit --omit=dev` | npm CLI | Identify advisories | 4 moderate (`css-what` via `astro`/`svgo`) | **DEFERRED** | Build-time only; avoid breaking downgrade |
@@ -43,4 +43,4 @@
 1. Open `npm run preview` (`http://localhost:4321/`) at `320px`, `390px`, `768px`, `1024px`, `1440px`, `1920px`, and `200%` zoom; verify zero horizontal overflow.
 2. Test Mobile Navigation drawer open/close, `Escape`, `Tab` focus trap, focus restoration, and link dismissal.
 3. Test all 6 Medical Speciality tabs via click, `ArrowUp`/`ArrowDown`, `Home`, and `End`.
-4. Verify all internal routes, `#anchors`, `tel:+919822131205`, and `https://wa.me/919822131205` links.
+4. Verify all internal routes, `#anchors`, `tel:+919096792332`, and `https://wa.me/919096792332` links.

@@ -34,8 +34,8 @@ Verified against source code (`src/`) and built static output (`dist/`):
 ## 3. Data-Flow Assessment
 
 1. **Visitor ↔ Cloudflare Pages (Static Delivery):** Visitor browser requests static HTML/CSS/JS/fonts/images. Cloudflare processes IP address and HTTP request metadata for delivery and DDoS/security protection.
-2. **Visitor → WhatsApp (`https://wa.me/919822131205?text=...`):** Visitor-initiated outbound navigation with a generic administrative greeting (`Hello, I would like to enquire about a consultation...`). Zero patient PII or medical conditions in the URL. WhatsApp LLC processes messages independently; hospital reception handles subsequent enquiries.
-3. **Visitor → Telephone (`tel:+919822131205`):** Visitor-initiated phone call routed via telecom carriers to hospital reception. No claim of call recording is made.
+2. **Visitor → WhatsApp (`https://wa.me/919096792332?text=...`):** Visitor-initiated outbound navigation with a generic administrative greeting (`Hello, I would like to enquire about a consultation...`). Zero patient PII or medical conditions in the URL. WhatsApp LLC processes messages independently; hospital reception handles subsequent enquiries.
+3. **Visitor → Telephone (`tel:+919096792332`):** Visitor-initiated phone call routed via telecom carriers to hospital reception. No claim of call recording is made.
 4. **Visitor → Google Maps (Deferred):** No map embeds or links are active until a verified Maps URL is confirmed.
 
 ---

@@ -28,7 +28,7 @@ Read these before implementation (do not duplicate their contents here):
 - **Tailwind CSS:** Consistent responsive utility styling paired with `:root` design tokens.
 - **No Backend or Database:** Zero server-side state, forms, auth, or patient data storage.
 - **Cloudflare Pages (Free):** Planned static hosting; client owns domain and infrastructure accounts.
-- **WhatsApp-Based Consultation:** All consultation CTAs route to `https://wa.me/919822131205` with prefilled enquiry text; `tel:+919822131205` for click-to-call (reception-managed; manager Ram Satpute's number must never be published).
+- **WhatsApp-Based Consultation:** All consultation CTAs route to `https://wa.me/919096792332` with prefilled enquiry text; `tel:+919096792332` for click-to-call (reception-managed; manager Ram Satpute's number must never be published).
 - **Five Finalized Specialist Doctors:** Dr. Sainath Balaji Revanwar (main doctor, first) + 4 specialists; no individual doctor pages.
 - **Hospital-First Branding:** Hospital emblem and Marathi wordmark (`रमण` `#E10600`, `सुपरस्पेशालिटी हॉस्पिटल` `#25283D`) take visual priority over consultation buttons.
 - **Approved Routes:** Four primary pages (`/`, `/about/`, `/specialities/`, `/contact/`) plus `/privacy/` and `/404.html`.
@@ -126,7 +126,7 @@ Never treat any item below as verified or invent values:
 - **Privacy-by-Design Defaults:** No analytics/ad trackers, no non-essential cookies, no decorative cookie banner, self-hosted `WOFF2` fonts, direct Google Maps links (no auto-loaded `<iframe>`), direct `wa.me` / `tel:` links with generic administrative message only.
 - **Processing Inventory (Proportionate to Static Site):**
   - *Cloudflare Pages / CDN / Security:* Visitor IP, request headers, operational/security logs (provider-side; verify Cloudflare DPA & retention before launch).
-  - *WhatsApp (`wa.me`) & Phone (`tel:`):* Visitor-initiated contact routed to hospital reception (`+91 98221 31205`); WhatsApp LLC acts as independent platform for WhatsApp messages; Hospital is Data Fiduciary for reception handling.
+  - *WhatsApp (`wa.me`) & Phone (`tel:`):* Visitor-initiated contact routed to hospital reception (`+91 90967 92332`); WhatsApp LLC acts as independent platform for WhatsApp messages; Hospital is Data Fiduciary for reception handling.
   - *Google Maps (Outbound Link):* External navigation only when clicked; governed by Google's privacy policy.
   - *Doctor Info & Photos:* Public professional details/portraits published by Hospital as Data Fiduciary with verified doctor consent/authorization.
   - *ÖTZI Role:* Website developer/technical agency (no access to patient enquiries or hospital reception systems).
@@ -150,6 +150,7 @@ Never treat any item below as verified or invent values:
 | :--- | :--- | :--- | :--- |
 | `2026-12-12` | Finalized 4-doc suite (`PRD`, `DESIGN-SYSTEM`, `ARCHITECTURE`, `SEO`) + root `AGENTS.md` & `BRAIN.md` | Consolidate data, security, and testing rules without doc bloat | Single source of truth ready for implementation |
 | `2026-12-12` | Static Astro + TypeScript + Tailwind architecture on Cloudflare Pages Free | Zero hosting cost, fast Core Web Vitals, zero patient data backend | Portable `dist/` output, minimal maintenance |
+| `2026-12-18` | Corrected official reception & WhatsApp number to `+91 90967 92332` (superseding incorrect `+91 98221 31205`) | Client-confirmed reception telephone and WhatsApp number correction | Updated `src/config/hospital.ts`, `public/social/og-default.png`, and documentation |
 
 ---
 
