@@ -1,5 +1,6 @@
 ---
 import { ArrowRight, Building } from "@lucide/astro";
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import ContactStripSection from "../components/sections/ContactStripSection.astro";
 import DoctorsSection from "../components/sections/DoctorsSection.astro";
@@ -14,10 +15,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { filterPublishable } from "../utils/content";
 
 const visibleSpecialities = filterPublishable(specialities);
+const previewAssets = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/hospital/urology-clinic-corridor.webp",
+  { eager: true },
+);
 const urologyClinicCorridor =
   import.meta.env.PUBLIC_DEPLOY_ENV !== "production" &&
   siteConfig.allowPlaceholders
-    ? (await import("../assets/hospital/urology-clinic-corridor.webp")).default
+    ? Object.values(previewAssets)[0]?.default
     : undefined;
 ---
 

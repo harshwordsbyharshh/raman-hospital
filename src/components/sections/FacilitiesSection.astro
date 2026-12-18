@@ -1,16 +1,20 @@
 ---
 import { Building } from "@lucide/astro";
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { siteConfig } from "../../config/site";
 import { facilities } from "../../data/facilities";
 import { filterPublishable } from "../../utils/content";
 import Container from "../ui/Container.astro";
 
+const previewAssets = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/facilities/clinical-observation-room.webp",
+  { eager: true },
+);
 const clinicalObservationRoom =
   import.meta.env.PUBLIC_DEPLOY_ENV !== "production" &&
   siteConfig.allowPlaceholders
-    ? (await import("../../assets/facilities/clinical-observation-room.webp"))
-        .default
+    ? Object.values(previewAssets)[0]?.default
     : undefined;
 
 const visibleFacilities = filterPublishable(facilities);

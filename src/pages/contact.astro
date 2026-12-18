@@ -1,5 +1,6 @@
 ---
 import { Clock, MapPin, MessageCircle, Navigation, Phone } from "@lucide/astro";
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import Button from "../components/ui/Button.astro";
 import Container from "../components/ui/Container.astro";
@@ -16,11 +17,14 @@ import {
 const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
 const mapsUrl = getGoogleMapsDirectionsUrl();
+const previewAssets = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/hospital/raman-diagnostic-exterior.webp",
+  { eager: true },
+);
 const ramanDiagnosticExterior =
   import.meta.env.PUBLIC_DEPLOY_ENV !== "production" &&
   siteConfig.allowPlaceholders
-    ? (await import("../assets/hospital/raman-diagnostic-exterior.webp"))
-        .default
+    ? Object.values(previewAssets)[0]?.default
     : undefined;
 
 const enquiryTopics = [

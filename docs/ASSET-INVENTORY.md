@@ -1,7 +1,7 @@
 # Asset Inventory — Raman Superspeciality Hospital (V2)
 
-**Last updated:** Phase 6.7 — Authentic Photography and Asset Integration  
-**Policy:** Original photographs remain untouched in `references/photography/` (excluded from Git via `references/`). Unapproved or privacy-sensitive photographs are never published in production (`PUBLIC_DEPLOY_ENV=production`).
+**Last updated:** Pre-Push Preparation (`v2.0.0-rc.2`)  
+**Policy:** Original photographs remain untouched in `references/photography/` and optimized preview WebPs are stored locally in `references/photography-optimized/` (excluded from Git via `references/` and `src/assets/*/*.webp` in `.gitignore`). Unapproved or privacy-sensitive photographs are excluded from outgoing Git history and never published in production (`PUBLIC_DEPLOY_ENV=production`). Clean checkouts build cleanly with neutral institutional fallbacks via optional `import.meta.glob` loading.
 
 ---
 
@@ -11,7 +11,7 @@
 |---|---|---:|---:|---|---|
 | `src/assets/branding/hospital-emblem.png` | PNG (RGBA) | 1148 × 1172 | — | Confirmed | Header, Footer, Favicon source, OG card |
 | `src/assets/branding/marathi-wordmark.png` | PNG (RGBA) | 1978 × 544 | — | Confirmed | Header, Footer, OG card |
-| `public/social/og-default.png` | PNG | 1200 × 630 | 124,984 B | Confirmed (V2) | Default Open Graph / social sharing card |
+| `public/social/og-default.png` | PNG | 1200 × 630 | 125,556 B | Confirmed (V2) | Default Open Graph / social sharing card |
 
 ---
 
@@ -33,9 +33,9 @@ All 9 supplied WhatsApp JPEG files were visually inspected and checked for EXIF 
 
 ---
 
-## 3. Optimized Integration Assets (`src/assets/`)
+## 3. Optimized Local-Only Preview Assets (`references/photography-optimized/`)
 
-All processed assets have EXIF/GPS metadata stripped (`hasExif: false`), preserve authentic appearance (minor brightness/contrast balance only), and are gated behind `siteConfig.allowPlaceholders` so they appear in local development and client-review previews while remaining excluded from `PUBLIC_DEPLOY_ENV=production` builds until client approval is confirmed.
+All processed assets have EXIF/GPS metadata stripped (`hasExif: false`), preserve authentic appearance (minor brightness/contrast balance only), and are stored locally outside Git history (`references/photography-optimized/`, with `src/assets/*/*.webp` gitignored). When present locally in `src/assets/` during development/preview (`siteConfig.allowPlaceholders` and `PUBLIC_DEPLOY_ENV !== "production"`), components load them via optional `import.meta.glob`; on clean checkouts or `PUBLIC_DEPLOY_ENV=production` builds, components render neutral institutional fallbacks.
 
 | Asset Path | Source File | Format | Dimensions | Size | Placement |
 |---|---|---|---:|---:|---|

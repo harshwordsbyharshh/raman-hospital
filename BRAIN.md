@@ -59,7 +59,7 @@ Read these before implementation (do not duplicate their contents here):
 - [x] Phase 6.4 — V2 Premium Homepage (`/`) with Hero, QuickNavBar, AboutPreview, Interactive Specialities Selector, 5-Doctor Grid, WhyChoose, Infrastructure, and Reception Contact
 - [x] Phase 6.5 — V2 Interior Pages (`/about/`, `/specialities/`, `/contact/`, `/privacy/`, `/404.html`) + removal of V1 compatibility aliases
 - [x] Phase 6.6 — Responsive & WCAG 2.2 AA accessibility audit (`44px` mobile touch targets, WAI-ARIA Tabs roving `tabindex` + `Home`/`End`, zero broken links/anchors, contrast verified; live browser verification pending)
-- [x] Phase 6.7 — Authentic photography audit & asset integration (`docs/ASSET-INVENTORY.md`; 3 clean WebP preview photos integrated via `<Image />` behind `siteConfig.allowPlaceholders`; 6 excluded for patient privacy/competing branding/quality; V2 `public/social/og-default.png` generated; hero & 5 doctor portraits still missing)
+- [x] Phase 6.7 — Authentic photography audit & asset integration (`docs/ASSET-INVENTORY.md`; 3 clean WebP preview photos preserved locally in `references/photography-optimized/` and gitignored from `src/assets/` pending external storage & publication authorization; 6 excluded for patient privacy/competing branding/quality; V2 `public/social/og-default.png` generated; hero & 5 doctor portraits still missing)
 - [x] Phase 6.8 — Final visual refinement (unboxed Swiss-editorial Clinical Approach & Consultation bands, portrait-led 2-col mobile / 5-col desktop Doctors grid, compact mobile visual placeholders, tighter Specialities/About/Contact rhythm)
 - [x] Phase 7.1 — Technical & Local SEO (`StructuredData.astro`, `robots.txt.ts`, confirmed PIN `431401` in `hospital.ts`, OG image dimensions/MIME metadata, `BreadcrumbList` on interior routes, `docs/SEO.md` GSC/GBP checklists)
 - [x] Phase 7.2 — Production Security Hardening (`public/_headers` with strict CSP without `'unsafe-inline'`/`'unsafe-eval'`, externalized `public/scripts/`, URL/JSON-LD hardening, draft `/privacy/` `noindex`, `docs/SECURITY.md`)
@@ -151,6 +151,7 @@ Never treat any item below as verified or invent values:
 | `2026-12-12` | Finalized 4-doc suite (`PRD`, `DESIGN-SYSTEM`, `ARCHITECTURE`, `SEO`) + root `AGENTS.md` & `BRAIN.md` | Consolidate data, security, and testing rules without doc bloat | Single source of truth ready for implementation |
 | `2026-12-12` | Static Astro + TypeScript + Tailwind architecture on Cloudflare Pages Free | Zero hosting cost, fast Core Web Vitals, zero patient data backend | Portable `dist/` output, minimal maintenance |
 | `2026-12-18` | Corrected official reception & WhatsApp number to `+91 90967 92332` (superseding incorrect `+91 98221 31205`) | Client-confirmed reception telephone and WhatsApp number correction | Updated `src/config/hospital.ts`, `public/social/og-default.png`, and documentation |
+| `2026-12-18` | Removed 3 unapproved preview WebPs from `feature/premium-healthcare-redesign` history; switched to optional `import.meta.glob` loading | Pending external storage & client publication authorization; clean-checkout build compatibility | Preserved originals/WebPs in gitignored `references/`; created `v2.0.0-rc.2` |
 
 ---
 

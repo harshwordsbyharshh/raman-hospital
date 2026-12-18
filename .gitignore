@@ -22,6 +22,10 @@ pnpm-debug.log*
 # Raw client media, design exports, and confidential reference dumps
 references/
 
+# Local-only unapproved preview photography (excluded from Git; stored in references/photography-optimized/)
+src/assets/facilities/*.webp
+src/assets/hospital/*.webp
+
 # OS / Editor
 .DS_Store
 Thumbs.db
