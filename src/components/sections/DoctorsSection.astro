@@ -48,10 +48,53 @@ const whatsappUrl = getWhatsAppConsultationUrl();
       </div>
     </div>
 
-    <div class="grid grid-cols-1 items-start gap-x-4 gap-y-7 min-[360px]:grid-cols-2 md:grid-cols-3 lg:gap-x-6 xl:grid-cols-5">
-      {sortedDoctors.map((doctor) => (
-        <DoctorCard doctor={doctor} />
-      ))}
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Specialist doctors"
+    >
+      <div
+        data-doctor-carousel
+        tabindex="0"
+        aria-label="Swipe or use arrow keys to browse our five specialist doctors"
+        class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-pl-4 px-4 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-x-4 md:gap-y-7 md:overflow-visible md:px-0 md:pb-0 lg:gap-x-6 xl:grid-cols-5"
+      >
+        {sortedDoctors.map((doctor) => (
+          <div
+            data-doctor-slide
+            class="w-[78%] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink md:snap-none"
+          >
+            <DoctorCard doctor={doctor} />
+          </div>
+        ))}
+      </div>
+
+      <div
+        data-doctor-dots
+        aria-label="Doctor carousel pagination"
+        class="mt-3 flex items-center justify-center gap-1 md:hidden"
+      >
+        {sortedDoctors.map((doctor, idx) => (
+          <button
+            type="button"
+            data-doctor-dot={idx}
+            aria-label={`View ${doctor.name} (${idx + 1} of ${sortedDoctors.length})`}
+            aria-current={idx === 0 ? "true" : "false"}
+            class="inline-flex h-8 min-w-[28px] items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span
+              data-dot-pill
+              aria-hidden="true"
+              class:list={[
+                "h-2 rounded-full transition-all duration-200",
+                idx === 0 ? "w-5 bg-primary" : "w-2 bg-border",
+              ]}
+            ></span>
+          </button>
+        ))}
+      </div>
     </div>
   </Container>
 </section>
+
+<script is:inline defer src="/scripts/doctor-carousel.js"></script>
