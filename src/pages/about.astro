@@ -30,7 +30,7 @@ const visibleSpecialities = filterPublishable(specialities);
     title="आमच्याबद्दल"
     titleLang="mr"
     breadcrumbLabel="About Us"
-    description={`An institutional overview of our specialist-led healthcare approach, clinical departments, and patient-centred environment in ${hospitalConfig.address.city}, ${hospitalConfig.address.state}.`}
+    description={`Learn about our hospital, specialist departments and commitment to providing thoughtful, patient-centred healthcare in ${hospitalConfig.address.city}, ${hospitalConfig.address.state}.`}
   />
 
   <!-- Hospital Introduction -->
@@ -54,14 +54,15 @@ const visibleSpecialities = filterPublishable(specialities);
             परभणीतील तज्ज्ञ आरोग्यसेवा.
           </h2>
           <p class="m-0 max-w-[60ch] text-base leading-relaxed text-text-muted sm:text-[17px]">
-            {hospitalConfig.name.english} ({hospitalConfig.name.marathi}) serves
-            patients and families across {hospitalConfig.address.city} with
-            specialist-led consultations in a calm, accessible hospital setting.
+            {hospitalConfig.name.english} ({hospitalConfig.name.marathi})
+            provides specialist consultations for individuals and families in{" "}
+            {hospitalConfig.address.city} and nearby communities.
           </p>
           <p class="m-0 max-w-[60ch] text-base leading-relaxed text-text-muted">
-            Our clinical teams focus on clear medical explanations, thoughtful
-            diagnostic evaluation, and direct reception coordination—especially
-            supporting senior citizens and accompanying family members.
+            We believe healthcare should be built on attentive consultations,
+            clear medical explanations and coordinated support. Our team strives
+            to make the hospital experience comfortable and accessible for
+            patients, senior citizens and their families.
             {hospitalConfig.operations.establishmentYear
               ? ` Established in ${hospitalConfig.operations.establishmentYear}.`
               : ""}
@@ -122,7 +123,8 @@ const visibleSpecialities = filterPublishable(specialities);
           </div>
           <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end lg:col-span-6">
             <p class="m-0 max-w-md text-base leading-relaxed text-text-muted">
-              Explore each specialist department and its lead consultant.
+              Discover our six clinical departments and the specialists
+              associated with each.
             </p>
             <a
               href="/specialities/"
@@ -174,6 +176,6 @@ const visibleSpecialities = filterPublishable(specialities);
 
   <ContactStripSection
     heading="संपर्क साधा"
-    description="Our reception staff are available to assist with specialist consultation timings and hospital directions."
+    description="For enquiries about specialist consultations, availability or hospital directions, our reception team is here to assist you."
   />
 </BaseLayout>

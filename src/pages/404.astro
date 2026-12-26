@@ -25,22 +25,22 @@ const telHref = getTelHref();
               aria-hidden="true"
             ></span>
             <span class="text-xs font-semibold uppercase tracking-wider text-secondary">
-              Error 404
+              404 — Page Not Found
             </span>
           </div>
 
-          <h1 class="text-heading">Page not found.</h1>
+          <h1 class="text-heading">We couldn&apos;t find this page.</h1>
 
           <p class="m-0 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
-            The page you are looking for may have moved or is no longer
-            available. Return to the hospital homepage or contact our reception
-            desk for assistance.
+            The page you&apos;re looking for may have moved, been updated or no
+            longer exists. You can return to our homepage or contact our
+            reception team for assistance.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <Button variant="primary" href="/">
               <ArrowLeft class="h-4 w-4" aria-hidden="true" />
-              <span>Return to Home</span>
+              <span>Return to Homepage</span>
             </Button>
             <Button variant="secondary" href="/contact/">
               <span>Contact Reception</span>
@@ -60,7 +60,7 @@ const telHref = getTelHref();
                     href="/about/"
                     class="flex min-h-[44px] items-center justify-between text-sm font-medium text-text transition-colors hover:text-primary"
                   >
-                    <span>About {hospitalConfig.name.english}</span>
+                    <span>About Our Hospital</span>
                     <ArrowRight class="h-4 w-4" aria-hidden="true" />
                   </a>
                 </li>
@@ -69,7 +69,7 @@ const telHref = getTelHref();
                     href="/specialities/"
                     class="flex min-h-[44px] items-center justify-between text-sm font-medium text-text transition-colors hover:text-primary"
                   >
-                    <span>Medical Specialities</span>
+                    <span>Explore Our Specialities</span>
                     <ArrowRight class="h-4 w-4" aria-hidden="true" />
                   </a>
                 </li>
@@ -78,7 +78,7 @@ const telHref = getTelHref();
                     href="/#specialists"
                     class="flex min-h-[44px] items-center justify-between text-sm font-medium text-text transition-colors hover:text-primary"
                   >
-                    <span>Meet Our Specialists</span>
+                    <span>Meet Our Doctors</span>
                     <ArrowRight class="h-4 w-4" aria-hidden="true" />
                   </a>
                 </li>
@@ -100,7 +100,10 @@ const telHref = getTelHref();
                 class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
               >
                 <Phone class="h-4 w-4" aria-hidden="true" />
-                <span>Call {hospitalConfig.contact.receptionPhoneDisplay}</span>
+                <span>
+                  Still need assistance? Call our reception team at{" "}
+                  {hospitalConfig.contact.receptionPhoneDisplay}.
+                </span>
               </a>
             </div>
           </div>

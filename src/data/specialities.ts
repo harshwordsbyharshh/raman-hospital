@@ -9,7 +9,7 @@ export const specialities: readonly Speciality[] = [
     id: "urology-andrology",
     name: "Urology & Andrology",
     shortDescription:
-      "Specialist consultations and clinical evaluation for urological and andrological conditions.",
+      "Consultation and evaluation for conditions affecting the urinary system and male reproductive health.",
     iconName: "stethoscope",
     displayOrder: 1,
     isShortlisted: true,
@@ -19,7 +19,7 @@ export const specialities: readonly Speciality[] = [
     id: "orthopaedics-joint-replacement",
     name: "Orthopaedics & Joint Replacement",
     shortDescription:
-      "Specialist consultations for bone, joint, and musculoskeletal care.",
+      "Consultations for bone, joint and musculoskeletal conditions, including joint-related concerns.",
     iconName: "bone",
     displayOrder: 2,
     isShortlisted: true,
@@ -29,7 +29,7 @@ export const specialities: readonly Speciality[] = [
     id: "general-laparoscopic-surgery",
     name: "General & Laparoscopic Surgery",
     shortDescription:
-      "Specialist surgical consultations and evaluation for minimally invasive and general surgical care.",
+      "Surgical consultations and evaluation for general surgical conditions and minimally invasive procedures.",
     iconName: "activity",
     displayOrder: 3,
     isShortlisted: true,
@@ -39,7 +39,7 @@ export const specialities: readonly Speciality[] = [
     id: "obstetrics-gynaecology",
     name: "Obstetrics & Gynaecology",
     shortDescription:
-      "Specialist consultations for women's health, obstetrics, and gynaecological care.",
+      "Consultations for women's health, pregnancy-related care and gynaecological concerns.",
     iconName: "heart-pulse",
     displayOrder: 4,
     isShortlisted: true,
@@ -49,7 +49,7 @@ export const specialities: readonly Speciality[] = [
     id: "infertility-care",
     name: "Infertility Care",
     shortDescription:
-      "Specialist consultations for fertility evaluation and reproductive health guidance.",
+      "Fertility consultations and evaluation for individuals and couples seeking reproductive health guidance.",
     iconName: "users",
     displayOrder: 5,
     isShortlisted: true,
@@ -59,7 +59,7 @@ export const specialities: readonly Speciality[] = [
     id: "radiology-diagnostic-imaging",
     name: "Radiology & Diagnostic Imaging",
     shortDescription:
-      "Radiology consultations and diagnostic imaging evaluation.",
+      "Diagnostic imaging services to support medical evaluation and clinical decision-making.",
     iconName: "scan-line",
     displayOrder: 6,
     isShortlisted: true,

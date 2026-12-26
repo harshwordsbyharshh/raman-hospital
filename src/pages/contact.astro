@@ -28,21 +28,21 @@ const enquiryTopics = [
   {
     title: "Specialist consultation availability",
     description:
-      "Confirm when your preferred specialist doctor is available for OPD consultations.",
+      "Contact reception to check when your preferred specialist is available for consultation.",
   },
   {
     title: "OPD timing information",
     description:
-      "Enquire directly with reception regarding current consultation schedules before visiting.",
+      "Confirm the latest consultation schedule with reception before planning your visit.",
   },
   {
     title: "Hospital directions",
-    description: `Receive landmarks for reaching ${hospitalConfig.address.street}, ${hospitalConfig.address.city}.`,
+    description: `Get directions and location assistance for reaching our hospital in ${hospitalConfig.address.city}.`,
   },
   {
     title: "General hospital enquiries",
     description:
-      "Speak with reception staff for administrative assistance. Please avoid sharing sensitive medical records online.",
+      "Contact our reception team for general information and administrative assistance.",
   },
 ] as const;
 ---
@@ -61,7 +61,7 @@ const enquiryTopics = [
     title="संपर्क साधा"
     titleLang="mr"
     breadcrumbLabel="Contact Us"
-    description="Reach our reception desk directly by telephone or WhatsApp for specialist consultation timings, OPD enquiries, and hospital directions. No online form is required."
+    description={`Get in touch with ${hospitalConfig.name.english} for specialist consultation enquiries, OPD availability and directions to the hospital. Our reception team is available by phone and WhatsApp to assist you.`}
   />
 
   <!-- Primary Reception Contact Pathways -->
@@ -87,9 +87,10 @@ const enquiryTopics = [
           थेट संपर्क साधा
         </h2>
         <p class="m-0 max-w-2xl text-base leading-relaxed text-text-muted">
-          Reception coordinates consultations manually. Clicking WhatsApp does
-          not confirm an appointment, and WhatsApp is not an emergency response
-          channel.
+          Our reception team coordinates consultation enquiries manually.
+          Sending a WhatsApp message does not confirm an appointment. For
+          emergencies, please seek immediate medical assistance rather than
+          relying on WhatsApp.
         </p>
       </div>
 
@@ -103,11 +104,8 @@ const enquiryTopics = [
               Call Reception
             </h3>
             <p class="m-0 text-sm leading-relaxed text-text-muted">
-              Speak directly with our reception desk at{" "}
-              <strong class="font-semibold tabular-nums text-heading">
-                {hospitalConfig.contact.receptionPhoneDisplay}
-              </strong>
-              .
+              Speak with our reception team for consultation enquiries and
+              general hospital information.
             </p>
           </div>
           <Button
@@ -130,8 +128,9 @@ const enquiryTopics = [
               WhatsApp Reception
             </h3>
             <p class="m-0 text-sm leading-relaxed text-text-muted">
-              Send a consultation timing enquiry with a generic greeting—no
-              medical records required.
+              Message our reception team to enquire about specialist
+              availability and consultation timings. Please do not share medical
+              records or sensitive personal information over WhatsApp.
             </p>
           </div>
           <Button
@@ -155,7 +154,8 @@ const enquiryTopics = [
               Get Directions
             </h3>
             <p class="m-0 text-sm leading-relaxed text-text-muted">
-              {hospitalConfig.address.display}
+              Find our hospital at {hospitalConfig.address.street},{" "}
+              {hospitalConfig.address.city}.
             </p>
           </div>
           {mapsUrl ? (
@@ -245,12 +245,12 @@ const enquiryTopics = [
               />
               <div>
                 <h3 class="text-sm font-semibold uppercase tracking-wide text-heading">
-                  Hospital &amp; OPD Timings
+                  Consultation &amp; OPD Information
                 </h3>
                 <p class="m-0 mt-1 text-base leading-relaxed text-text-muted">
                   {hospitalConfig.operations.openingHours
                     ? hospitalConfig.operations.openingHours
-                    : "Please contact hospital reception by telephone or WhatsApp to confirm specialist OPD schedules."}
+                    : "Specialist consultation schedules may vary. Please contact reception to confirm the availability and timings of your preferred doctor before visiting."}
                 </p>
               </div>
             </div>

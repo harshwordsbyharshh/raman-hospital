@@ -83,7 +83,7 @@ const specialityPhotoMap: Partial<
     title="वैद्यकीय विभाग"
     titleLang="mr"
     breadcrumbLabel="Specialities"
-    description="Six clinical departments led by specialist doctors. Select a department below to jump directly to consultation details."
+    description={`Explore our six specialist departments, meet their consultants and learn more about the care and services offered at ${hospitalConfig.name.english}.`}
   />
 
   <!-- Department Quick Index -->
@@ -202,13 +202,13 @@ const specialityPhotoMap: Partial<
                     class="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-action-text transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <MessageCircle class="h-4 w-4" aria-hidden="true" />
-                    <span>Enquire with Reception</span>
+                    <span>Contact Reception</span>
                   </a>
                   <a
                     href="/#specialists"
                     class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
                   >
-                    <span>View Specialist Profile</span>
+                    <span>Meet the Specialist</span>
                     <ArrowRight class="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -248,8 +248,9 @@ const specialityPhotoMap: Partial<
         कोणत्या डॉक्टरांचा सल्ला घ्यावा हे ठरवता येत नाही का?
       </h2>
       <p class="m-0 max-w-2xl text-base leading-relaxed text-text-muted">
-        Our reception staff can guide you to the right department and share
-        available consultation timings when you call{" "}
+        Not sure which department to contact? Our reception team can help you
+        identify the appropriate department and provide information about
+        consultation availability—call{" "}
         <a
           href={telHref}
           class="font-semibold text-primary underline underline-offset-4"
@@ -263,6 +264,6 @@ const specialityPhotoMap: Partial<
 
   <ContactStripSection
     heading="संपर्क साधा"
-    description="All OPD enquiries and consultation timings are coordinated directly by hospital reception via WhatsApp or telephone."
+    description="For consultation enquiries and OPD availability, please contact our reception team by phone or WhatsApp."
   />
 </BaseLayout>

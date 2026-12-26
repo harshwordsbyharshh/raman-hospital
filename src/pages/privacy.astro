@@ -6,11 +6,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const sections = [
   { id: "mr-summary", label: "Marathi Summary (मसुदा)" },
-  { id: "sec-1", label: "1. Hospital Identity & Scope" },
-  { id: "sec-2", label: "2. Personal Data Processing" },
-  { id: "sec-3", label: "3. DPDP Act 2023 & Rules 2025" },
-  { id: "sec-4", label: "4. Security, Retention & Rights" },
-  { id: "sec-5", label: "5. Pending Launch Confirmations" },
+  { id: "sec-1", label: "1. About This Website" },
+  { id: "sec-2", label: "2. Information We Handle" },
+  { id: "sec-3", label: "3. Data Protection & Applicable Law" },
+  { id: "sec-4", label: "4. Data Security & Your Privacy Rights" },
+  { id: "sec-5", label: "5. Final Details Pending Confirmation" },
 ] as const;
 ---
 
@@ -28,7 +28,7 @@ const sections = [
     eyebrow="Legal & Privacy"
     title="Privacy Policy (Draft)"
     breadcrumbLabel="Privacy Policy"
-    description="This draft privacy notice reflects the website's current static architecture and is subject to hospital and legal review before public launch."
+    description="Your privacy matters to us. This policy explains how Raman Superspeciality Hospital's website handles information when you visit our website or contact us through the communication channels provided here."
   />
 
   <section class="bg-surface py-14 lg:py-20">
@@ -147,14 +147,18 @@ const sections = [
 
           <div id="sec-1" class="flex scroll-mt-36 flex-col gap-2">
             <h2 class="text-2xl font-semibold text-heading">
-              1. Hospital Identity &amp; Website Scope
+              1. About This Website
             </h2>
             <p class="m-0 text-base leading-relaxed text-text-muted">
-              This website is an informational showcase for{" "}
               <strong class="text-heading">
-                {hospitalConfig.name.english}
+                {hospitalConfig.name.english}&apos;s
               </strong>{" "}
-              ({hospitalConfig.name.marathi}), {hospitalConfig.address.display}.
+              ({hospitalConfig.name.marathi}, {hospitalConfig.address.display})
+              website provides information about the hospital, its specialist
+              departments and available contact channels. It is designed as an
+              informational website and does{" "}
+              <strong class="text-heading">not</strong> provide online patient
+              registration or appointment booking.
             </p>
             <p class="m-0 text-base leading-relaxed text-text-muted">
               Based on the current implementation, this website does{" "}
@@ -167,8 +171,15 @@ const sections = [
 
           <div id="sec-2" class="flex scroll-mt-36 flex-col gap-3">
             <h2 class="text-2xl font-semibold text-heading">
-              2. Personal Data Processing Associated With Website Use
+              2. Information We Handle
             </h2>
+            <p class="m-0 text-base leading-relaxed text-text-muted">
+              Patients can contact our reception team by telephone or WhatsApp
+              for general enquiries and consultation availability. WhatsApp is
+              an external service operated separately from this website. Please
+              avoid sharing medical records or sensitive personal information
+              through general website contact channels.
+            </p>
             <p class="m-0 text-base leading-relaxed text-text-muted">
               Although the website does not collect form submissions, standard
               internet delivery and visitor-initiated external interactions
@@ -234,8 +245,7 @@ const sections = [
 
           <div id="sec-3" class="flex scroll-mt-36 flex-col gap-2">
             <h2 class="text-2xl font-semibold text-heading">
-              3. Indian Data Protection Framework (DPDP Act, 2023 &amp; Rules,
-              2025)
+              3. Data Protection &amp; Applicable Law
             </h2>
             <p class="m-0 text-base leading-relaxed text-text-muted">
               This draft is structured with reference to the{" "}
@@ -271,7 +281,7 @@ const sections = [
 
           <div id="sec-4" class="flex scroll-mt-36 flex-col gap-3">
             <h2 class="text-2xl font-semibold text-heading">
-              4. Security, Retention, Rights &amp; Children&apos;s Data
+              4. Data Security &amp; Your Privacy Rights
             </h2>
             <ul class="m-0 flex list-disc flex-col gap-2 pl-5 text-base leading-relaxed text-text-muted">
               <li>
@@ -317,7 +327,7 @@ const sections = [
 
           <div id="sec-5" class="flex scroll-mt-36 flex-col gap-2">
             <h2 class="text-2xl font-semibold text-heading">
-              5. Pending Confirmations Before Public Launch
+              5. Final Details Pending Confirmation
             </h2>
             <p class="m-0 text-base leading-relaxed text-text-muted">
               Before this policy becomes effective,{" "}
