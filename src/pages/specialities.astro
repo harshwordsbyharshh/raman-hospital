@@ -126,7 +126,10 @@ const specialityPhotoMap: Partial<
           ]}
         >
           <Container>
-            <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-14">
+            <div
+              data-reveal
+              class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-14"
+            >
               <div
                 class:list={[
                   "lg:col-span-5",
@@ -199,17 +202,20 @@ const specialityPhotoMap: Partial<
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-action-text transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    class="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-action-text transition-[background-color,transform] duration-200 ease-out hover:bg-primary-dark active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <MessageCircle class="h-4 w-4" aria-hidden="true" />
                     <span>Contact Reception</span>
                   </a>
                   <a
                     href="/#specialists"
-                    class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
+                    class="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors duration-200 ease-out hover:text-primary-dark"
                   >
                     <span>Meet the Specialist</span>
-                    <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight
+                      class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </a>
                 </div>
               </div>

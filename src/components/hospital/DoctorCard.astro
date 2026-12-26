@@ -28,9 +28,9 @@ const photo =
   doctor.imageStatus === "confirmed" ? doctorPhotos[doctor.id] : undefined;
 ---
 
-<article class="flex h-full min-w-0 flex-col">
+<article class="group flex h-full min-w-0 flex-col transition-transform duration-200 ease-out hover:-translate-y-0.5">
   {photo ? (
-    <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-tint">
+    <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-tint transition-shadow duration-200 ease-out group-hover:shadow-[var(--shadow-card-hover)]">
       <Image
         src={photo}
         alt={`${doctor.name}, ${doctor.designation} at Raman Superspeciality Hospital`}

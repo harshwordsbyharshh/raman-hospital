@@ -37,7 +37,7 @@ const visibleSpecialities = filterPublishable(specialities);
   <section id="introduction" class="bg-surface py-12 lg:py-22">
     <Container>
       <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
-        <div class="flex flex-col gap-5 lg:col-span-6">
+        <div data-reveal class="flex flex-col gap-5 lg:col-span-6">
           <div class="flex items-center gap-2.5">
             <span
               class="inline-block h-0.5 w-8 shrink-0 bg-accent"
@@ -69,7 +69,11 @@ const visibleSpecialities = filterPublishable(specialities);
           </p>
         </div>
 
-        <figure class="m-0 lg:col-span-6">
+        <figure
+          data-reveal
+          style="--reveal-delay: 80ms"
+          class="m-0 lg:col-span-6"
+        >
           <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-border bg-surface-tint">
             <Image
               src={receptionWaitingCorridor}
@@ -103,7 +107,10 @@ const visibleSpecialities = filterPublishable(specialities);
   {visibleSpecialities.length > 0 && (
     <section id="expertise" class="bg-surface py-12 lg:py-22">
       <Container class="flex flex-col gap-8 lg:gap-10">
-        <div class="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8">
+        <div
+          data-reveal
+          class="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8"
+        >
           <div class="flex flex-col gap-3 lg:col-span-6">
             <div class="flex items-center gap-2.5">
               <span
@@ -128,36 +135,45 @@ const visibleSpecialities = filterPublishable(specialities);
             </p>
             <a
               href="/specialities/"
-              class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
+              class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors duration-200 ease-out hover:text-primary-dark"
             >
               <span>View Specialities</span>
-              <ArrowRight class="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
 
         <div class="grid grid-cols-1 divide-y divide-border border-y border-border md:grid-cols-2 md:divide-y-0 lg:grid-cols-3">
           {visibleSpecialities.map((speciality, idx) => (
-            <a
-              href={`/specialities/#${speciality.id}`}
-              class="group flex flex-col justify-between gap-2 py-5 transition-colors hover:bg-background-alt md:border-b md:border-border md:px-5"
+            <div
+              data-reveal
+              style={`--reveal-delay: ${(idx % 3) * 70}ms`}
+              class="flex"
             >
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-xs font-semibold tabular-nums text-secondary">
-                  0{idx + 1}
-                </span>
-                <ArrowRight
-                  class="h-4 w-4 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3 class="text-lg font-semibold text-heading group-hover:text-primary">
-                {speciality.name}
-              </h3>
-              <p class="m-0 text-sm leading-relaxed text-text-muted">
-                {speciality.shortDescription}
-              </p>
-            </a>
+              <a
+                href={`/specialities/#${speciality.id}`}
+                class="group flex w-full flex-col justify-between gap-2 py-5 transition-colors duration-200 ease-out hover:bg-background-alt md:border-b md:border-border md:px-5"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-xs font-semibold tabular-nums text-secondary">
+                    0{idx + 1}
+                  </span>
+                  <ArrowRight
+                    class="h-4 w-4 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                    aria-hidden="true"
+                  />
+                </div>
+                <h3 class="text-lg font-semibold text-heading group-hover:text-primary">
+                  {speciality.name}
+                </h3>
+                <p class="m-0 text-sm leading-relaxed text-text-muted">
+                  {speciality.shortDescription}
+                </p>
+              </a>
+            </div>
           ))}
         </div>
       </Container>

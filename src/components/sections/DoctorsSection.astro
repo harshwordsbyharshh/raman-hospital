@@ -13,7 +13,10 @@ const whatsappUrl = getWhatsAppConsultationUrl();
 
 <section id="specialists" class="bg-surface py-12 lg:py-22">
   <Container class="flex flex-col gap-8 lg:gap-12">
-    <div class="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8">
+    <div
+      data-reveal
+      class="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8"
+    >
       <div class="flex flex-col gap-3 lg:col-span-6">
         <div class="flex items-center gap-2.5">
           <span
@@ -41,15 +44,20 @@ const whatsappUrl = getWhatsAppConsultationUrl();
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
+          class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors duration-200 ease-out hover:text-primary-dark"
         >
           <span>Contact Reception</span>
-          <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          <ArrowRight
+            class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         </a>
       </div>
     </div>
 
     <div
+      data-reveal
+      style="--reveal-delay: 80ms"
       role="region"
       aria-roledescription="carousel"
       aria-label="Specialist doctors"

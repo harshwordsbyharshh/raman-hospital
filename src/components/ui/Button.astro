@@ -18,7 +18,7 @@ const {
 } = Astro.props;
 
 const baseClasses =
-  "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-[15px] font-semibold leading-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-[15px] font-semibold leading-none transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-out active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 const variantClasses =
   variant === "primary"

@@ -20,7 +20,7 @@ const mapsUrl = getGoogleMapsDirectionsUrl();
 >
   <Container>
     <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-      <div class="flex flex-col gap-3.5 lg:col-span-7">
+      <div data-reveal class="flex flex-col gap-3.5 lg:col-span-7">
         <div class="flex items-center gap-2.5">
           <span
             class="inline-block h-0.5 w-8 shrink-0 bg-accent"
@@ -64,15 +64,22 @@ const mapsUrl = getGoogleMapsDirectionsUrl();
           )}
           <a
             href="/contact/"
-            class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
+            class="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors duration-200 ease-out hover:text-primary-dark"
           >
             <span>View Reception Details</span>
-            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+            <ArrowRight
+              class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>
 
-      <div class="flex flex-col gap-3 lg:col-span-5 lg:items-end">
+      <div
+        data-reveal
+        style="--reveal-delay: 80ms"
+        class="flex flex-col gap-3 lg:col-span-5 lg:items-end"
+      >
         <Button
           variant="primary"
           href={whatsappUrl}

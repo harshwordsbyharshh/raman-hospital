@@ -228,3 +228,49 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Subtle entrance & scroll-reveal animations.
+ * Progressive enhancement: elements stay visible by default and only animate
+ * when prefers-reduced-motion is not reduced and scroll-reveal.js marks them.
+ */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-animate-1 {
+    animation: hero-fade-up 460ms ease-out both;
+  }
+
+  .hero-animate-2 {
+    animation: hero-fade-up 460ms ease-out 80ms both;
+  }
+
+  .hero-animate-3 {
+    animation: hero-fade-up 460ms ease-out 160ms both;
+  }
+
+  [data-reveal] {
+    transition:
+      opacity 460ms ease-out var(--reveal-delay, 0ms),
+      transform 460ms ease-out var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  [data-reveal="visible"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
