@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import emergencySiren from "../../assets/branding/emergency-siren.png";
+---
+
+<a
+  href="tel:9284320121"
+  aria-label="Emergency — Call 9284320121"
+  title="Emergency"
+  class="emergency-fab group fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-35 inline-flex h-[76px] w-[76px] items-center justify-center rounded-full border-2 border-brand-accent bg-surface shadow-lg transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-accent sm:h-[84px] sm:w-[84px] lg:right-6 lg:bottom-6"
+>
+  <span class="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-surface p-1">
+    <Image
+      src={emergencySiren}
+      alt=""
+      width={160}
+      height={160}
+      format="webp"
+      quality={95}
+      loading="eager"
+      aria-hidden="true"
+      class="h-full w-full object-contain"
+    />
+  </span>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-sm bg-heading px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
+  >
+    Emergency
+  </span>
+</a>
+
+<style>
+  @keyframes emergency-pulse {
+    0% {
+      box-shadow:
+        0 4px 12px rgb(24 45 64 / 0.18),
+        0 0 0 0 rgb(225 6 0 / 0.45);
+    }
+    70% {
+      box-shadow:
+        0 4px 12px rgb(24 45 64 / 0.18),
+        0 0 0 12px rgb(225 6 0 / 0);
+    }
+    100% {
+      box-shadow:
+        0 4px 12px rgb(24 45 64 / 0.18),
+        0 0 0 0 rgb(225 6 0 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .emergency-fab {
+      animation: emergency-pulse 2.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+  }
+</style>

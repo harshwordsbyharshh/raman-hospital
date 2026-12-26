@@ -38,7 +38,12 @@ const whatsappUrl = getWhatsAppConsultationUrl();
         </p>
       </div>
 
-      <h1 class="text-balance text-heading">Expert care. Closer to home.</h1>
+      <h1
+        lang="mr"
+        class="font-[family-name:var(--font-devanagari)] text-balance text-heading"
+      >
+        तज्ज्ञ वैद्यकीय सेवा, आता आपल्या परभणीमध्ये.
+      </h1>
 
       <p class="m-0 max-w-[54ch] text-pretty text-base leading-relaxed text-text-muted sm:text-lg">
         {hospitalConfig.name.english} brings together experienced specialist
@@ -52,10 +57,10 @@ const whatsappUrl = getWhatsAppConsultationUrl();
           href={whatsappUrl}
           external
           class="w-full sm:w-auto"
-          ariaLabel="Enquire about a consultation on WhatsApp"
+          ariaLabel="Contact hospital reception on WhatsApp"
         >
           <MessageCircle class="h-4 w-4" aria-hidden="true" />
-          <span>Consultation Enquiry</span>
+          <span>Contact Us</span>
         </Button>
 
         <Button

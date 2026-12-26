@@ -13,7 +13,6 @@ import ContactStripSection from "../components/sections/ContactStripSection.astr
 import Container from "../components/ui/Container.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import { hospitalConfig } from "../config/hospital";
-import { siteConfig } from "../config/site";
 import { doctors } from "../data/doctors";
 import { specialities } from "../data/specialities";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -54,7 +53,8 @@ const specialistsBySpecialityId: Record<string, string> = {
 >
   <PageHero
     eyebrow="Medical Specialities"
-    title="Specialist care for your healthcare needs."
+    title="वैद्यकीय विभाग"
+    titleLang="mr"
     breadcrumbLabel="Specialities"
     description="Six clinical departments led by specialist doctors. Select a department below to jump directly to consultation details."
   />
@@ -77,17 +77,6 @@ const specialistsBySpecialityId: Record<string, string> = {
         ))}
       </Container>
     </nav>
-  )}
-
-  {siteConfig.allowPlaceholders && visibleSpecialities.length > 0 && (
-    <div class="border-b border-border bg-surface-tint/60 py-3">
-      <Container>
-        <p class="m-0 text-xs font-medium text-primary sm:text-sm">
-          Preview notice: Detailed clinical procedures and diagnostic lists will
-          be published once confirmed by {hospitalConfig.name.english}.
-        </p>
-      </Container>
-    </div>
   )}
 
   <!-- Alternating Editorial Department Sections -->
@@ -205,8 +194,11 @@ const specialistsBySpecialityId: Record<string, string> = {
   <!-- Guidance Band -->
   <section class="border-b border-secondary/20 bg-secondary-tint py-12 lg:py-16">
     <Container class="flex flex-col gap-3">
-      <h2 class="text-2xl font-bold text-heading">
-        Not sure which specialist to contact?
+      <h2
+        lang="mr"
+        class="font-[family-name:var(--font-devanagari)] text-2xl font-bold text-heading"
+      >
+        कोणत्या डॉक्टरांचा सल्ला घ्यावा हे ठरवता येत नाही का?
       </h2>
       <p class="m-0 max-w-2xl text-base leading-relaxed text-text-muted">
         Our reception staff can guide you to the right department and share
@@ -223,7 +215,7 @@ const specialistsBySpecialityId: Record<string, string> = {
   </section>
 
   <ContactStripSection
-    heading="Speak directly with our reception desk."
+    heading="संपर्क साधा"
     description="All OPD enquiries and consultation timings are coordinated directly by hospital reception via WhatsApp or telephone."
   />
 </BaseLayout>

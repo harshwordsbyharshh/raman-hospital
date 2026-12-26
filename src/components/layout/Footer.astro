@@ -4,6 +4,7 @@ import { MapPin, MessageCircle, Phone } from "@lucide/astro";
 import hospitalEmblem from "../../assets/branding/hospital-emblem.png";
 import { hospitalConfig } from "../../config/hospital";
 import { FOOTER_LEGAL_NAV_ITEMS } from "../../config/navigation";
+import { facilities } from "../../data/facilities";
 import { specialities } from "../../data/specialities";
 import {
   getGoogleMapsDirectionsUrl,
@@ -16,6 +17,9 @@ const currentYear = new Date().getFullYear();
 const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
 const mapsUrl = getGoogleMapsDirectionsUrl();
+const hasConfirmedFacilities = facilities.some(
+  (f) => f.verificationStatus === "confirmed",
+);
 ---
 
 <footer class="border-t-2 border-accent bg-primary-dark pb-24 pt-12 text-white lg:pb-10 lg:pt-16">
@@ -81,14 +85,16 @@ const mapsUrl = getGoogleMapsDirectionsUrl();
                 Specialists
               </a>
             </li>
-            <li>
-              <a
-                href="/#infrastructure"
-                class="inline-flex min-h-[44px] lg:min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
-              >
-                Infrastructure
-              </a>
-            </li>
+            {hasConfirmedFacilities && (
+              <li>
+                <a
+                  href="/#infrastructure"
+                  class="inline-flex min-h-[44px] lg:min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+                >
+                  Facilities
+                </a>
+              </li>
+            )}
             <li>
               <a
                 href="/contact/"
@@ -175,7 +181,7 @@ const mapsUrl = getGoogleMapsDirectionsUrl();
                   class="h-4 w-4 shrink-0 text-secondary-tint"
                   aria-hidden="true"
                 />
-                <span>Google Maps Directions</span>
+                <span>Get Directions</span>
               </a>
             </li>
           )}

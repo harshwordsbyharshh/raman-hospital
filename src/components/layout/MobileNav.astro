@@ -2,6 +2,7 @@
 import { Menu, MessageCircle, Phone, X } from "@lucide/astro";
 import { hospitalConfig } from "../../config/hospital";
 import { PRIMARY_NAV_ITEMS } from "../../config/navigation";
+import { facilities } from "../../data/facilities";
 import { getTelHref, getWhatsAppConsultationUrl } from "../../utils/contact";
 import Button from "../ui/Button.astro";
 
@@ -12,6 +13,9 @@ export interface Props {
 const { currentPath } = Astro.props;
 const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
+const hasConfirmedFacilities = facilities.some(
+  (f) => f.verificationStatus === "confirmed",
+);
 ---
 
 <div class="lg:hidden">
@@ -99,14 +103,16 @@ const telHref = getTelHref();
                 Meet Our Specialists
               </a>
             </li>
-            <li>
-              <a
-                href="/#infrastructure"
-                class="flex min-h-[44px] items-center rounded-sm px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-background-alt hover:text-primary"
-              >
-                Hospital Infrastructure
-              </a>
-            </li>
+            {hasConfirmedFacilities && (
+              <li>
+                <a
+                  href="/#infrastructure"
+                  class="flex min-h-[44px] items-center rounded-sm px-3 py-2 text-sm font-medium text-text-muted transition-colors hover:bg-background-alt hover:text-primary"
+                >
+                  Hospital Facilities
+                </a>
+              </li>
+            )}
           </ul>
         </nav>
       </div>

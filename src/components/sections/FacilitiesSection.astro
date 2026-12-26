@@ -17,7 +17,8 @@ const clinicalObservationRoom =
     ? Object.values(previewAssets)[0]?.default
     : undefined;
 
-const visibleFacilities = filterPublishable(facilities);
+// Hide unconfirmed facilities until the hospital provides its approved list.
+const visibleFacilities = filterPublishable(facilities, false);
 const isSingleFacility = visibleFacilities.length === 1;
 const gridClasses =
   visibleFacilities.length === 2
@@ -39,11 +40,11 @@ const gridClasses =
               Clinical Environment
             </p>
           </div>
-          <h2 class="text-balance text-heading">Hospital Infrastructure</h2>
+          <h2 class="text-balance text-heading">Hospital Facilities</h2>
         </div>
         <p class="m-0 max-w-xl text-base leading-relaxed text-text-muted lg:col-span-6">
           Clean, well-maintained clinical environments planned for patient
-          safety, accessibility, and comfort.
+          accessibility and comfort.
         </p>
       </div>
 

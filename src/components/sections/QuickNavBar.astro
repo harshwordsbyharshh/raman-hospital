@@ -12,32 +12,42 @@ import Container from "../ui/Container.astro";
 
 const telHref = getTelHref();
 
-const pathways = [
+interface PathwayItem {
+  title: string;
+  titleLang: "en" | "mr";
+  description?: string;
+  href: string;
+  icon: typeof UserSearch;
+}
+
+const pathways: readonly PathwayItem[] = [
   {
-    title: "Find a Specialist",
-    description: "Five specialist doctors",
+    title: "तज्ज्ञ डॉक्टर तुमच्या सेवेत.",
+    titleLang: "mr",
     href: "/#specialists",
     icon: UserSearch,
   },
   {
-    title: "Explore Specialities",
-    description: "Six clinical departments",
+    title: "वैद्यकीय विभाग",
+    titleLang: "mr",
     href: "/specialities/",
     icon: Stethoscope,
   },
   {
     title: "Contact Reception",
+    titleLang: "en",
     description: hospitalConfig.contact.receptionPhoneDisplay,
     href: telHref,
     icon: Phone,
   },
   {
     title: "Get Directions",
+    titleLang: "en",
     description: `${hospitalConfig.address.city}, ${hospitalConfig.address.state}`,
     href: "/contact/",
     icon: MapPin,
   },
-] as const;
+];
 ---
 
 <section
@@ -58,12 +68,21 @@ const pathways = [
                 <IconComponent class="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <span class="block text-sm font-semibold text-heading">
+                <span
+                  lang={item.titleLang}
+                  class:list={[
+                    "block text-sm font-semibold text-heading",
+                    item.titleLang === "mr" &&
+                      "font-[family-name:var(--font-devanagari)]",
+                  ]}
+                >
                   {item.title}
                 </span>
-                <span class="block text-xs text-text-muted">
-                  {item.description}
-                </span>
+                {item.description && (
+                  <span class="block text-xs text-text-muted">
+                    {item.description}
+                  </span>
+                )}
               </div>
             </div>
             <ArrowRight
