@@ -70,12 +70,12 @@ const mapsUrl = getGoogleMapsDirectionsUrl();
         </div>
       </div>
 
-      <div class="flex flex-col gap-3 lg:col-span-5">
+      <div class="flex flex-col gap-3 lg:col-span-5 lg:items-end">
         <Button
           variant="primary"
           href={whatsappUrl}
           external
-          class="w-full"
+          class="w-full lg:w-72"
           ariaLabel="Contact hospital reception on WhatsApp"
         >
           <MessageCircle class="h-4 w-4" aria-hidden="true" />
@@ -85,7 +85,7 @@ const mapsUrl = getGoogleMapsDirectionsUrl();
         <Button
           variant="secondary"
           href={telHref}
-          class="w-full"
+          class="w-full lg:w-72"
           ariaLabel={`Call hospital reception at ${hospitalConfig.contact.receptionPhoneDisplay}`}
         >
           <Phone class="h-4 w-4" aria-hidden="true" />

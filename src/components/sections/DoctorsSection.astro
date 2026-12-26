@@ -42,7 +42,7 @@ const whatsappUrl = getWhatsAppConsultationUrl();
           rel="noopener noreferrer"
           class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary-dark"
         >
-          <span>Enquire via Reception</span>
+          <span>Contact Reception</span>
           <ArrowRight class="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -57,12 +57,12 @@ const whatsappUrl = getWhatsAppConsultationUrl();
         data-doctor-carousel
         tabindex="0"
         aria-label="Swipe or use arrow keys to browse our five specialist doctors"
-        class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-pl-4 px-4 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-x-4 md:gap-y-7 md:overflow-visible md:px-0 md:pb-0 lg:gap-x-6 xl:grid-cols-5"
+        class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-pl-4 px-4 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:items-stretch md:gap-x-4 md:gap-y-7 md:overflow-visible md:px-0 md:pb-0 lg:gap-x-6 xl:grid-cols-5"
       >
         {sortedDoctors.map((doctor) => (
           <div
             data-doctor-slide
-            class="w-[78%] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink md:snap-none"
+            class="w-[78%] max-w-[300px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:shrink md:snap-none"
           >
             <DoctorCard doctor={doctor} />
           </div>
