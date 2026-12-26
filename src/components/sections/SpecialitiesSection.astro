@@ -1,5 +1,11 @@
 ---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 import { ArrowRight, MessageCircle, Stethoscope } from "@lucide/astro";
+import generalSurgeryImg from "../../assets/specialities/general-laparoscopic-surgery.jpg";
+import orthopaedicsImg from "../../assets/specialities/orthopaedics-joint-replacement.jpg";
+import radiologyImg from "../../assets/specialities/radiology-diagnostic-imaging.jpg";
+import urologyImg from "../../assets/specialities/urology-andrology.jpg";
 import { doctors } from "../../data/doctors";
 import { specialities } from "../../data/specialities";
 import { getWhatsAppConsultationUrl } from "../../utils/contact";
@@ -18,15 +24,52 @@ const specialistsBySpecialityId: Record<string, string> = {
   "radiology-diagnostic-imaging": "Dr. Shalaka Sainath Revanwar (Madurwar)",
 };
 
-const enrichedSpecialities = visibleSpecialities.map((item, index) => ({
-  ...item,
-  index,
-  counter: `0${index + 1} / 0${visibleSpecialities.length}`,
-  specialist:
-    specialistsBySpecialityId[item.id] ??
-    doctors.find((d) => d.speciality === item.name)?.name ??
-    "Specialist Consultation",
-}));
+const specialityPhotoMap: Partial<
+  Record<string, { src: ImageMetadata; alt: string }>
+> = {
+  "urology-andrology": {
+    src: urologyImg,
+    alt: "Urology and Andrology clinic entrance at Raman Superspeciality Hospital, Parbhani",
+  },
+  "orthopaedics-joint-replacement": {
+    src: orthopaedicsImg,
+    alt: "Orthopaedic surgical procedure room at Raman Superspeciality Hospital, Parbhani",
+  },
+  "general-laparoscopic-surgery": {
+    src: generalSurgeryImg,
+    alt: "Operation theatre for general and laparoscopic surgery at Raman Superspeciality Hospital, Parbhani",
+  },
+  "radiology-diagnostic-imaging": {
+    src: radiologyImg,
+    alt: "Digital X-Ray and diagnostic imaging room at Raman Superspeciality Hospital, Parbhani",
+  },
+};
+
+const enrichedSpecialities = await Promise.all(
+  visibleSpecialities.map(async (item, index) => {
+    const photoMeta = specialityPhotoMap[item.id];
+    const optimized = photoMeta
+      ? await getImage({
+          src: photoMeta.src,
+          width: 960,
+          height: 720,
+          format: "webp",
+          quality: 85,
+        })
+      : undefined;
+    return {
+      ...item,
+      index,
+      counter: `0${index + 1} / 0${visibleSpecialities.length}`,
+      specialist:
+        specialistsBySpecialityId[item.id] ??
+        doctors.find((d) => d.speciality === item.name)?.name ??
+        "Specialist Consultation",
+      photoUrl: optimized?.src,
+      photoAlt: photoMeta?.alt ?? `${item.name} — Specialist Consultation`,
+    };
+  }),
+);
 
 const initial = enrichedSpecialities[0];
 ---
@@ -71,9 +114,8 @@ const initial = enrichedSpecialities[0];
       </div>
 
       <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
-        <!-- Speciality Selector Tabs -->
+        <!-- Speciality Selector Links (hover/focus previews panel; click navigates to /specialities/#id) -->
         <div
-          role="tablist"
           aria-label="Medical Specialities"
           class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
           data-specialities={JSON.stringify(enrichedSpecialities)}
@@ -81,13 +123,9 @@ const initial = enrichedSpecialities[0];
           {enrichedSpecialities.map((item, idx) => {
             const isSelected = idx === 0;
             return (
-              <button
-                type="button"
-                role="tab"
+              <a
+                href={`/specialities/#${item.id}`}
                 id={`spec-tab-${item.id}`}
-                aria-selected={isSelected ? "true" : "false"}
-                aria-controls="speciality-panel"
-                tabindex={isSelected ? 0 : -1}
                 data-spec-index={idx}
                 class:list={[
                   "spec-tab flex min-h-[56px] w-full items-center justify-between gap-3 rounded-sm border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
@@ -116,7 +154,7 @@ const initial = enrichedSpecialities[0];
                   ]}
                   aria-hidden="true"
                 />
-              </button>
+              </a>
             );
           })}
         </div>
@@ -124,22 +162,41 @@ const initial = enrichedSpecialities[0];
         <!-- Synchronized Active Speciality Panel -->
         <div
           id="speciality-panel"
-          role="tabpanel"
-          aria-labelledby={`spec-tab-${initial.id}`}
           aria-live="polite"
           class="overflow-hidden rounded-sm border border-border bg-surface lg:col-span-7"
         >
-          <div class="flex aspect-[16/7] w-full flex-col items-center justify-center border-b border-border bg-surface-tint p-5 text-center sm:aspect-[16/9]">
-            <Stethoscope
-              class="h-9 w-9 text-primary/75 sm:h-11 sm:w-11"
-              aria-hidden="true"
+          <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-surface-tint sm:aspect-[16/9]">
+            <img
+              id="spec-panel-img"
+              src={initial.photoUrl ?? ""}
+              alt={initial.photoAlt}
+              width="960"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              class:list={[
+                "h-full w-full object-cover",
+                !initial.photoUrl && "hidden",
+              ]}
             />
-            <p
-              id="spec-panel-photo-label"
-              class="mt-2.5 m-0 text-xs font-medium text-text-muted sm:text-sm"
+            <div
+              id="spec-panel-fallback"
+              class:list={[
+                "flex h-full w-full flex-col items-center justify-center p-5 text-center",
+                initial.photoUrl && "hidden",
+              ]}
             >
-              {initial.name} — Clinical Consultation (Preview Placeholder)
-            </p>
+              <Stethoscope
+                class="h-9 w-9 text-primary/75 sm:h-11 sm:w-11"
+                aria-hidden="true"
+              />
+              <p
+                id="spec-panel-photo-label"
+                class="mt-2.5 m-0 text-xs font-medium text-text-muted sm:text-sm"
+              >
+                {initial.name} — Specialist Consultation
+              </p>
+            </div>
           </div>
 
           <div class="flex flex-col gap-4 p-6 sm:p-8">
@@ -158,8 +215,14 @@ const initial = enrichedSpecialities[0];
               </span>
             </div>
 
-            <h3 id="spec-panel-title" class="text-2xl font-bold text-heading">
-              {initial.name}
+            <h3 class="text-2xl font-bold text-heading">
+              <a
+                id="spec-panel-title-link"
+                href={`/specialities/#${initial.id}`}
+                class="transition-colors hover:text-primary hover:underline underline-offset-4"
+              >
+                <span id="spec-panel-title">{initial.name}</span>
+              </a>
             </h3>
 
             <p

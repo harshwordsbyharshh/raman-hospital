@@ -1,7 +1,8 @@
 ---
-import { ArrowRight, HeartHandshake } from "@lucide/astro";
+import { ArrowRight } from "@lucide/astro";
+import { Image } from "astro:assets";
+import doctorPatientConsultation from "../../assets/hospital/doctor-patient-consultation.jpg";
 import { hospitalConfig } from "../../config/hospital";
-import { siteConfig } from "../../config/site";
 import Container from "../ui/Container.astro";
 ---
 
@@ -51,19 +52,25 @@ import Container from "../ui/Container.astro";
       </div>
 
       <figure class="m-0 lg:col-span-5">
-        <div class="flex aspect-[16/10] w-full flex-col items-center justify-center rounded-sm border border-border bg-surface-tint p-6 text-center sm:aspect-[4/3]">
-          <HeartHandshake
-            class="h-10 w-10 text-primary/70"
-            aria-hidden="true"
+        <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-border bg-surface-tint">
+          <Image
+            src={doctorPatientConsultation}
+            alt={`Dr. Sainath Balaji Revanwar consulting with a patient at ${hospitalConfig.name.english}, ${hospitalConfig.address.city}`}
+            width={800}
+            height={600}
+            format="webp"
+            quality={85}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
           />
-          <p class="mt-2.5 m-0 text-xs font-medium text-text-muted sm:text-sm">
-            {siteConfig.allowPlaceholders
-              ? "Hospital consultation photography (Preview Placeholder)"
-              : hospitalConfig.name.english}
-          </p>
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/5"
+          ></div>
         </div>
         <figcaption class="mt-2.5 border-l-2 border-accent pl-3 text-xs text-text-muted">
-          Patient-centred specialist consultations at{" "}
+          Dr. Sainath Balaji Revanwar in consultation at{" "}
           {hospitalConfig.name.english}, {hospitalConfig.address.city}.
         </figcaption>
       </figure>

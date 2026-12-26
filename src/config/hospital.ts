@@ -29,14 +29,15 @@ export const hospitalConfig: HospitalConfig = {
     whatsappDigits: "919096792332",
     whatsappDefaultMessage:
       "Hello, I would like to enquire about a consultation at Raman Superspeciality Hospital. Please share the available timings.",
-    email: undefined,
+    email: "ramansuperspeciality@gmail.com",
+    instagramUrl: "https://www.instagram.com/raman.superspeciality/",
     privacyGrievanceContact: undefined,
     verificationStatus: "confirmed",
   },
   location: {
-    googleMapsUrl: undefined,
+    googleMapsUrl: "https://maps.app.goo.gl/BGc168AHxSrpB5xf9",
     coordinates: undefined,
-    verificationStatus: "pending",
+    verificationStatus: "confirmed",
   },
   operations: {
     openingHours: undefined,

@@ -1,7 +1,8 @@
 ---
-import { ArrowRight, Building, MessageCircle } from "@lucide/astro";
+import { Image } from "astro:assets";
+import { ArrowRight, MessageCircle } from "@lucide/astro";
+import hospitalExteriorHero from "../../assets/hospital/hospital-exterior-hero.jpg";
 import { hospitalConfig } from "../../config/hospital";
-import { siteConfig } from "../../config/site";
 import { getWhatsAppConsultationUrl } from "../../utils/contact";
 import Button from "../ui/Button.astro";
 import Container from "../ui/Container.astro";
@@ -10,19 +11,23 @@ const whatsappUrl = getWhatsAppConsultationUrl();
 ---
 
 <section class="relative overflow-hidden border-b border-border bg-background-alt">
-  <!-- Desktop full-bleed right-side architectural canvas (replaced by authentic hospital photo in Phase 6.7) -->
+  <!-- Desktop full-bleed right-side architectural canvas -->
   <div
     aria-hidden="true"
     class="pointer-events-none hidden lg:absolute lg:inset-y-0 lg:right-0 lg:block lg:w-[58%]"
   >
-    <div class="flex h-full w-full flex-col items-center justify-center bg-surface-tint p-12 text-center">
-      <Building class="h-14 w-14 text-primary/70" />
-      <p class="mt-3 m-0 text-sm font-medium text-text-muted">
-        {siteConfig.allowPlaceholders
-          ? `${hospitalConfig.name.english} — Hospital Exterior (Preview Placeholder)`
-          : hospitalConfig.name.english}
-      </p>
-    </div>
+    <Image
+      src={hospitalExteriorHero}
+      alt=""
+      width={1400}
+      height={1000}
+      format="webp"
+      quality={85}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="h-full w-full object-cover object-center"
+    />
     <div class="absolute inset-y-0 left-0 w-48 bg-gradient-to-r from-background-alt via-background-alt/90 to-transparent"></div>
   </div>
 
@@ -74,15 +79,21 @@ const whatsappUrl = getWhatsAppConsultationUrl();
       </div>
     </div>
 
-    <!-- Mobile architectural photo frame (compact when placeholder is active) -->
+    <!-- Mobile architectural photo frame -->
     <div class="overflow-hidden rounded-sm border border-border bg-surface-tint lg:hidden">
-      <div class="flex aspect-[16/7] w-full flex-col items-center justify-center p-4 text-center sm:aspect-[16/9]">
-        <Building class="h-8 w-8 text-primary/70" aria-hidden="true" />
-        <p class="mt-2 m-0 text-xs font-medium text-text-muted">
-          {siteConfig.allowPlaceholders
-            ? `${hospitalConfig.name.english} — Exterior (Preview Placeholder)`
-            : hospitalConfig.name.english}
-        </p>
+      <div class="aspect-[16/10] w-full sm:aspect-[16/9]">
+        <Image
+          src={hospitalExteriorHero}
+          alt={`${hospitalConfig.name.english} exterior entrance in ${hospitalConfig.address.city}, ${hospitalConfig.address.state}`}
+          width={960}
+          height={686}
+          format="webp"
+          quality={85}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="h-full w-full object-cover object-center"
+        />
       </div>
     </div>
   </Container>

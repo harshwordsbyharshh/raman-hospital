@@ -1,21 +1,24 @@
 (() => {
-  const tablist = document.querySelector('[role="tablist"][data-specialities]');
+  const listEl = document.querySelector("[data-specialities]");
   const panel = document.getElementById("speciality-panel");
   const titleEl = document.getElementById("spec-panel-title");
+  const titleLinkEl = document.getElementById("spec-panel-title-link");
   const leadEl = document.getElementById("spec-panel-lead");
   const descEl = document.getElementById("spec-panel-desc");
   const counterEl = document.getElementById("spec-panel-counter");
+  const photoImgEl = document.getElementById("spec-panel-img");
+  const photoFallbackEl = document.getElementById("spec-panel-fallback");
   const photoLabelEl = document.getElementById("spec-panel-photo-label");
   const linkEl = document.getElementById("spec-panel-link");
 
-  if (!tablist || !panel || !titleEl || !leadEl || !descEl || !counterEl) {
+  if (!listEl || !panel || !titleEl || !leadEl || !descEl || !counterEl) {
     return;
   }
 
-  const items = JSON.parse(tablist.dataset.specialities ?? "[]");
-  const tabs = Array.from(tablist.querySelectorAll(".spec-tab"));
+  const items = JSON.parse(listEl.dataset.specialities ?? "[]");
+  const cards = Array.from(listEl.querySelectorAll(".spec-tab"));
 
-  const selectTab = (idx, moveFocus = false) => {
+  const selectSpeciality = (idx) => {
     const item = items[idx];
     if (!item) return;
 
@@ -23,29 +26,43 @@
     leadEl.textContent = item.specialist;
     descEl.textContent = item.shortDescription;
     counterEl.textContent = item.counter;
+
+    if (photoImgEl instanceof HTMLImageElement && photoFallbackEl) {
+      if (item.photoUrl) {
+        photoImgEl.src = item.photoUrl;
+        photoImgEl.alt = item.photoAlt ?? item.name;
+        photoImgEl.classList.remove("hidden");
+        photoFallbackEl.classList.add("hidden");
+      } else {
+        photoImgEl.classList.add("hidden");
+        photoFallbackEl.classList.remove("hidden");
+      }
+    }
     if (photoLabelEl) {
-      photoLabelEl.textContent = `${item.name} — Clinical Consultation (Preview Placeholder)`;
+      photoLabelEl.textContent = `${item.name} — Specialist Consultation`;
+    }
+
+    const targetHref = `/specialities/#${item.id}`;
+    if (titleLinkEl instanceof HTMLAnchorElement) {
+      titleLinkEl.href = targetHref;
     }
     if (linkEl instanceof HTMLAnchorElement) {
-      linkEl.href = `/specialities/#${item.id}`;
+      linkEl.href = targetHref;
     }
-    panel.setAttribute("aria-labelledby", `spec-tab-${item.id}`);
 
-    tabs.forEach((tab, i) => {
+    cards.forEach((card, i) => {
       const active = i === idx;
-      tab.setAttribute("aria-selected", active ? "true" : "false");
-      tab.setAttribute("tabindex", active ? "0" : "-1");
-      tab.classList.toggle("border-primary", active);
-      tab.classList.toggle("bg-primary", active);
-      tab.classList.toggle("text-action-text", active);
-      tab.classList.toggle("border-border", !active);
-      tab.classList.toggle("bg-surface", !active);
-      tab.classList.toggle("text-text", !active);
-      tab.classList.toggle("hover:border-primary/40", !active);
-      tab.classList.toggle("hover:bg-surface-tint/50", !active);
+      card.classList.toggle("border-primary", active);
+      card.classList.toggle("bg-primary", active);
+      card.classList.toggle("text-action-text", active);
+      card.classList.toggle("border-border", !active);
+      card.classList.toggle("bg-surface", !active);
+      card.classList.toggle("text-text", !active);
+      card.classList.toggle("hover:border-primary/40", !active);
+      card.classList.toggle("hover:bg-surface-tint/50", !active);
 
-      const sub = tab.querySelector(".spec-tab-sub");
-      const icon = tab.querySelector(".spec-tab-icon");
+      const sub = card.querySelector(".spec-tab-sub");
+      const icon = card.querySelector(".spec-tab-icon");
       if (sub) {
         sub.classList.toggle("text-white/85", active);
         sub.classList.toggle("text-text-muted", !active);
@@ -55,33 +72,11 @@
         icon.classList.toggle("text-text-muted", !active);
       }
     });
-
-    if (moveFocus) {
-      tabs[idx]?.focus();
-    }
   };
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const idx = Number(tab.dataset.specIndex ?? 0);
-      selectTab(idx);
-    });
-
-    tab.addEventListener("keydown", (event) => {
-      const current = Number(tab.dataset.specIndex ?? 0);
-      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-        event.preventDefault();
-        selectTab((current + 1) % tabs.length, true);
-      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-        event.preventDefault();
-        selectTab((current - 1 + tabs.length) % tabs.length, true);
-      } else if (event.key === "Home") {
-        event.preventDefault();
-        selectTab(0, true);
-      } else if (event.key === "End") {
-        event.preventDefault();
-        selectTab(tabs.length - 1, true);
-      }
-    });
+  cards.forEach((card) => {
+    const idx = Number(card.dataset.specIndex ?? 0);
+    card.addEventListener("mouseenter", () => selectSpeciality(idx));
+    card.addEventListener("focus", () => selectSpeciality(idx));
   });
 })();

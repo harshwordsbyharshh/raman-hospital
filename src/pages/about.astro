@@ -1,7 +1,7 @@
 ---
-import { ArrowRight, Building } from "@lucide/astro";
-import type { ImageMetadata } from "astro";
+import { ArrowRight } from "@lucide/astro";
 import { Image } from "astro:assets";
+import receptionWaitingCorridor from "../assets/hospital/reception-waiting-corridor.jpg";
 import ContactStripSection from "../components/sections/ContactStripSection.astro";
 import DoctorsSection from "../components/sections/DoctorsSection.astro";
 import FacilitiesSection from "../components/sections/FacilitiesSection.astro";
@@ -9,21 +9,11 @@ import WhyChooseSection from "../components/sections/WhyChooseSection.astro";
 import Container from "../components/ui/Container.astro";
 import PageHero from "../components/ui/PageHero.astro";
 import { hospitalConfig } from "../config/hospital";
-import { siteConfig } from "../config/site";
 import { specialities } from "../data/specialities";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { filterPublishable } from "../utils/content";
 
 const visibleSpecialities = filterPublishable(specialities);
-const previewAssets = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/hospital/urology-clinic-corridor.webp",
-  { eager: true },
-);
-const urologyClinicCorridor =
-  import.meta.env.PUBLIC_DEPLOY_ENV !== "production" &&
-  siteConfig.allowPlaceholders
-    ? Object.values(previewAssets)[0]?.default
-    : undefined;
 ---
 
 <BaseLayout
@@ -79,42 +69,27 @@ const urologyClinicCorridor =
         </div>
 
         <figure class="m-0 lg:col-span-6">
-          {urologyClinicCorridor ? (
-            <>
-              <div class="mx-auto aspect-[3/4] w-full max-w-[440px] overflow-hidden rounded-lg border border-border bg-surface-tint">
-                <Image
-                  src={urologyClinicCorridor}
-                  alt="Urology and Andrology clinic corridor at Raman Superspeciality Hospital, Parbhani"
-                  width={720}
-                  height={960}
-                  format="webp"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover"
-                />
-              </div>
-              <figcaption class="mx-auto mt-2.5 max-w-[440px] text-xs text-text-muted">
-                Interior clinic corridor at {hospitalConfig.name.english},{" "}
-                {hospitalConfig.address.city} (pending client publication
-                approval).
-              </figcaption>
-            </>
-          ) : (
-            <>
-              <div class="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-lg border border-border bg-surface-tint p-8 text-center">
-                <Building
-                  class="h-12 w-12 text-primary/70"
-                  aria-hidden="true"
-                />
-                <p class="mt-3 m-0 text-sm font-medium text-text-muted">
-                  {hospitalConfig.name.english}
-                </p>
-              </div>
-              <figcaption class="mt-2.5 text-xs text-text-muted">
-                {hospitalConfig.address.display}
-              </figcaption>
-            </>
-          )}
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-border bg-surface-tint">
+            <Image
+              src={receptionWaitingCorridor}
+              alt="Clean reception and waiting corridor at Raman Superspeciality Hospital, Parbhani"
+              width={960}
+              height={720}
+              format="webp"
+              quality={85}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/5"
+            ></div>
+          </div>
+          <figcaption class="mt-2.5 text-xs text-text-muted">
+            Reception and waiting corridor at {hospitalConfig.name.english},{" "}
+            {hospitalConfig.address.city}.
+          </figcaption>
         </figure>
       </div>
     </Container>

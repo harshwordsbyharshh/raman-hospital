@@ -24,6 +24,7 @@ export interface HospitalConfig {
     whatsappDigits: string;
     whatsappDefaultMessage: string;
     email?: string;
+    instagramUrl?: string;
     privacyGrievanceContact?: string;
     verificationStatus: VerificationStatus;
   };

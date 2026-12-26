@@ -1,5 +1,12 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import { UserRound } from "@lucide/astro";
+import drKanchanPhoto from "../../assets/doctors/dr-kanchan-venkatesh-harale.jpg";
+import drMaheshPhoto from "../../assets/doctors/dr-mahesh-deshmukh.jpg";
+import drPradeepPhoto from "../../assets/doctors/dr-pradeep-pawar-patil.jpg";
+import drSainathPhoto from "../../assets/doctors/dr-sainath-balaji-revanwar.jpg";
+import drShalakaPhoto from "../../assets/doctors/dr-shalaka-sainath-revanwar-madurwar.jpg";
 import { siteConfig } from "../../config/site";
 import type { Doctor } from "../../types/hospital";
 
@@ -8,19 +15,50 @@ export interface Props {
 }
 
 const { doctor } = Astro.props;
+
+const doctorPhotos: Partial<Record<string, ImageMetadata>> = {
+  "dr-sainath-balaji-revanwar": drSainathPhoto,
+  "dr-mahesh-deshmukh": drMaheshPhoto,
+  "dr-pradeep-pawar-patil": drPradeepPhoto,
+  "dr-kanchan-venkatesh-harale": drKanchanPhoto,
+  "dr-shalaka-sainath-revanwar-madurwar": drShalakaPhoto,
+};
+
+const photo =
+  doctor.imageStatus === "confirmed" ? doctorPhotos[doctor.id] : undefined;
 ---
 
 <article class="flex h-full min-w-0 flex-col">
-  <div class="flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-sm border border-border bg-surface-tint p-4 text-center sm:p-6">
-    <div class="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-surface text-primary sm:h-20 sm:w-20">
-      <UserRound class="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true" />
+  {photo ? (
+    <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-tint">
+      <Image
+        src={photo}
+        alt={`${doctor.name}, ${doctor.designation} at Raman Superspeciality Hospital`}
+        width={400}
+        height={500}
+        format="webp"
+        quality={85}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover object-top"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/5"
+      ></div>
     </div>
-    {siteConfig.allowPlaceholders && doctor.imageStatus !== "confirmed" && (
-      <span class="mt-2.5 text-[11px] font-medium text-text-muted">
-        Portrait Preview
-      </span>
-    )}
-  </div>
+  ) : (
+    <div class="flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-sm border border-border bg-surface-tint p-4 text-center sm:p-6">
+      <div class="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-surface text-primary sm:h-20 sm:w-20">
+        <UserRound class="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true" />
+      </div>
+      {siteConfig.allowPlaceholders && doctor.imageStatus !== "confirmed" && (
+        <span class="mt-2.5 text-[11px] font-medium text-text-muted">
+          Portrait Preview
+        </span>
+      )}
+    </div>
+  )}
 
   <div class="flex flex-1 flex-col gap-1.5 pt-3.5 sm:pt-4">
     <h3 class="text-[15px] font-semibold leading-snug text-heading sm:text-[17px]">
