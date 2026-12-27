@@ -48,6 +48,15 @@ const specialistsBySpecialityId: Record<string, string> = {
   "radiology-diagnostic-imaging": "Dr. Shalaka Sainath Revanwar (Madurwar)",
 };
 
+const marathiSpecialityLabels: Record<string, string> = {
+  "urology-andrology": "मूत्ररोग व अँड्रोलॉजी विभाग",
+  "orthopaedics-joint-replacement": "अस्थिरोग व सांधे सल्लामसलत विभाग",
+  "general-laparoscopic-surgery": "जनरल व लॅप्रोस्कोपिक सर्जरी सल्लामसलत",
+  "obstetrics-gynaecology": "स्त्रीरोग व प्रसूतिशास्त्र विभाग",
+  "infertility-care": "वंध्यत्व तपासणी व मार्गदर्शन विभाग",
+  "radiology-diagnostic-imaging": "रेडिओलॉजी व निदान इमेजिंग विभाग",
+};
+
 const specialityPhotoMap: Partial<
   Record<string, { src: ImageMetadata; alt: string }>
 > = {
@@ -194,6 +203,15 @@ const specialityPhotoMap: Partial<
                 </div>
 
                 <h2 class="text-balance text-heading">{speciality.name}</h2>
+
+                {marathiSpecialityLabels[speciality.id] && (
+                  <p
+                    lang="mr"
+                    class="m-0 font-[family-name:var(--font-devanagari)] text-sm font-medium text-secondary sm:text-base"
+                  >
+                    {marathiSpecialityLabels[speciality.id]}
+                  </p>
+                )}
 
                 {matchedDoctor && (
                   <p class="m-0 text-sm font-semibold text-primary sm:text-base">
@@ -383,7 +401,10 @@ const specialityPhotoMap: Partial<
             Where is {hospitalConfig.name.english} located and how do I enquire?
           </h3>
           <p class="m-0 text-sm leading-relaxed text-text-muted">
-            The hospital is located at {hospitalConfig.address.display}. Patients and families can call reception at{" "}
+            The hospital is located at {hospitalConfig.address.display},
+            convenient for patients visiting from {hospitalConfig.address.city}{" "}
+            and nearby towns such as Gangakhed, Jintur, Selu, Pathri, Purna,
+            Manwath, Palam, and Sonpeth. Call reception at{" "}
             <a href={telHref} class="font-medium text-primary underline underline-offset-4">{hospitalConfig.contact.receptionPhoneDisplay}</a>{" "}
             or visit the{" "}
             <a href="/contact/" class="font-medium text-primary underline underline-offset-4">Contact Us page</a>{" "}

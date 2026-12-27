@@ -1,6 +1,7 @@
 ---
 import { hospitalConfig } from "../../config/hospital";
 import { siteConfig } from "../../config/site";
+import { doctors } from "../../data/doctors";
 import { specialities } from "../../data/specialities";
 import { filterPublishable } from "../../utils/content";
 
@@ -22,6 +23,7 @@ const baseUrl = siteConfig.siteUrl ? `${siteConfig.siteUrl}/` : undefined;
 const hospitalId = baseUrl ? `${siteConfig.siteUrl}/#hospital` : "#hospital";
 const websiteId = baseUrl ? `${siteConfig.siteUrl}/#website` : "#website";
 const visibleSpecialities = filterPublishable(specialities);
+const visibleDoctors = filterPublishable(doctors);
 const hospitalDescription =
   visibleSpecialities.length > 0
     ? `${hospitalConfig.name.english} in ${hospitalConfig.address.city}, ${hospitalConfig.address.state} offering specialist consultations in ${visibleSpecialities.map((s) => s.name).join(", ")}.`
@@ -45,6 +47,9 @@ const hospitalEntity: Record<string, unknown> = {
   alternateName: hospitalConfig.name.marathi,
   description: hospitalDescription,
   telephone: hospitalConfig.contact.receptionPhoneE164,
+  ...(visibleSpecialities.length > 0
+    ? { medicalSpecialty: visibleSpecialities.map((s) => s.name) }
+    : {}),
   ...(hospitalConfig.contact.email
     ? { email: hospitalConfig.contact.email }
     : {}),
@@ -68,7 +73,18 @@ const hospitalEntity: Record<string, unknown> = {
   },
 };
 
-const graph: Record<string, unknown>[] = [hospitalEntity];
+const graph: Record<string, unknown>[] = [
+  hospitalEntity,
+  ...visibleDoctors.map((doctor) => ({
+    "@type": "Physician",
+    "@id": baseUrl ? `${siteConfig.siteUrl}/#${doctor.id}` : `#${doctor.id}`,
+    name: doctor.name,
+    jobTitle: doctor.designation,
+    medicalSpecialty: doctor.speciality,
+    worksFor: { "@id": hospitalId },
+    ...(baseUrl ? { url: `${siteConfig.siteUrl}/#specialists` } : {}),
+  })),
+];
 
 if (normalizedPath === "/") {
   graph.push({

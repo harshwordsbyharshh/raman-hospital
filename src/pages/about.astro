@@ -20,7 +20,7 @@ const telHref = getTelHref();
 
 <BaseLayout
   title={`About Us | ${hospitalConfig.name.english}, ${hospitalConfig.address.city}`}
-  description={`Learn about ${hospitalConfig.name.english} in ${hospitalConfig.address.city}, ${hospitalConfig.address.state} (${hospitalConfig.address.pinCode}), our patient-care approach, specialist faculty, and hospital infrastructure.`}
+  description={`Learn about ${hospitalConfig.name.english} (${hospitalConfig.name.marathi}) in ${hospitalConfig.address.city}, ${hospitalConfig.address.state} (${hospitalConfig.address.pinCode}), our specialist doctors, and patient-centred healthcare approach.`}
   canonicalPath="/about/"
   breadcrumbs={[
     { name: "Home", path: "/" },
@@ -56,9 +56,13 @@ const telHref = getTelHref();
             परभणीतील तज्ज्ञ आरोग्यसेवा.
           </h2>
           <p class="m-0 max-w-[60ch] text-base leading-relaxed text-text-muted sm:text-[17px]">
-            {hospitalConfig.name.english} ({hospitalConfig.name.marathi})
-            provides specialist consultations for individuals and families in{" "}
-            {hospitalConfig.address.city} and nearby communities.
+            {hospitalConfig.name.english} (
+            <span lang="mr" class="font-[family-name:var(--font-devanagari)]">
+              {hospitalConfig.name.marathi}
+            </span>
+            ) provides specialist-led healthcare consultations for individuals
+            and families in {hospitalConfig.address.city} and nearby towns
+            across the district.
           </p>
           <p class="m-0 max-w-[60ch] text-base leading-relaxed text-text-muted">
             We believe healthcare should be built on attentive consultations,
