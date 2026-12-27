@@ -10,13 +10,13 @@ const sections = [
   { id: "sec-2", label: "2. Information We Handle" },
   { id: "sec-3", label: "3. Data Protection & Applicable Law" },
   { id: "sec-4", label: "4. Data Security & Your Privacy Rights" },
-  { id: "sec-5", label: "5. Final Details Pending Confirmation" },
+  { id: "sec-5", label: "5. Policy Effective Date & Contact" },
 ] as const;
 ---
 
 <BaseLayout
-  title={`Privacy Policy (Draft) | ${hospitalConfig.name.english}`}
-  description={`Draft website privacy notice for ${hospitalConfig.name.english} explaining static architecture, hosting logs, reception WhatsApp/phone enquiries, and DPDP Act 2023 readiness.`}
+  title={`Privacy Policy | ${hospitalConfig.name.english}`}
+  description={`Website privacy notice for ${hospitalConfig.name.english}, Parbhani explaining static architecture, hosting logs, reception WhatsApp/phone/email enquiries, retention practices, and DPDP Act 2023 readiness.`}
   canonicalPath="/privacy/"
   noindex={true}
   breadcrumbs={[
@@ -26,7 +26,7 @@ const sections = [
 >
   <PageHero
     eyebrow="Legal & Privacy"
-    title="Privacy Policy (Draft)"
+    title="Privacy Policy"
     breadcrumbLabel="Privacy Policy"
     description="Your privacy matters to us. This policy explains how Raman Superspeciality Hospital's website handles information when you visit our website or contact us through the communication channels provided here."
   />
@@ -60,15 +60,19 @@ const sections = [
         <!-- Policy Document Body -->
         <div class="flex max-w-3xl flex-col gap-8 lg:col-span-8">
           <aside
-            aria-label="Draft status notice"
+            aria-label="Review status notice"
             class="rounded-lg border border-primary/30 bg-surface-tint p-5 text-sm leading-relaxed text-heading"
           >
             <strong>
-              Draft Notice — Pending Hospital &amp; Legal Approval:
+              Awaiting Final Management Approval:
             </strong>{" "}
-            Verified legal entity details, dedicated privacy/grievance contact,
-            retention periods, and the final effective date will be confirmed by{" "}
-            {hospitalConfig.name.english} prior to public launch.
+            This Privacy Policy reflects the confirmed hospital identity (
+            {hospitalConfig.name.english}) and privacy contact (
+            {hospitalConfig.contact.privacyGrievanceContact ??
+              hospitalConfig.contact.email}
+            ). The proposed enquiry-retention provisions below are awaiting
+            final management approval, and the policy&apos;s effective date will
+            be the date of its final publication.
           </aside>
 
           <section
@@ -85,11 +89,16 @@ const sections = [
             </h2>
             <div class="mt-3 flex flex-col gap-3 font-[family-name:var(--font-devanagari)] text-base leading-relaxed text-text-muted">
               <p class="m-0">
-                <strong class="text-heading">महत्त्वाची मसुदा सूचना:</strong> या
-                मराठी भाषांतराची अंतिम मानवी व कायदेशीर तपासणी अद्याप प्रलंबित आहे.
-                रुग्णालयाचे अधिकृत कायदेशीर नाव, गोपनीयता/तक्रार निवारण संपर्क, डेटा जतन
-                कालावधी (Retention) व प्रभावी दिनांक सार्वजनिक लॉन्चपूर्वी{" "}
-                {hospitalConfig.name.marathi} कडून निश्चित केले जातील.
+                <strong class="text-heading">स्थिती सूचना:</strong> ही गोपनीयता
+                सूचना {hospitalConfig.name.marathi} (नोंदणीकृत नाव:{" "}
+                {hospitalConfig.name.english}) यांच्यासाठी तयार करण्यात आली असून
+                प्रस्तावित डेटा जतन (Retention) तरतुदी अंतिम व्यवस्थापकीय
+                मंजुरीच्या प्रतीक्षेत आहेत. अंतिम प्रकाशनाचा दिनांक हा या धोरणाचा
+                प्रभावी दिनांक राहील. गोपनीयता व तक्रार निवारणासाठी संपर्क:{" "}
+                {hospitalConfig.contact.privacyGrievanceContact ??
+                  hospitalConfig.contact.email}
+                ; सामान्य चौकशीसाठी:{" "}
+                {hospitalConfig.contact.receptionPhoneDisplay}.
               </p>
               <p class="m-0">
                 <strong class="text-heading">
@@ -135,12 +144,21 @@ const sections = [
                   ४. सुरक्षा, डेटा जतन, हक्क व मुलांची गोपनीयता:
                 </strong>{" "}
                 वेबसाइट HTTPS सुरक्षा, स्थिर रचना व कठोर HTTP सुरक्षा हेडर्स (CSP)
-                वापरते. वेबसाइट कोणताही फॉर्म डेटा जतन करत नाही; होस्टिंग लॉग्ज व
-                रुग्णालयीन नोंदींचा कालावधी अनुक्रमे सेवा प्रदाता व रुग्णालयाच्या धोरणानुसार
-                निश्चित केला जाईल. ही वेबसाइट मुलांचा वैयक्तिक डेटा थेट गोळा करत नाही;
-                प्रत्यक्ष उपचारांसाठी पालकांची संमती आवश्यक असते. तात्काळ स्वागत कक्ष
-                मदतीसाठी {hospitalConfig.contact.receptionPhoneDisplay} वर संपर्क
-                साधावा.
+                वापरते. वेबसाइट कोणतेही अपॉइंटमेंट फॉर्म किंवा रुग्ण नोंदणी डेटा
+                साठवत नाही. होस्टिंग/CDN सर्व्हर लॉग्ज सेवा प्रदात्याच्या (नियोजित:
+                Cloudflare Pages) सेटिंग्जवर अवलंबून असतात. प्रस्तावित जतन
+                कालावधी: वेबसाइट, ईमेल व व्हॉट्सॲप चौकशी बंद झाल्यानंतर ९० दिवसांपर्यंत
+                (आणि उत्तर न मिळालेल्या चौकशी शेवटच्या संवादानंतर ९० दिवसांपर्यंत)
+                जतन करून त्यानंतर कायदेशीर आवश्यकता नसल्यास सुरक्षितपणे हटवली जाईल.
+                रुग्णांच्या वैद्यकीय नोंदी स्वतंत्रपणे लागू रुग्णालयीन नियमांनुसार
+                जतन केल्या जातात. ही वेबसाइट मुलांचा वैयक्तिक डेटा थेट गोळा करत
+                नाही; प्रत्यक्ष उपचारांसाठी पालकांची संमती आवश्यक असते. सामान्य
+                चौकशीसाठी स्वागत कक्षाशी{" "}
+                {hospitalConfig.contact.receptionPhoneDisplay} वर व गोपनीयता
+                तक्रारींसाठी{" "}
+                {hospitalConfig.contact.privacyGrievanceContact ??
+                  hospitalConfig.contact.email}{" "}
+                वर संपर्क साधावा.
               </p>
             </div>
           </section>
@@ -292,10 +310,22 @@ const sections = [
               </li>
               <li>
                 <strong class="text-heading">Data Retention:</strong> This
-                website does not store form submissions or user accounts.
-                Hosting/CDN security log retention and any subsequent hospital
-                reception or medical record retention are governed by provider
-                terms and hospital policies (pending confirmation).
+                website does not collect appointment forms, patient registration
+                data, or medical records. Technical server and CDN logs are
+                governed by the hosting provider&apos;s actual retention settings
+                (planned host: Cloudflare Pages). Under our proposed enquiry
+                retention policy (awaiting final management approval), website,
+                email, and WhatsApp enquiries are retained for{" "}
+                <strong class="text-heading">90 days after closure</strong>, and
+                unanswered enquiries for{" "}
+                <strong class="text-heading">
+                  up to 90 days after the last interaction
+                </strong>
+                , after which enquiry information is securely deleted unless
+                further retention is legally necessary or justified. Patient
+                medical records are maintained independently by{" "}
+                {hospitalConfig.name.english} and governed separately by
+                applicable hospital record-retention requirements.
               </li>
               <li>
                 <strong class="text-heading">
@@ -303,8 +333,15 @@ const sections = [
                 </strong>{" "}
                 Subject to applicable legal commencement, individuals may seek
                 access, correction, erasure, consent withdrawal, or grievance
-                redressal once the hospital&apos;s verified privacy and
-                grievance contact details are published.
+                redressal by writing to our privacy and grievance contact at{" "}
+                <a
+                  href={`mailto:${hospitalConfig.contact.privacyGrievanceContact ?? hospitalConfig.contact.email}`}
+                  class="font-medium text-primary underline underline-offset-4 hover:text-primary-dark"
+                >
+                  {hospitalConfig.contact.privacyGrievanceContact ??
+                    hospitalConfig.contact.email}
+                </a>
+                .
               </li>
               <li>
                 <strong class="text-heading">Children&apos;s Data:</strong> This
@@ -327,19 +364,24 @@ const sections = [
 
           <div id="sec-5" class="flex scroll-mt-36 flex-col gap-2">
             <h2 class="text-2xl font-semibold text-heading">
-              5. Final Details Pending Confirmation
+              5. Policy Effective Date &amp; Contact
             </h2>
             <p class="m-0 text-base leading-relaxed text-text-muted">
-              Before this policy becomes effective,{" "}
-              {hospitalConfig.name.english} and legal reviewers must confirm:
-              (a) the full legal entity name, (b) verified privacy and grievance
-              contact details, (c) hosting and reception retention practices,
-              (d) any consent-withdrawal and grievance-handling procedures
-              applicable to reception enquiries, and (e) the policy effective
-              date.
+              <strong class="text-heading">Registered Entity:</strong>{" "}
+              {hospitalConfig.name.english}.{" "}
+              <strong class="text-heading">Effective Date:</strong> Date of
+              final Privacy Policy publication upon management approval.
             </p>
             <p class="m-0 text-base leading-relaxed text-text-muted">
-              For current reception assistance, please call{" "}
+              For privacy or grievance enquiries, please email{" "}
+              <a
+                href={`mailto:${hospitalConfig.contact.privacyGrievanceContact ?? hospitalConfig.contact.email}`}
+                class="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
+              >
+                {hospitalConfig.contact.privacyGrievanceContact ??
+                  hospitalConfig.contact.email}
+              </a>
+              . For general hospital enquiries, please call reception at{" "}
               <a
                 href={`tel:${hospitalConfig.contact.receptionPhoneE164}`}
                 class="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"

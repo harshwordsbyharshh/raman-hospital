@@ -21,6 +21,8 @@ export interface HospitalConfig {
   contact: {
     receptionPhoneDisplay: string;
     receptionPhoneE164: string;
+    emergencyPhoneDisplay?: string;
+    emergencyPhoneE164?: string;
     whatsappDigits: string;
     whatsappDefaultMessage: string;
     email?: string;

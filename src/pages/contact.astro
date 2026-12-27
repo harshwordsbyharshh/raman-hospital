@@ -248,9 +248,21 @@ const enquiryTopics = [
                   Consultation &amp; OPD Information
                 </h3>
                 <p class="m-0 mt-1 text-base leading-relaxed text-text-muted">
-                  {hospitalConfig.operations.openingHours
-                    ? hospitalConfig.operations.openingHours
-                    : "Specialist consultation schedules may vary. Please contact reception to confirm the availability and timings of your preferred doctor before visiting."}
+                  {hospitalConfig.operations.openingHours ? (
+                    hospitalConfig.operations.openingHours
+                  ) : (
+                    <>
+                      For hospital opening hours and doctor consultation
+                      availability, please contact our reception team at{" "}
+                      <a
+                        href={telHref}
+                        class="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
+                      >
+                        {hospitalConfig.contact.receptionPhoneDisplay}
+                      </a>
+                      .
+                    </>
+                  )}
                 </p>
               </div>
             </div>

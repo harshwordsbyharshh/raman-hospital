@@ -26,6 +26,7 @@ import { getTelHref, getWhatsAppConsultationUrl } from "../utils/contact";
 import { filterPublishable } from "../utils/content";
 
 const visibleSpecialities = filterPublishable(specialities);
+const visibleDoctors = filterPublishable(doctors);
 const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
 
@@ -71,7 +72,11 @@ const specialityPhotoMap: Partial<
 
 <BaseLayout
   title={`Medical Specialities | ${hospitalConfig.name.english}, ${hospitalConfig.address.city}`}
-  description={`Six specialist departments at ${hospitalConfig.name.english}, ${hospitalConfig.address.city} (${hospitalConfig.address.pinCode}): Urology, Orthopaedics, General Surgery, Gynaecology, Infertility, and Radiology.`}
+  description={
+    visibleSpecialities.length > 0
+      ? `Six specialist departments at ${hospitalConfig.name.english}, ${hospitalConfig.address.city} (${hospitalConfig.address.pinCode}): ${visibleSpecialities.map((s) => s.name).join(", ")}.`
+      : `Medical specialities and reception consultation guidance at ${hospitalConfig.name.english}, ${hospitalConfig.address.city} (${hospitalConfig.address.pinCode}).`
+  }
   canonicalPath="/specialities/"
   breadcrumbs={[
     { name: "Home", path: "/" },
@@ -83,7 +88,7 @@ const specialityPhotoMap: Partial<
     title="वैद्यकीय विभाग"
     titleLang="mr"
     breadcrumbLabel="Specialities"
-    description={`Explore our six specialist departments, meet their consultants and learn more about the care and services offered at ${hospitalConfig.name.english}.`}
+    description={`Explore our six specialist departments in ${hospitalConfig.address.city}, ${hospitalConfig.address.state}, meet their consultants and learn about the areas of care offered at ${hospitalConfig.name.english}.`}
   />
 
   <!-- Department Quick Index -->
@@ -113,9 +118,12 @@ const specialityPhotoMap: Partial<
         iconMap[speciality.iconName as keyof typeof iconMap] ?? Stethoscope;
       const isAltSurface = index % 2 === 1;
       const isImageRight = index % 2 === 1;
+      const matchedName = specialistsBySpecialityId[speciality.id];
       const matchedDoctor =
-        specialistsBySpecialityId[speciality.id] ??
-        doctors.find((d) => d.speciality === speciality.name)?.name;
+        (matchedName && visibleDoctors.some((d) => d.name === matchedName)
+          ? matchedName
+          : undefined) ??
+        visibleDoctors.find((d) => d.speciality === speciality.name)?.name;
 
       return (
         <section
@@ -217,6 +225,12 @@ const specialityPhotoMap: Partial<
                       aria-hidden="true"
                     />
                   </a>
+                  <a
+                    href="/contact/"
+                    class="inline-flex min-h-[44px] items-center text-sm font-medium text-text-muted underline underline-offset-4 transition-colors hover:text-primary"
+                  >
+                    Location &amp; Contact
+                  </a>
                 </div>
               </div>
             </div>
@@ -244,6 +258,155 @@ const specialityPhotoMap: Partial<
     </section>
   )}
 
+  <!-- Patient Questions & Department Guidance (Visible HTML for AEO; no FAQPage schema) -->
+  <section
+    id="patient-questions"
+    aria-labelledby="patient-questions-heading"
+    class="border-b border-border bg-surface py-12 lg:py-16"
+  >
+    <Container class="flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+            aria-hidden="true"
+          />
+          <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+            Patient Information
+          </p>
+        </div>
+        <h2
+          id="patient-questions-heading"
+          class="text-balance text-heading"
+        >
+          Common Questions About Our Specialities
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article class="flex flex-col gap-2 rounded-lg border border-border bg-background-alt p-6">
+          <h3 class="text-base font-semibold text-heading">
+            What specialities are available at {hospitalConfig.name.english}?
+          </h3>
+          {visibleSpecialities.length > 0 ? (
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              Specialist areas at {hospitalConfig.name.english} in{" "}
+              {hospitalConfig.address.city} include:{" "}
+              {visibleSpecialities.map((speciality, idx) => (
+                <>
+                  {idx > 0 &&
+                    (idx === visibleSpecialities.length - 1 ? ", and " : ", ")}
+                  <a
+                    href={`#${speciality.id}`}
+                    class="font-medium text-primary underline underline-offset-4"
+                  >
+                    {speciality.name}
+                  </a>
+                </>
+              ))}
+              .
+            </p>
+          ) : (
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              Confirmed medical speciality details for {hospitalConfig.name.english}{" "}
+              in {hospitalConfig.address.city} are being updated. Please call
+              hospital reception on{" "}
+              <a
+                href={telHref}
+                class="font-medium text-primary underline underline-offset-4"
+              >
+                {hospitalConfig.contact.receptionPhoneDisplay}
+              </a>{" "}
+              or message via{" "}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-primary underline underline-offset-4"
+              >
+                WhatsApp
+              </a>{" "}
+              for current OPD department availability.
+            </p>
+          )}
+        </article>
+
+        <article class="flex flex-col gap-2 rounded-lg border border-border bg-background-alt p-6">
+          <h3 class="text-base font-semibold text-heading">
+            Who leads the specialist departments at the hospital?
+          </h3>
+          {visibleDoctors.length > 0 ? (
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              Consultations are led by{" "}
+              {visibleDoctors.map((doctor, idx) => (
+                <>
+                  {idx > 0 &&
+                    (idx === visibleDoctors.length - 1 ? ", and " : ", ")}
+                  {doctor.name} ({doctor.speciality})
+                </>
+              ))}
+              .{" "}
+              <a
+                href="/#specialists"
+                class="font-medium text-primary underline underline-offset-4"
+              >
+                Meet all specialists
+              </a>
+              .
+            </p>
+          ) : (
+            <p class="m-0 text-sm leading-relaxed text-text-muted">
+              Confirmed specialist faculty details are being updated. Please
+              contact hospital reception on{" "}
+              <a
+                href={telHref}
+                class="font-medium text-primary underline underline-offset-4"
+              >
+                {hospitalConfig.contact.receptionPhoneDisplay}
+              </a>{" "}
+              or via{" "}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-primary underline underline-offset-4"
+              >
+                WhatsApp
+              </a>{" "}
+              for current doctor availability.
+            </p>
+          )}
+        </article>
+
+        <article class="flex flex-col gap-2 rounded-lg border border-border bg-background-alt p-6">
+          <h3 class="text-base font-semibold text-heading">
+            Where is {hospitalConfig.name.english} located and how do I enquire?
+          </h3>
+          <p class="m-0 text-sm leading-relaxed text-text-muted">
+            The hospital is located at {hospitalConfig.address.display}. Patients and families can call reception at{" "}
+            <a href={telHref} class="font-medium text-primary underline underline-offset-4">{hospitalConfig.contact.receptionPhoneDisplay}</a>{" "}
+            or visit the{" "}
+            <a href="/contact/" class="font-medium text-primary underline underline-offset-4">Contact Us page</a>{" "}
+            for WhatsApp enquiries and directions.
+          </p>
+        </article>
+
+        <article class="flex flex-col gap-2 rounded-lg border border-border bg-background-alt p-6">
+          <h3 class="text-base font-semibold text-heading">
+            How do I know which specialist to consult?
+          </h3>
+          <p class="m-0 text-sm leading-relaxed text-text-muted">
+            Contact reception to enquire about the appropriate department and
+            current consultation availability on{" "}
+            <a href={telHref} class="font-medium text-primary underline underline-offset-4">{hospitalConfig.contact.receptionPhoneDisplay}</a>{" "}
+            or via{" "}
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline underline-offset-4">WhatsApp</a>.
+          </p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
   <!-- Guidance Band -->
   <section class="border-b border-secondary/20 bg-secondary-tint py-12 lg:py-16">
     <Container class="flex flex-col gap-3">
@@ -254,8 +417,7 @@ const specialityPhotoMap: Partial<
         कोणत्या डॉक्टरांचा सल्ला घ्यावा हे ठरवता येत नाही का?
       </h2>
       <p class="m-0 max-w-2xl text-base leading-relaxed text-text-muted">
-        Not sure which department to contact? Our reception team can help you
-        identify the appropriate department and provide information about
+        Contact reception to enquire about the appropriate department and current
         consultation availability—call{" "}
         <a
           href={telHref}
@@ -263,7 +425,16 @@ const specialityPhotoMap: Partial<
         >
           {hospitalConfig.contact.receptionPhoneDisplay}
         </a>{" "}
-        or message on WhatsApp.
+        or message on{" "}
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-primary underline underline-offset-4"
+        >
+          WhatsApp
+        </a>
+        .
       </p>
     </Container>
   </section>

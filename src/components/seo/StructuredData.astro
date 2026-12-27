@@ -1,6 +1,8 @@
 ---
 import { hospitalConfig } from "../../config/hospital";
 import { siteConfig } from "../../config/site";
+import { specialities } from "../../data/specialities";
+import { filterPublishable } from "../../utils/content";
 
 export interface BreadcrumbItem {
   name: string;
@@ -19,6 +21,11 @@ const { title, description, canonicalPath = "/", breadcrumbs } = Astro.props;
 const baseUrl = siteConfig.siteUrl ? `${siteConfig.siteUrl}/` : undefined;
 const hospitalId = baseUrl ? `${siteConfig.siteUrl}/#hospital` : "#hospital";
 const websiteId = baseUrl ? `${siteConfig.siteUrl}/#website` : "#website";
+const visibleSpecialities = filterPublishable(specialities);
+const hospitalDescription =
+  visibleSpecialities.length > 0
+    ? `${hospitalConfig.name.english} in ${hospitalConfig.address.city}, ${hospitalConfig.address.state} offering specialist consultations in ${visibleSpecialities.map((s) => s.name).join(", ")}.`
+    : `${hospitalConfig.name.english} in ${hospitalConfig.address.city}, ${hospitalConfig.address.state} providing specialist healthcare consultations coordinated through hospital reception.`;
 
 const normalizedPath = canonicalPath.startsWith("/")
   ? canonicalPath
@@ -36,9 +43,17 @@ const hospitalEntity: Record<string, unknown> = {
   "@id": hospitalId,
   name: hospitalConfig.name.english,
   alternateName: hospitalConfig.name.marathi,
-  description:
-    "Raman Superspeciality Hospital in Parbhani, Maharashtra offering specialist consultations in Urology & Andrology, Orthopaedics & Joint Replacement, General & Laparoscopic Surgery, Obstetrics & Gynaecology, Infertility Care, and Radiology.",
+  description: hospitalDescription,
   telephone: hospitalConfig.contact.receptionPhoneE164,
+  ...(hospitalConfig.contact.email
+    ? { email: hospitalConfig.contact.email }
+    : {}),
+  ...(hospitalConfig.location.googleMapsUrl
+    ? { hasMap: hospitalConfig.location.googleMapsUrl }
+    : {}),
+  ...(hospitalConfig.contact.instagramUrl
+    ? { sameAs: [hospitalConfig.contact.instagramUrl] }
+    : {}),
   ...(baseUrl ? { url: siteConfig.siteUrl } : {}),
   ...(ogImageUrl ? { logo: ogImageUrl, image: ogImageUrl } : {}),
   address: {

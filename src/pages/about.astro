@@ -11,9 +11,11 @@ import PageHero from "../components/ui/PageHero.astro";
 import { hospitalConfig } from "../config/hospital";
 import { specialities } from "../data/specialities";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getTelHref } from "../utils/contact";
 import { filterPublishable } from "../utils/content";
 
 const visibleSpecialities = filterPublishable(specialities);
+const telHref = getTelHref();
 ---
 
 <BaseLayout
@@ -103,49 +105,50 @@ const visibleSpecialities = filterPublishable(specialities);
   <!-- Clinical Philosophy / Approach -->
   <WhyChooseSection />
 
-  <!-- Six Clinical Departments Overview -->
-  {visibleSpecialities.length > 0 && (
-    <section id="expertise" class="bg-surface py-12 lg:py-22">
-      <Container class="flex flex-col gap-8 lg:gap-10">
-        <div
-          data-reveal
-          class="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8"
-        >
-          <div class="flex flex-col gap-3 lg:col-span-6">
-            <div class="flex items-center gap-2.5">
-              <span
-                class="inline-block h-0.5 w-8 shrink-0 bg-accent"
-                aria-hidden="true"
-              />
-              <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
-                Clinical Scope
-              </p>
-            </div>
-            <h2
-              lang="mr"
-              class="font-[family-name:var(--font-devanagari)] text-balance text-heading"
-            >
-              सहा प्रमुख वैद्यकीय विभाग
-            </h2>
-          </div>
-          <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end lg:col-span-6">
-            <p class="m-0 max-w-md text-base leading-relaxed text-text-muted">
-              Discover our six clinical departments and the specialists
-              associated with each.
+  <!-- Clinical Departments Overview -->
+  <section id="expertise" class="bg-surface py-12 lg:py-22">
+    <Container class="flex flex-col gap-8 lg:gap-10">
+      <div
+        data-reveal
+        class="grid grid-cols-1 items-end gap-4 lg:grid-cols-12 lg:gap-8"
+      >
+        <div class="flex flex-col gap-3 lg:col-span-6">
+          <div class="flex items-center gap-2.5">
+            <span
+              class="inline-block h-0.5 w-8 shrink-0 bg-accent"
+              aria-hidden="true"
+            />
+            <p class="m-0 text-xs font-semibold uppercase tracking-wider text-secondary">
+              Clinical Scope
             </p>
-            <a
-              href="/specialities/"
-              class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors duration-200 ease-out hover:text-primary-dark"
-            >
-              <span>View Specialities</span>
-              <ArrowRight
-                class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </a>
           </div>
+          <h2
+            lang="mr"
+            class="font-[family-name:var(--font-devanagari)] text-balance text-heading"
+          >
+            वैद्यकीय विभाग
+          </h2>
         </div>
+        <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end lg:col-span-6">
+          <p class="m-0 max-w-md text-base leading-relaxed text-text-muted">
+            {visibleSpecialities.length > 0
+              ? "Discover our six clinical departments and the specialists associated with each."
+              : "Confirmed clinical department information is being updated."}
+          </p>
+          <a
+            href="/specialities/"
+            class="group inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 transition-colors duration-200 ease-out hover:text-primary-dark"
+          >
+            <span>View Specialities</span>
+            <ArrowRight
+              class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+      </div>
 
+      {visibleSpecialities.length > 0 ? (
         <div class="grid grid-cols-1 divide-y divide-border border-y border-border md:grid-cols-2 md:divide-y-0 lg:grid-cols-3">
           {visibleSpecialities.map((speciality, idx) => (
             <div
@@ -176,9 +179,23 @@ const visibleSpecialities = filterPublishable(specialities);
             </div>
           ))}
         </div>
-      </Container>
-    </section>
-  )}
+      ) : (
+        <div class="rounded-lg border border-border bg-background-alt p-6">
+          <p class="m-0 text-base leading-relaxed text-text-muted">
+            Confirmed medical speciality details are being updated. Please
+            contact hospital reception on{" "}
+            <a
+              href={telHref}
+              class="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
+            >
+              {hospitalConfig.contact.receptionPhoneDisplay}
+            </a>{" "}
+            for current consultation availability.
+          </p>
+        </div>
+      )}
+    </Container>
+  </section>
 
   <!-- Specialist Faculty -->
   <div class="border-t border-border">

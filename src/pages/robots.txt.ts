@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
           "",
           `Sitemap: ${siteConfig.siteUrl}/sitemap-index.xml`,
         ]
-      : ["User-agent: *", "Disallow: /"];
+      : ["User-agent: *", "Allow: /"];
 
   return new Response(`${lines.join("\n")}\n`, {
     headers: {

@@ -11,12 +11,14 @@ import {
   getTelHref,
   getWhatsAppConsultationUrl,
 } from "../../utils/contact";
+import { filterPublishable } from "../../utils/content";
 import Container from "../ui/Container.astro";
 
 const currentYear = new Date().getFullYear();
 const whatsappUrl = getWhatsAppConsultationUrl();
 const telHref = getTelHref();
 const mapsUrl = getGoogleMapsDirectionsUrl();
+const visibleSpecialities = filterPublishable(specialities);
 const hasConfirmedFacilities = facilities.some(
   (f) => f.verificationStatus === "confirmed",
 );
@@ -114,16 +116,27 @@ const hasConfirmedFacilities = facilities.some(
         </h2>
         <nav aria-label="Footer specialities navigation" class="mt-3">
           <ul class="m-0 flex list-none flex-col gap-1 p-0">
-            {specialities.map((speciality) => (
+            {visibleSpecialities.length > 0 ? (
+              visibleSpecialities.map((speciality) => (
+                <li>
+                  <a
+                    href={`/specialities/#${speciality.id}`}
+                    class="inline-flex min-h-[44px] lg:min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
+                  >
+                    {speciality.name}
+                  </a>
+                </li>
+              ))
+            ) : (
               <li>
                 <a
-                  href={`/specialities/#${speciality.id}`}
+                  href="/specialities/"
                   class="inline-flex min-h-[44px] lg:min-h-[36px] items-center text-sm text-white/85 transition-colors hover:text-white hover:underline focus-visible:outline-white"
                 >
-                  {speciality.name}
+                  Medical Specialities
                 </a>
               </li>
-            ))}
+            )}
           </ul>
         </nav>
       </div>

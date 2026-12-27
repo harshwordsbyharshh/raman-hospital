@@ -17,7 +17,7 @@ export const doctors: readonly Doctor[] = [
     image: undefined,
     imageStatus: "confirmed",
     displayOrder: 1,
-    verificationStatus: "pending",
+    verificationStatus: "confirmed",
   },
   {
     id: "dr-mahesh-deshmukh",
@@ -28,7 +28,7 @@ export const doctors: readonly Doctor[] = [
     image: undefined,
     imageStatus: "confirmed",
     displayOrder: 2,
-    verificationStatus: "pending",
+    verificationStatus: "confirmed",
   },
   {
     id: "dr-pradeep-pawar-patil",
@@ -39,7 +39,7 @@ export const doctors: readonly Doctor[] = [
     image: undefined,
     imageStatus: "confirmed",
     displayOrder: 3,
-    verificationStatus: "pending",
+    verificationStatus: "confirmed",
   },
   {
     id: "dr-kanchan-venkatesh-harale",
@@ -50,7 +50,7 @@ export const doctors: readonly Doctor[] = [
     image: undefined,
     imageStatus: "confirmed",
     displayOrder: 4,
-    verificationStatus: "pending",
+    verificationStatus: "confirmed",
   },
   {
     id: "dr-shalaka-sainath-revanwar-madurwar",
@@ -61,6 +61,6 @@ export const doctors: readonly Doctor[] = [
     image: undefined,
     imageStatus: "confirmed",
     displayOrder: 5,
-    verificationStatus: "pending",
+    verificationStatus: "confirmed",
   },
 ] as const;

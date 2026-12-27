@@ -26,12 +26,14 @@ export const hospitalConfig: HospitalConfig = {
   contact: {
     receptionPhoneDisplay: "+91 90967 92332",
     receptionPhoneE164: "+919096792332",
+    emergencyPhoneDisplay: "9284320121",
+    emergencyPhoneE164: "+919284320121",
     whatsappDigits: "919096792332",
     whatsappDefaultMessage:
       "Hello, I would like to enquire about a consultation at Raman Superspeciality Hospital. Please share the available timings.",
     email: "ramansuperspeciality@gmail.com",
     instagramUrl: "https://www.instagram.com/raman.superspeciality/",
-    privacyGrievanceContact: undefined,
+    privacyGrievanceContact: "ramansuperspeciality@gmail.com",
     verificationStatus: "confirmed",
   },
   location: {
