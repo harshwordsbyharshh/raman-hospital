@@ -37,7 +37,7 @@ export const hospitalConfig: HospitalConfig = {
     verificationStatus: "confirmed",
   },
   location: {
-    googleMapsUrl: "https://maps.app.goo.gl/BGc168AHxSrpB5xf9",
+    googleMapsUrl: "https://maps.app.goo.gl/5AGqXyXUBSBWAs3V8",
     coordinates: undefined,
     verificationStatus: "confirmed",
   },
