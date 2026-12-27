@@ -73,7 +73,7 @@ const telHref = getTelHref();
 
         <figure
           data-reveal
-          style="--reveal-delay: 80ms"
+          data-reveal-delay="80"
           class="m-0 lg:col-span-6"
         >
           <div class="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-border bg-surface-tint">
@@ -153,7 +153,7 @@ const telHref = getTelHref();
           {visibleSpecialities.map((speciality, idx) => (
             <div
               data-reveal
-              style={`--reveal-delay: ${(idx % 3) * 70}ms`}
+              data-reveal-delay={idx % 3 > 0 ? String((idx % 3) * 70) : undefined}
               class="flex"
             >
               <a

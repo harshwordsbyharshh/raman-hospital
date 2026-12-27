@@ -57,7 +57,7 @@ const pillars = [
         {pillars.map((pillar, idx) => (
           <article
             data-reveal
-            style={`--reveal-delay: ${idx * 70}ms`}
+            data-reveal-delay={idx > 0 ? String(idx * 70) : undefined}
             class="flex flex-col gap-2 border-t border-secondary/25 pt-5"
           >
             <span class="text-xs font-semibold tabular-nums text-secondary">

@@ -264,6 +264,22 @@
       transform 460ms ease-out var(--reveal-delay, 0ms);
   }
 
+  [data-reveal-delay="70"] {
+    --reveal-delay: 70ms;
+  }
+
+  [data-reveal-delay="80"] {
+    --reveal-delay: 80ms;
+  }
+
+  [data-reveal-delay="140"] {
+    --reveal-delay: 140ms;
+  }
+
+  [data-reveal-delay="210"] {
+    --reveal-delay: 210ms;
+  }
+
   [data-reveal="pending"] {
     opacity: 0;
     transform: translateY(22px);
